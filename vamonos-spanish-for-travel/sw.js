@@ -1,6 +1,6 @@
 // ¡Vámonos! Spanish for Travel: offline support.
 // When you change index.html, bump the version below so phones pick up the new copy.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `vamonos-spanish-for-travel-${VERSION}`;
 const APP_SHELL = [
   './',
