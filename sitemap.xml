@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alestudyco.netlify.app/</loc></url>
+  <url><loc>https://alestudyco.netlify.app/spanish/</loc></url>
+  <url><loc>https://alestudyco.netlify.app/kids/</loc></url>
+  <url><loc>https://alestudyco.netlify.app/planners/</loc></url>
+  <url><loc>https://alestudyco.netlify.app/apps/</loc></url>
   <url><loc>https://alestudyco.netlify.app/talk-spanish-to-me/</loc></url>
   <url><loc>https://alestudyco.netlify.app/talk-spanish-to-me-2/</loc></url>
+  <url><loc>https://alestudyco.netlify.app/vamonos-spanish-for-travel/</loc></url>
   <url><loc>https://alestudyco.netlify.app/spanish-explorers/</loc></url>
   <url><loc>https://alestudyco.netlify.app/spanish-explorers-2/</loc></url>
-  <url><loc>https://alestudyco.netlify.app/vamonos-spanish-for-travel/</loc></url>
 </urlset>
