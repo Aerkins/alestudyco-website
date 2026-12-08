@@ -3,3 +3,4 @@ Allow: /
 Disallow: /social/
 
 Sitemap: https://alestudyco.netlify.app/sitemap.xml
+Disallow: /listing/
