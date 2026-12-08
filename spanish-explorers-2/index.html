@@ -352,19 +352,30 @@ const loose = s => strict(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
 
 /* text-to-speech */
 const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
-if(!TTS) document.documentElement.classList.add('no-tts');
+/* recordings available, so listen buttons always show */
 let esVoice = null;
 function pickVoice(){ try{ const v = speechSynthesis.getVoices(); esVoice = v.find(x => /^es[-_](MX|US|419)/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)) || null; }catch(e){} }
 if(TTS){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
-function speak(text){
+const AUDIO = {"la casa": "audio/e2_000.mp3", "la puerta": "audio/e2_001.mp3", "la ventana": "audio/e2_002.mp3", "la cama": "audio/e2_003.mp3", "la silla": "audio/e2_004.mp3", "el sofá": "audio/e2_005.mp3", "la cocina": "audio/e2_006.mp3", "el baño": "audio/e2_007.mp3", "la luz": "audio/e2_008.mp3", "la llave": "audio/e2_009.mp3", "Esta es mi casa.": "audio/e2_010.mp3", "En mi casa hay .": "audio/e2_011.mp3", "Me gusta mi cama.": "audio/e2_012.mp3", "once": "audio/e2_013.mp3", "doce": "audio/e2_014.mp3", "trece": "audio/e2_015.mp3", "catorce": "audio/e2_016.mp3", "quince": "audio/e2_017.mp3", "dieciséis": "audio/e2_018.mp3", "diecisiete": "audio/e2_019.mp3", "dieciocho": "audio/e2_020.mp3", "diecinueve": "audio/e2_021.mp3", "veinte": "audio/e2_022.mp3", "Once, doce, trece, catorce, quince.": "audio/e2_023.mp3", "Dieciséis, diecisiete, dieciocho, diecinueve, veinte.": "audio/e2_024.mp3", "¡Puedo contar hasta veinte!": "audio/e2_025.mp3", "estoy": "audio/e2_026.mp3", "feliz": "audio/e2_027.mp3", "triste": "audio/e2_028.mp3", "enojado. enojada": "audio/e2_029.mp3", "cansado. cansada": "audio/e2_030.mp3", "asustado. asustada": "audio/e2_031.mp3", "sorprendido. sorprendida": "audio/e2_032.mp3", "nervioso. nerviosa": "audio/e2_033.mp3", "tranquilo. tranquila": "audio/e2_034.mp3", "enfermo. enferma": "audio/e2_035.mp3", "enojado": "audio/e2_036.mp3", "asustado": "audio/e2_037.mp3", "cansado": "audio/e2_038.mp3", "¿Cómo te sientes?": "audio/e2_039.mp3", "Estoy feliz.": "audio/e2_040.mp3", "Hoy estoy .": "audio/e2_041.mp3", "grande": "audio/e2_042.mp3", "pequeño. pequeña": "audio/e2_043.mp3", "alto. alta": "audio/e2_044.mp3", "bajo. baja": "audio/e2_045.mp3", "caliente": "audio/e2_046.mp3", "frío. fría": "audio/e2_047.mp3", "rápido. rápida": "audio/e2_048.mp3", "lento. lenta": "audio/e2_049.mp3", "arriba": "audio/e2_050.mp3", "abajo": "audio/e2_051.mp3", "pequeño": "audio/e2_052.mp3", "frío": "audio/e2_053.mp3", "lento": "audio/e2_054.mp3", "alto": "audio/e2_055.mp3", "El fuego es caliente.": "audio/e2_056.mp3", "El helado es frío.": "audio/e2_057.mp3", "¡Arriba! ¡Abajo!": "audio/e2_058.mp3", "lunes": "audio/e2_059.mp3", "martes": "audio/e2_060.mp3", "miércoles": "audio/e2_061.mp3", "jueves": "audio/e2_062.mp3", "viernes": "audio/e2_063.mp3", "sábado": "audio/e2_064.mp3", "domingo": "audio/e2_065.mp3", "hoy": "audio/e2_066.mp3", "mañana": "audio/e2_067.mp3", "la semana": "audio/e2_068.mp3", "Hoy es .": "audio/e2_069.mp3", "Mañana es .": "audio/e2_070.mp3", "Mi día favorito es el sábado.": "audio/e2_071.mp3", "la ciudad": "audio/e2_072.mp3", "el parque": "audio/e2_073.mp3", "el hospital": "audio/e2_074.mp3", "la tienda": "audio/e2_075.mp3", "la biblioteca": "audio/e2_076.mp3", "el coche": "audio/e2_077.mp3", "el tren": "audio/e2_078.mp3", "la bicicleta": "audio/e2_079.mp3", "el avión": "audio/e2_080.mp3", "la calle": "audio/e2_081.mp3", "¡Vamos al parque!": "audio/e2_082.mp3", "Me gusta el tren.": "audio/e2_083.mp3", "Mi ciudad se llama .": "audio/e2_084.mp3", "el árbol": "audio/e2_085.mp3", "la flor": "audio/e2_086.mp3", "el sol": "audio/e2_087.mp3", "la luna": "audio/e2_088.mp3", "la estrella": "audio/e2_089.mp3", "el río": "audio/e2_090.mp3", "la montaña": "audio/e2_091.mp3", "la playa": "audio/e2_092.mp3", "el mar": "audio/e2_093.mp3", "la mariposa": "audio/e2_094.mp3", "la hoja": "audio/e2_095.mp3", "sol": "audio/e2_096.mp3", "flor": "audio/e2_097.mp3", "hoja": "audio/e2_098.mp3", "luna": "audio/e2_099.mp3", "¡Mira la luna!": "audio/e2_100.mp3", "Me gusta la playa.": "audio/e2_101.mp3", "Las flores son bonitas.": "audio/e2_102.mp3", "el elefante": "audio/e2_103.mp3", "el mono": "audio/e2_104.mp3", "el oso": "audio/e2_105.mp3", "la serpiente": "audio/e2_106.mp3", "la tortuga": "audio/e2_107.mp3", "el tiburón": "audio/e2_108.mp3", "la ballena": "audio/e2_109.mp3", "el pulpo": "audio/e2_110.mp3", "el cocodrilo": "audio/e2_111.mp3", "la cebra": "audio/e2_112.mp3", "oso": "audio/e2_113.mp3", "pulpo": "audio/e2_114.mp3", "cebra": "audio/e2_115.mp3", "El elefante es grande.": "audio/e2_116.mp3", "La tortuga es lenta.": "audio/e2_117.mp3", "Mi animal favorito es .": "audio/e2_118.mp3", "el médico. la médica": "audio/e2_119.mp3", "el maestro. la maestra": "audio/e2_120.mp3", "el bombero. la bombera": "audio/e2_121.mp3", "el policía. la policía": "audio/e2_122.mp3", "el cocinero. la cocinera": "audio/e2_123.mp3", "el granjero. la granjera": "audio/e2_124.mp3", "el artista. la artista": "audio/e2_125.mp3", "el dentista. la dentista": "audio/e2_126.mp3", "el cartero. la cartera": "audio/e2_127.mp3", "el astronauta. la astronauta": "audio/e2_128.mp3", "el bombero": "audio/e2_129.mp3", "la dentista": "audio/e2_130.mp3", "el granjero": "audio/e2_131.mp3", "la artista": "audio/e2_132.mp3", "el astronauta": "audio/e2_133.mp3", "¿Qué quieres ser?": "audio/e2_134.mp3", "Quiero ser .": "audio/e2_135.mp3", "¡Gracias, bomberos!": "audio/e2_136.mp3", "el cumpleaños": "audio/e2_137.mp3", "el pastel": "audio/e2_138.mp3", "la vela": "audio/e2_139.mp3", "el globo": "audio/e2_140.mp3", "el regalo": "audio/e2_141.mp3", "la fiesta": "audio/e2_142.mp3", "la música": "audio/e2_143.mp3", "la piñata": "audio/e2_144.mp3", "los dulces": "audio/e2_145.mp3", "la corona": "audio/e2_146.mp3", "¡Feliz cumpleaños!": "audio/e2_147.mp3", "¡Vamos a la fiesta!": "audio/e2_148.mp3", "Tengo años.": "audio/e2_149.mp3"};
+let curAudio = null;
+function deviceSpeak(clean){
   if(!TTS) return;
   try{
-    const clean = text.replace(/___/g,'').replace(/[·…]/g,',').replace(/\s+/g,' ');
-    speechSynthesis.cancel();
+        speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(clean);
     u.lang = esVoice ? esVoice.lang : 'es-MX'; if(esVoice) u.voice = esVoice; u.rate = .85;
     speechSynthesis.speak(u);
   }catch(e){}
+}
+function speak(text){
+  const clean = text.replace(/___/g,'').replace(/[·…]/g,',').replace(/\s+/g,' ');
+  const file = AUDIO[clean.trim()];
+  try{ if(TTS) speechSynthesis.cancel(); }catch(e){}
+  if(curAudio){ try{ curAudio.pause(); }catch(e){} curAudio = null; }
+  if(file){
+    try{ curAudio = new Audio(file); curAudio.play().catch(() => deviceSpeak(clean)); return; }catch(e){}
+  }
+  deviceSpeak(clean);
 }
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 function sayBtn(text, cls='say-inline'){
@@ -433,7 +444,7 @@ function homeView(){
           h('span',{class:'foot'}, h('span',{class:'meter'}, h('i',{style:`width:${Math.round(p.p*100)}%`})), p.d===p.t ? '¡Hecho! Done' : `${p.d}/${p.t}`));
       }))
     ),
-    h('p',{class:'fine'}, TTS ? 'Audio uses your device’s built-in Spanish voice, so it can sound a little robotic. Progress and journal entries are saved in this browser only.' : 'Your browser doesn’t offer a speech voice, so the listen buttons are hidden. Progress and journal entries are saved in this browser only.')
+    h('p',{class:'fine'}, 'Audio recorded by native Spanish speakers. Progress and journal entries are saved in this browser only.')
   );
 }
 
@@ -453,7 +464,7 @@ function chapterView(ch){
   // vocab
   wrap.append(h('section',{class:'section'},
     h('div',{class:'sec-head'}, h('span',{class:'k'},k()), h('h2',null,'Vocabulario')),
-    h('p',{class:'instr'}, TTS ? 'Tap a card to flip it. Tap the speaker to hear it.' : 'Tap a card to flip it.'),
+    h('p',{class:'instr'}, 'Tap a card to flip it. Tap the speaker to hear it.'),
     h('div',{class:'cards'}, ch.cards.map(([es,en,note,pic]) => {
       const c = h('button',{type:'button', class:'card', 'aria-label':`${es}. Tap to see the meaning`},
         h('span',{class:'front'}, pic ? h('span',{class:'pic','aria-hidden':'true'}, pic) : null, h('span',{class:'es'}, es)),

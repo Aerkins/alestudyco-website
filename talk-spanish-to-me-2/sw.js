@@ -1,6 +1,6 @@
 // Talk Spanish to Me 2: offline support.
 // When you change index.html, bump the version below so phones pick up the new copy.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `talk-spanish-to-me-2-${VERSION}`;
 const APP_SHELL = [
   './',

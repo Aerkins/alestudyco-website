@@ -352,19 +352,30 @@ const loose = s => strict(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
 
 /* text-to-speech */
 const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
-if(!TTS) document.documentElement.classList.add('no-tts');
+/* recordings available, so listen buttons always show */
 let esVoice = null;
 function pickVoice(){ try{ const v = speechSynthesis.getVoices(); esVoice = v.find(x => /^es[-_](MX|US|419)/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)) || null; }catch(e){} }
 if(TTS){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
-function speak(text){
+const AUDIO = {"hola": "audio/e1_000.mp3", "buenos días": "audio/e1_001.mp3", "buenas noches": "audio/e1_002.mp3", "adiós": "audio/e1_003.mp3", "gracias": "audio/e1_004.mp3", "por favor": "audio/e1_005.mp3", "me llamo,": "audio/e1_006.mp3", "¿Cómo estás?": "audio/e1_007.mp3", "bien": "audio/e1_008.mp3", "mal": "audio/e1_009.mp3", "amigo. amiga": "audio/e1_010.mp3", "¡Hola! Me llamo .": "audio/e1_011.mp3", "¡Bien, gracias!": "audio/e1_012.mp3", "¡Adiós, amigo!": "audio/e1_013.mp3", "rojo": "audio/e1_014.mp3", "azul": "audio/e1_015.mp3", "amarillo": "audio/e1_016.mp3", "verde": "audio/e1_017.mp3", "naranja": "audio/e1_018.mp3", "morado": "audio/e1_019.mp3", "rosado": "audio/e1_020.mp3", "negro": "audio/e1_021.mp3", "blanco": "audio/e1_022.mp3", "marrón": "audio/e1_023.mp3", "Mi color favorito es .": "audio/e1_024.mp3", "La fresa es roja.": "audio/e1_025.mp3", "El sol es amarillo.": "audio/e1_026.mp3", "uno": "audio/e1_027.mp3", "dos": "audio/e1_028.mp3", "tres": "audio/e1_029.mp3", "cuatro": "audio/e1_030.mp3", "cinco": "audio/e1_031.mp3", "seis": "audio/e1_032.mp3", "siete": "audio/e1_033.mp3", "ocho": "audio/e1_034.mp3", "nueve": "audio/e1_035.mp3", "diez": "audio/e1_036.mp3", "Uno, dos, tres, cuatro, cinco.": "audio/e1_037.mp3", "Seis, siete, ocho, nueve, diez.": "audio/e1_038.mp3", "Tengo años.": "audio/e1_039.mp3", "el perro": "audio/e1_040.mp3", "el gato": "audio/e1_041.mp3", "el pájaro": "audio/e1_042.mp3", "el pez": "audio/e1_043.mp3", "el caballo": "audio/e1_044.mp3", "la vaca": "audio/e1_045.mp3", "el cerdo": "audio/e1_046.mp3", "el pato": "audio/e1_047.mp3", "el conejo": "audio/e1_048.mp3", "el león": "audio/e1_049.mp3", "gato": "audio/e1_050.mp3", "conejo": "audio/e1_051.mp3", "caballo": "audio/e1_052.mp3", "pato": "audio/e1_053.mp3", "Mi animal favorito es .": "audio/e1_054.mp3", "El perro dice “guau”.": "audio/e1_055.mp3", "El gato dice “miau”.": "audio/e1_056.mp3", "mamá": "audio/e1_057.mp3", "papá": "audio/e1_058.mp3", "el hermano": "audio/e1_059.mp3", "la hermana": "audio/e1_060.mp3", "el abuelo": "audio/e1_061.mp3", "la abuela": "audio/e1_062.mp3", "el bebé": "audio/e1_063.mp3", "la familia": "audio/e1_064.mp3", "Mi mamá se llama .": "audio/e1_065.mp3", "Mi papá se llama .": "audio/e1_066.mp3", "Tengo hermanos.": "audio/e1_067.mp3", "la manzana": "audio/e1_068.mp3", "el plátano": "audio/e1_069.mp3", "el pan": "audio/e1_070.mp3", "la leche": "audio/e1_071.mp3", "el queso": "audio/e1_072.mp3", "el huevo": "audio/e1_073.mp3", "la zanahoria": "audio/e1_074.mp3", "la pizza": "audio/e1_075.mp3", "el helado": "audio/e1_076.mp3", "me gusta": "audio/e1_077.mp3", "no me gusta": "audio/e1_078.mp3", "pan": "audio/e1_079.mp3", "queso": "audio/e1_080.mp3", "leche": "audio/e1_081.mp3", "huevo": "audio/e1_082.mp3", "Me gusta la pizza.": "audio/e1_083.mp3", "No me gusta .": "audio/e1_084.mp3", "¿Te gusta el helado?": "audio/e1_085.mp3", "la cabeza": "audio/e1_086.mp3", "los ojos": "audio/e1_087.mp3", "la nariz": "audio/e1_088.mp3", "la boca": "audio/e1_089.mp3", "las orejas": "audio/e1_090.mp3", "el pelo": "audio/e1_091.mp3", "las manos": "audio/e1_092.mp3", "el brazo": "audio/e1_093.mp3", "la pierna": "audio/e1_094.mp3", "los pies": "audio/e1_095.mp3", "Tengo dos ojos.": "audio/e1_096.mp3", "Tengo una nariz.": "audio/e1_097.mp3", "Tengo diez dedos.": "audio/e1_098.mp3", "la escuela": "audio/e1_099.mp3", "el libro": "audio/e1_100.mp3", "el lápiz": "audio/e1_101.mp3", "la mochila": "audio/e1_102.mp3", "las tijeras": "audio/e1_103.mp3", "la regla": "audio/e1_104.mp3", "el cuaderno": "audio/e1_105.mp3", "el reloj": "audio/e1_106.mp3", "la computadora": "audio/e1_107.mp3", "el autobús": "audio/e1_108.mp3", "regla": "audio/e1_109.mp3", "libro": "audio/e1_110.mp3", "reloj": "audio/e1_111.mp3", "En mi mochila tengo .": "audio/e1_112.mp3", "Mi escuela se llama .": "audio/e1_113.mp3", "Me gusta leer libros.": "audio/e1_114.mp3", "la camiseta": "audio/e1_115.mp3", "los pantalones": "audio/e1_116.mp3", "el vestido": "audio/e1_117.mp3", "los zapatos": "audio/e1_118.mp3", "la gorra": "audio/e1_119.mp3", "la bufanda": "audio/e1_120.mp3", "el abrigo": "audio/e1_121.mp3", "hace sol": "audio/e1_122.mp3", "llueve": "audio/e1_123.mp3", "nieva": "audio/e1_124.mp3", "hace frío": "audio/e1_125.mp3", "hace calor": "audio/e1_126.mp3", "vestido": "audio/e1_127.mp3", "gorra": "audio/e1_128.mp3", "zapatos": "audio/e1_129.mp3", "¿Qué tiempo hace?": "audio/e1_130.mp3", "Hoy hace .": "audio/e1_131.mp3", "Hoy llevo .": "audio/e1_132.mp3", "correr": "audio/e1_133.mp3", "nadar": "audio/e1_134.mp3", "bailar": "audio/e1_135.mp3", "cantar": "audio/e1_136.mp3", "leer": "audio/e1_137.mp3", "dormir": "audio/e1_138.mp3", "jugar": "audio/e1_139.mp3", "dibujar": "audio/e1_140.mp3", "saltar": "audio/e1_141.mp3", "comer": "audio/e1_142.mp3", "Me gusta .": "audio/e1_143.mp3", "¿Te gusta bailar?": "audio/e1_144.mp3"};
+let curAudio = null;
+function deviceSpeak(clean){
   if(!TTS) return;
   try{
-    const clean = text.replace(/___/g,'').replace(/[·…]/g,',').replace(/\s+/g,' ');
-    speechSynthesis.cancel();
+        speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(clean);
     u.lang = esVoice ? esVoice.lang : 'es-MX'; if(esVoice) u.voice = esVoice; u.rate = .85;
     speechSynthesis.speak(u);
   }catch(e){}
+}
+function speak(text){
+  const clean = text.replace(/___/g,'').replace(/[·…]/g,',').replace(/\s+/g,' ');
+  const file = AUDIO[clean.trim()];
+  try{ if(TTS) speechSynthesis.cancel(); }catch(e){}
+  if(curAudio){ try{ curAudio.pause(); }catch(e){} curAudio = null; }
+  if(file){
+    try{ curAudio = new Audio(file); curAudio.play().catch(() => deviceSpeak(clean)); return; }catch(e){}
+  }
+  deviceSpeak(clean);
 }
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 function sayBtn(text, cls='say-inline'){
@@ -433,7 +444,7 @@ function homeView(){
           h('span',{class:'foot'}, h('span',{class:'meter'}, h('i',{style:`width:${Math.round(p.p*100)}%`})), p.d===p.t ? '¡Hecho! Done' : `${p.d}/${p.t}`));
       }))
     ),
-    h('p',{class:'fine'}, TTS ? 'Audio uses your device’s built-in Spanish voice, so it can sound a little robotic. Progress and journal entries are saved in this browser only.' : 'Your browser doesn’t offer a speech voice, so the listen buttons are hidden. Progress and journal entries are saved in this browser only.')
+    h('p',{class:'fine'}, 'Audio recorded by native Spanish speakers. Progress and journal entries are saved in this browser only.')
   );
 }
 
@@ -453,7 +464,7 @@ function chapterView(ch){
   // vocab
   wrap.append(h('section',{class:'section'},
     h('div',{class:'sec-head'}, h('span',{class:'k'},k()), h('h2',null,'Vocabulario')),
-    h('p',{class:'instr'}, TTS ? 'Tap a card to flip it. Tap the speaker to hear it.' : 'Tap a card to flip it.'),
+    h('p',{class:'instr'}, 'Tap a card to flip it. Tap the speaker to hear it.'),
     h('div',{class:'cards'}, ch.cards.map(([es,en,note,pic]) => {
       const c = h('button',{type:'button', class:'card', 'aria-label':`${es}. Tap to see the meaning`},
         h('span',{class:'front'}, pic ? h('span',{class:'pic','aria-hidden':'true'}, pic) : null, h('span',{class:'es'}, es)),

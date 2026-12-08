@@ -1,6 +1,6 @@
 // Spanish Explorers: offline support.
 // When you change index.html, bump the version below so phones pick up the new copy.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `spanish-explorers-${VERSION}`;
 const APP_SHELL = [
   './',
