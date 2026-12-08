@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f8f8f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Explorers 2">
+<title>Spanish Explorers 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: a printed workbook with a chapter rail on the left; the teacher's
+     highlighter and handwritten margin notes are the one flourish. */
+  --paper:#fff8e6;
+  --surface:#ffffff;
+  --ink:#1c2541;
+  --muted:#596284;
+  --line:#dce1f0;
+  --cobalt:#0f8282;
+  --cobalt-soft:#dff3f1;
+  --on-cobalt:#ffffff;
+  --marigold:#f4b52e;
+  --hl:rgba(244,181,46,.5);
+  --good:#1d8352;
+  --good-soft:#e1f3e9;
+  --bad:#c13a3a;
+  --bad-soft:#fbe8e7;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --hand:'Caveat','Segoe Print','Comic Sans MS',cursive;
+  --radius:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1327; --surface:#171c36; --ink:#e8ebf7; --muted:#9ca5c6; --line:#2a3157;
+    --cobalt:#5fd3cb; --cobalt-soft:#173a38; --on-cobalt:#0f1327;
+    --marigold:#f6c55a; --hl:rgba(246,197,90,.3);
+    --good:#56c993; --good-soft:#143127; --bad:#ff8585; --bad-soft:#3b1d24;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1327; --surface:#171c36; --ink:#e8ebf7; --muted:#9ca5c6; --line:#2a3157;
+  --cobalt:#5fd3cb; --cobalt-soft:#173a38; --on-cobalt:#0f1327;
+  --marigold:#f6c55a; --hl:rgba(246,197,90,.3);
+  --good:#56c993; --good-soft:#143127; --bad:#ff8585; --bad-soft:#3b1d24;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--cobalt)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px;border-radius:6px}
+mark{background:linear-gradient(100deg,transparent 0 2%,var(--hl) 3% 96%,transparent 97%);color:inherit;padding:0 .12em;border-radius:3px}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--surface);padding:22px 16px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);padding:0 8px}
+.brand b{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.brand span{font-size:13px;color:var(--muted)}
+.tiles{height:12px;border-radius:3px;background-color:var(--cobalt-soft);
+  background-image:radial-gradient(circle,var(--marigold) 0 18%,transparent 19%),
+  conic-gradient(from 45deg,var(--cobalt) 0 25%,transparent 0 50%,var(--cobalt) 0 75%,transparent 0);
+  background-size:24px 24px,12px 12px;background-position:6px 0,0 0}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:grid;grid-template-columns:30px 1fr;gap:2px 8px;align-items:center;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.nav a:hover{background:var(--cobalt-soft)}
+.nav a[aria-current="page"]{background:var(--cobalt-soft);box-shadow:inset 3px 0 0 var(--cobalt)}
+.nav .n{font-family:var(--display);font-weight:700;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav .t{font-weight:700;font-size:15px}
+.nav .bar{grid-column:2;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.nav .bar i{display:block;height:100%;background:var(--cobalt);border-radius:2px;transition:width .4s}
+.nav a.home{grid-template-columns:30px 1fr}
+.rail-foot{margin-top:auto;font-size:13px;color:var(--muted);padding:0 8px;display:flex;flex-direction:column;gap:8px}
+.linkbtn{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;text-align:left}
+.linkbtn.armed{color:var(--bad);font-weight:700}
+
+main{padding:40px clamp(16px,5vw,64px) 80px;min-width:0}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+
+/* ---------- home ---------- */
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+.buy b{font-family:var(--display);font-size:19px;display:block}
+.buy p{color:var(--muted);font-size:15px;max-width:52ch}
+.hero{position:relative;display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(46px,8.5vw,92px);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.hero .subtitle{font-family:var(--display);font-size:clamp(20px,2.6vw,26px);font-weight:500;color:var(--muted);letter-spacing:-.01em}
+.note{font-family:var(--hand);font-size:26px;line-height:1.05;color:var(--cobalt);transform:rotate(-4deg);display:inline-block}
+.subrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.hero .note{text-align:center}
+.hero .note small{display:block;font-size:19px;color:var(--muted)}
+.overall{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:10px}
+.meter{flex:1 1 220px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--cobalt);transition:width .5s}
+.overall .pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted);font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--cobalt);background:var(--cobalt);color:var(--on-cobalt);border-radius:999px;padding:10px 20px;font-weight:700;text-decoration:none;cursor:pointer;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--cobalt)}
+.btn.small{padding:6px 14px;font-size:14px}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how div{border-top:3px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.how b{font-family:var(--display);font-size:19px}
+.how p{color:var(--muted);font-size:15px}
+
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.chap{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.chap:hover{transform:translateY(-2px);border-color:var(--cobalt)}
+.chap .n{font-family:var(--display);font-weight:800;font-size:34px;color:var(--cobalt);line-height:1;font-variant-numeric:tabular-nums}
+.chap h3{font-size:22px}
+.chap p{color:var(--muted);font-size:15px;flex:1}
+.chap .foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chap .foot .meter{height:6px;flex:1}
+.chap.complete{border-color:var(--good)}
+.chap.complete .n{color:var(--good)}
+.fine{font-size:14px;color:var(--muted)}
+
+/* ---------- chapter ---------- */
+.ch-head{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;position:relative}
+.ch-head .num{grid-row:span 2;font-family:var(--display);font-weight:800;font-size:clamp(64px,11vw,120px);line-height:.8;color:var(--cobalt);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ch-head h1{font-size:clamp(36px,6vw,58px);font-weight:800}
+.ch-head .sub{font-family:var(--display);color:var(--muted);font-size:20px;font-weight:500}
+.bigidea{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px;align-items:start}
+.bigidea p{font-size:19px;max-width:62ch}
+.bigidea .note{font-size:24px;margin-top:4px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.status .dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.status.complete{color:var(--good)}
+.status.complete .dot{background:var(--good)}
+
+.section{display:flex;flex-direction:column;gap:14px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sec-head .k{font-family:var(--display);font-weight:800;font-size:15px;color:var(--cobalt);font-variant-numeric:tabular-nums}
+.sec-head h2{font-size:26px;font-weight:700}
+.sec-head .done-tag{margin-left:auto;font-size:13px;font-weight:700;color:var(--good);white-space:nowrap}
+.instr{color:var(--muted);font-size:15px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.card{position:relative;min-height:112px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:14px 14px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.card:hover{border-color:var(--cobalt)}
+.card .pic{font-size:52px;line-height:1;display:block;margin-bottom:4px}
+.card .es{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.15;padding-right:28px}
+.card .en{font-weight:700;font-size:17px}
+.card .cn{font-size:13px;color:var(--muted);line-height:1.35}
+.card .side-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card .back{display:none}
+.card.flipped{background:var(--cobalt-soft);border-color:var(--cobalt)}
+.card.flipped .front{display:none}
+.card.flipped .back{display:flex;flex-direction:column;gap:3px}
+.card.anim{animation:flip .28s ease}
+@keyframes flip{0%{transform:perspective(600px) rotateX(0)}50%{transform:perspective(600px) rotateX(80deg)}100%{transform:perspective(600px) rotateX(0)}}
+.say{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;color:var(--cobalt);padding:0}
+.say:hover{border-color:var(--cobalt)}
+.say svg{width:15px;height:15px}
+.no-tts .say,.no-tts .say-inline{display:none}
+.say-inline{display:inline-grid;place-items:center;vertical-align:middle;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--cobalt);cursor:pointer;padding:0;margin-left:6px}
+.say-inline svg{width:13px;height:13px}
+
+.tip{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--marigold);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.tip b{font-family:var(--display);font-size:18px}
+.tip p{max-width:65ch}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--cobalt)}
+
+/* exercises */
+.items{display:flex;flex-direction:column;gap:12px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.item.ok{border-color:var(--good)}
+.item .q{font-weight:700;font-size:17px}
+.item .q .qn{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:700;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--cobalt)}
+.opt.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);text-decoration:line-through;cursor:default}
+.opt:disabled{cursor:default}
+.fb{font-size:15px;border-radius:8px;padding:10px 12px}
+.fb.good{background:var(--good-soft);color:var(--ink)}
+.fb.good b{color:var(--good)}
+.fb.bad{background:var(--bad-soft);color:var(--ink)}
+.fb.bad b{color:var(--bad)}
+
+.fill-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fill-row input{font:inherit;font-size:18px;border:2px solid var(--line);border-radius:8px;padding:7px 12px;background:var(--paper);color:var(--ink);min-width:0;width:220px;max-width:100%}
+.fill-row input:focus{border-color:var(--cobalt);outline:none}
+.item.ok input{border-color:var(--good);background:var(--good-soft)}
+.accents{display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:sticky;top:8px;z-index:2;background:var(--paper);padding:6px 0}
+.accents span{font-size:13px;color:var(--muted);margin-right:4px}
+.accents button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:18px;font-weight:700;cursor:pointer}
+.accents button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.tile{border:2px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 14px;text-align:left;cursor:pointer;font-weight:700;font-size:16px;min-height:48px}
+.tile:hover:not(:disabled){border-color:var(--cobalt)}
+.tile.sel{border-color:var(--cobalt);background:var(--cobalt-soft)}
+.tile.paired{border-color:var(--good);background:var(--good-soft);color:var(--good);cursor:default}
+.tile.miss{animation:shake .35s}
+.tile.es{font-family:var(--display);font-size:20px}
+.match .col:last-child .tile{font-size:34px;text-align:center}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* build */
+.answer-line{min-height:54px;border-bottom:2px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}
+.answer-line:empty::before{content:"Tap words below to build the sentence";color:var(--muted);font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.word{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 12px;font-family:var(--display);font-weight:700;font-size:18px;cursor:pointer}
+.word:hover{border-color:var(--cobalt)}
+.answer-line .word{background:var(--cobalt-soft);border-color:var(--cobalt)}
+.item.ok .answer-line .word{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* dialogue */
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px}
+.scene{font-size:15px;color:var(--muted);font-style:italic}
+.bubble{max-width:80%;padding:10px 14px;border-radius:14px;display:flex;flex-direction:column;gap:2px}
+.bubble .who{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bubble .es{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.25}
+.bubble .en{font-size:14px;color:var(--muted)}
+.bubble.npc{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.bubble.me{background:var(--cobalt);color:var(--on-cobalt);align-self:flex-end;border-bottom-right-radius:4px}
+.bubble.me .who,.bubble.me .en{color:var(--on-cobalt);opacity:.8}
+.chat .opts{flex-direction:column;align-items:flex-end}
+.chat .opt{text-align:right;border-radius:14px}
+.chat .end{align-self:center;font-family:var(--hand);font-size:26px;color:var(--good)}
+
+/* speak & journal */
+.check{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--good)}
+.prompt-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.prompt-list li::marker{color:var(--cobalt);font-weight:700}
+textarea{width:100%;min-height:150px;font:inherit;font-size:18px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 14px;resize:vertical;
+  background-color:var(--surface);
+  background-image:linear-gradient(to bottom,transparent 31px,var(--line) 31px,var(--line) 32px);
+  background-size:100% 32px;background-attachment:local;line-height:32px}
+textarea:focus{outline:none;border-color:var(--cobalt)}
+.saved{font-size:13px;color:var(--muted)}
+
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+.celebrate{background:var(--good-soft);border:1px solid var(--good);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.celebrate .note{color:var(--good);transform:rotate(-2deg);font-size:30px}
+
+/* ---------- responsive ---------- */
+@media (max-width:880px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:sticky;top:0;height:auto;z-index:5;flex-direction:row;align-items:center;padding:10px 12px;gap:12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .rail .tiles,.rail-foot,.brand span{display:none}
+  .brand b{font-size:17px;white-space:nowrap}
+  .nav{flex-direction:row;gap:4px}
+  .nav a{grid-template-columns:auto auto;white-space:nowrap;padding:7px 10px}
+  .nav .bar{display:none}
+  .nav a.home{display:none}
+  .accents{top:64px}
+  main{padding-top:28px}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .how{grid-template-columns:1fr}
+  .bigidea{grid-template-columns:1fr}
+  .match{gap:8px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card .pic{font-size:52px;line-height:1;display:block;margin-bottom:4px}
+.card .es{font-size:18px}
+  .bubble{max-width:92%}
+  .ch-head{grid-template-columns:1fr}
+  .ch-head .num{grid-row:auto}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#inicio"><b>Spanish<br>Explorers 2</b><span>Ages 7–11</span></a>
+    <div class="tiles" aria-hidden="true"></div>
+    <nav class="nav" id="nav" aria-label="Chapters"></nav>
+    <div class="rail-foot">
+      <p>Progress is saved in this browser only.</p>
+      <button class="linkbtn" id="install" type="button" hidden>Install the app</button>
+      <button class="linkbtn" id="reset" type="button">Reset my progress</button>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+/* ================= CONTENT ================= */
+const CH = [{"id": "casa", "num": "01", "title": "Mi casa", "sub": "My home", "big": "Welcome home! Let’s learn the Spanish words for the rooms and things in your house.", "margin": "¡Tú puedes!", "cards": [["la casa", "house", "say: KAH-sah", "🏠"], ["la puerta", "door", "say: PWEHR-tah", "🚪"], ["la ventana", "window", "say: vehn-TAH-nah", "🪟"], ["la cama", "bed", "say: KAH-mah", "🛏️"], ["la silla", "chair", "say: SEE-yah", "🪑"], ["el sofá", "sofa", "say: soh-FAH", "🛋️"], ["la cocina", "kitchen", "say: koh-SEE-nah", "🍳"], ["el baño", "bathroom", "say: BAH-nyoh", "🛁"], ["la luz", "light", "say: loos", "💡"], ["la llave", "key", "say: YAH-veh", "🔑"]], "tip": {"t": "For grown-ups", "p": "Put sticky notes on things around the house with their Spanish names: la puerta, la silla, la cama."}, "blocks": [{"type": "match", "title": "Match the picture", "pairs": [["la cama", "🛏️"], ["la puerta", "🚪"], ["la silla", "🪑"], ["el baño", "🛁"], ["la llave", "🔑"]]}, {"type": "mc", "title": "Where is it?", "items": [{"q": "You sleep in…", "o": ["la cama", "la cocina", "la puerta"], "a": 0, "why": "The answer is “la cama.”"}, {"q": "You cook food in…", "o": ["el baño", "la cocina", "el sofá"], "a": 1, "why": "The answer is “la cocina.”"}, {"q": "You open the door with…", "o": ["la luz", "la llave", "la silla"], "a": 1, "why": "The answer is “la llave.”"}]}, {"type": "speak", "title": "Say it out loud", "intro": "Say each line out loud. Tap the speaker to hear it first.", "lines": ["Esta es mi casa.", "En mi casa hay ___.", "Me gusta mi cama."]}]}, {"id": "numeros", "num": "02", "title": "Más números", "sub": "Numbers 11 to 20", "big": "You can count to ten. Now let’s keep going all the way to veinte (twenty)!", "margin": "¡Tú puedes!", "cards": [["once", "eleven", "say: OHN-seh", "⚽"], ["doce", "twelve", "say: DOH-seh", "🥚"], ["trece", "thirteen", "say: TREH-seh", "🐞"], ["catorce", "fourteen", "say: kah-TOHR-seh", "🌷"], ["quince", "fifteen", "say: KEEN-seh", "🎀"], ["dieciséis", "sixteen", "say: dyeh-see-SAYS", "🚗"], ["diecisiete", "seventeen", "say: dyeh-see-SYEH-teh", "🍭"], ["dieciocho", "eighteen", "say: dyeh-see-OH-choh", "🎓"], ["diecinueve", "nineteen", "say: dyeh-see-NWEH-veh", "🍪"], ["veinte", "twenty", "say: BAYN-teh", "🧮"]], "tip": {"t": "For grown-ups", "p": "Count to 20 together while brushing teeth. Twenty seconds is just right!"}, "blocks": [{"type": "fill", "title": "Count and write", "intro": "Count the pictures. Type the number in Spanish.", "items": [{"p": "🐞🐞🐞🐞🐞🐞🐞🐞🐞🐞🐞  ¿Cuántos?", "a": ["once"]}, {"p": "🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚  ¿Cuántos?", "a": ["doce"]}, {"p": "🌷🌷🌷🌷🌷🌷🌷🌷🌷🌷🌷🌷🌷  ¿Cuántos?", "a": ["trece"]}, {"p": "🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪  ¿Cuántos?", "a": ["quince"]}]}, {"type": "fill", "title": "Fill in the missing vowels", "intro": "Type the whole word.", "items": [{"p": "⚽  _nc_", "a": ["once"], "h": "Fill in the vowels: a, e, i, o, u."}, {"p": "🥚  d_c_", "a": ["doce"], "h": "Fill in the vowels: a, e, i, o, u."}, {"p": "🎀  q__nc_", "a": ["quince"], "h": "Fill in the vowels: a, e, i, o, u."}, {"p": "🧮  v__nt_", "a": ["veinte"], "h": "Fill in the vowels: a, e, i, o, u."}]}, {"type": "mc", "title": "Number puzzles", "items": [{"q": "diez + uno = ?", "o": ["once", "doce", "veinte"], "a": 0, "why": "The answer is “once.”"}, {"q": "Which number comes after diecinueve?", "o": ["dieciocho", "veinte", "quince"], "a": 1, "why": "The answer is “veinte.”"}, {"q": "diez + diez = ?", "o": ["veinte", "doce", "trece"], "a": 0, "why": "The answer is “veinte.”"}]}, {"type": "speak", "title": "Say it out loud", "intro": "Say each line out loud. Tap the speaker to hear it first.", "lines": ["Once, doce, trece, catorce, quince.", "Dieciséis, diecisiete, dieciocho, diecinueve, veinte.", "¡Puedo contar hasta veinte!"]}]}, {"id": "sentimientos", "num": "03", "title": "¿Cómo te sientes?", "sub": "Feelings", "big": "Happy, sad, sleepy, surprised… Let’s learn how to say how you feel!", "margin": "¡Tú puedes!", "cards": [["estoy", "I am", "say: ehs-TOY", "🙋"], ["feliz", "happy", "say: feh-LEES", "😄"], ["triste", "sad", "say: TREES-teh", "😢"], ["enojado · enojada", "angry", "say: eh-noh-HAH-doh · eh-noh-HAH-dah", "😠"], ["cansado · cansada", "tired", "say: kahn-SAH-doh · kahn-SAH-dah", "🥱"], ["asustado · asustada", "scared", "say: ah-soos-TAH-doh · ah-soos-TAH-dah", "😨"], ["sorprendido · sorprendida", "surprised", "say: sohr-prehn-DEE-doh · sohr-prehn-DEE-dah", "😲"], ["nervioso · nerviosa", "nervous", "say: nehr-VYOH-soh · nehr-VYOH-sah", "😬"], ["tranquilo · tranquila", "calm", "say: trahn-KEE-loh · trahn-KEE-lah", "😌"], ["enfermo · enferma", "sick", "say: ehn-FEHR-moh · ehn-FEHR-mah", "🤒"]], "tip": {"t": "For grown-ups", "p": "At bedtime, ask ¿Cómo te sientes? (How do you feel?). Many feeling words change for boys and girls: cansado, cansada."}, "blocks": [{"type": "match", "title": "Match the feelings", "pairs": [["feliz", "😄"], ["triste", "😢"], ["enojado", "😠"], ["asustado", "😨"], ["cansado", "🥱"]]}, {"type": "mc", "title": "How do you feel?", "items": [{"q": "You got a new puppy! Estoy…", "o": ["triste", "feliz", "enfermo"], "a": 1, "why": "The answer is “feliz.”"}, {"q": "You have a fever. Estoy…", "o": ["enfermo", "feliz", "sorprendido"], "a": 0, "why": "The answer is “enfermo.”"}, {"q": "It’s very late at night. Estoy…", "o": ["cansado", "sorprendido", "enojado"], "a": 0, "why": "The answer is “cansado.”"}]}, {"type": "fill", "title": "Fill in the missing vowels", "intro": "Type the whole word.", "items": [{"p": "😄  f_l_z", "a": ["feliz"], "h": "Fill in the vowels: a, e, i, o, u."}, {"p": "😢  tr_st_", "a": ["triste"], "h": "Fill in the vowels: a, e, i, o, u."}, {"p": "🤒  _nf_rm_", "a": ["enfermo"], "h": "Fill in the vowels: a, e, i, o, u."}]}, {"type": "speak", "title": "Say it out loud", "intro": "Say each line out loud. Tap the speaker to hear it first.", "lines": ["¿Cómo te sientes?", "Estoy feliz.", "Hoy estoy ___."]}]}, {"id": "opuestos", "num": "04", "title": "Los opuestos", "sub": "Opposites", "big": "Big or small? Fast or slow? Let’s learn words that come in opposite pairs!", "margin": "¡Tú puedes!", "cards": [["grande", "big", "say: GRAHN-deh", "🦖"], ["pequeño · pequeña", "small", "say: peh-KEH-nyoh · peh-KEH-nyah", "🐜"], ["alto · alta", "tall", "say: AHL-toh · AHL-tah", "🦒"], ["bajo · baja", "short", "say: BAH-hoh · BAH-hah", "🐧"], ["caliente", "hot", "say: kah-LYEHN-teh", "🔥"], ["frío · fría", "cold", "say: FREE-oh · FREE-ah", "🧊"], ["rápido · rápida", "fast", "say: RAH-pee-doh · RAH-pee-dah", "🏎️"], ["lento · lenta", "slow", "say: LEHN-toh · LEHN-tah", "🐌"], ["arriba", "up", "say: ah-RREE-bah", "⬆️"], ["abajo", "down", "say: ah-BAH-hoh", "⬇️"]], "tip": {"t": "For grown-ups", "p": "Play “opposites”: you say grande, your child answers pequeño. Then switch!"}, "blocks": [{"type": "match", "title": "Match the opposites", "pairs": [["grande", "🦖"], ["pequeño", "🐜"], ["caliente", "🔥"], ["frío", "🧊"], ["lento", "🐌"]]}, {"type": "mc", "title": "Opposite puzzles", "items": [{"q": "The opposite of grande is…", "o": ["alto", "pequeño", "rápido"], "a": 1, "why": "The answer is “pequeño.”"}, {"q": "A race car is…", "o": ["lento", "rápido", "bajo"], "a": 1, "why": "The answer is “rápido.”"}, {"q": "Ice is…", "o": ["caliente", "frío", "grande"], "a": 1, "why": "The answer is “frío.”"}]}, {"type": "build", "title": "Unscramble the words", "items": [{"en": "🐌  Spell the word", "a": "lento", "x": [], "j": ""}, {"en": "🦒  Spell the word", "a": "alto", "x": [], "j": ""}, {"en": "🔥  Spell the word", "a": "caliente", "x": [], "j": ""}]}, {"type": "speak", "title": "Say it out loud", "intro": "Say each line out loud. Tap the speaker to hear it first.", "lines": ["El fuego es caliente.", "El helado es frío.", "¡Arriba! ¡Abajo!"]}]}, {"id": "dias", "num": "05", "title": "Los días", "sub": "Days of the week", "big": "Lunes, martes, miércoles… Let’s learn the days of the week and talk about today and tomorrow!", "margin": "¡Tú puedes!", "cards": [["lunes", "Monday", "say: LOO-nehs", "🎒"], ["martes", "Tuesday", "say: MAHR-tehs", "🌮"], ["miércoles", "Wednesday", "say: MYEHR-koh-lehs", "🎨"], ["jueves", "Thursday", "say: HWEH-vehs", "📚"], ["viernes", "Friday", "say: VYEHR-nehs", "🍕"], ["sábado", "Saturday", "say: SAH-bah-doh", "🛝"], ["domingo", "Sunday", "say: doh-MEEN-goh", "🥞"], ["hoy", "today", "say: oy", "📅"], ["mañana", "tomorrow", "say: mah-NYAH-nah", "🌄"], ["la semana", "week", "say: seh-MAH-nah", "🗓️"]], "tip": {"t": "For grown-ups", "p": "Every morning, ask ¿Qué día es hoy? (What day is today?). Fun fact: in Spanish, days don’t start with a capital letter."}, "blocks": [{"type": "mc", "title": "Day puzzles", "items": [{"q": "The day after lunes is…", "o": ["martes", "jueves", "domingo"], "a": 0, "why": "The answer is “martes.”"}, {"q": "Many kids have no school on…", "o": ["miércoles", "sábado", "jueves"], "a": 1, "why": "The answer is “sábado.”"}, {"q": "Hoy es viernes. Mañana es…", "o": ["sábado", "lunes", "martes"], "a": 0, "why": "The answer is “sábado.”"}]}, {"type": "fill", "title": "Fill in the missing vowels", "intro": "Type the whole word.", "items": [{"p": "🍕  v__rn_s", "a": ["viernes"], "h": "Fill in the vowels: a, e, i, o, u."}, {"p": "🥞  d_m_ng_", "a": ["domingo"], "h": "Fill in the vowels: a, e, i, o, u."}, {"p": "🌮  m_rt_s", "a": ["martes"], "h": "Fill in the vowels: a, e, i, o, u."}, {"p": "🌄  m_ñ_n_", "a": ["mañana"], "h": "Fill in the vowels: a, e, i, o, u."}]}, {"type": "speak", "title": "Say it out loud", "intro": "Say each line out loud. Tap the speaker to hear it first.", "lines": ["Hoy es ___.", "Mañana es ___.", "Mi día favorito es el sábado."]}]}, {"id": "ciudad", "num": "06", "title": "En la ciudad", "sub": "Around town", "big": "Beep beep! Let’s explore the city and learn the names of places and ways to get around.", "margin": "¡Tú puedes!", "cards": [["la ciudad", "city", "say: syoo-DAHD", "🏙️"], ["el parque", "park", "say: PAHR-keh", "⛲"], ["el hospital", "hospital", "say: ohs-pee-TAHL", "🏥"], ["la tienda", "store", "say: TYEHN-dah", "🏪"], ["la biblioteca", "library", "say: bee-blyoh-TEH-kah", "📚"], ["el coche", "car", "say: KOH-cheh", "🚗"], ["el tren", "train", "say: trehn", "🚆"], ["la bicicleta", "bicycle", "say: bee-see-KLEH-tah", "🚲"], ["el avión", "airplane", "say: ah-VYOHN", "✈️"], ["la calle", "street", "say: KAH-yeh", "🚦"]], "tip": {"t": "For grown-ups", "p": "On drives or walks, point and ask ¿Qué es? (What is it?): ¡Es un parque! ¡Es una tienda!"}, "blocks": [{"type": "match", "title": "Match the picture", "pairs": [["el hospital", "🏥"], ["la bicicleta", "🚲"], ["el avión", "✈️"], ["el tren", "🚆"], ["la tienda", "🏪"]]}, {"type": "fill", "title": "Count and write", "intro": "Count the pictures. Type the number in Spanish.", "items": [{"p": "🚗🚗🚗🚗🚗  ¿Cuántos?", "a": ["cinco"]}, {"p": "🚲🚲🚲  ¿Cuántos?", "a": ["tres"]}, {"p": "✈️✈️✈️✈️  ¿Cuántos?", "a": ["cuatro"]}]}, {"type": "mc", "title": "Town questions", "items": [{"q": "You borrow books at…", "o": ["el parque", "la biblioteca", "el tren"], "a": 1, "why": "The answer is “la biblioteca.”"}, {"q": "You see a doctor at…", "o": ["el hospital", "la tienda", "la calle"], "a": 0, "why": "The answer is “el hospital.”"}, {"q": "Which one flies?", "o": ["el coche", "el avión", "la bicicleta"], "a": 1, "why": "The answer is “el avión.”"}]}, {"type": "speak", "title": "Say it out loud", "intro": "Say each line out loud. Tap the speaker to hear it first.", "lines": ["¡Vamos al parque!", "Me gusta el tren.", "Mi ciudad se llama ___."]}]}, {"id": "naturaleza", "num": "07", "title": "La naturaleza", "sub": "Nature", "big": "Let’s go outside! Learn the Spanish words for trees, flowers, the sky, and the sea.", "margin": "¡Tú puedes!", "cards": [["el árbol", "tree", "say: AHR-bohl", "🌳"], ["la flor", "flower", "say: flohr", "🌸"], ["el sol", "sun", "say: sohl", "☀️"], ["la luna", "moon", "say: LOO-nah", "🌕"], ["la estrella", "star", "say: ehs-TREH-yah", "⭐"], ["el río", "river", "say: REE-oh", "🏞️"], ["la montaña", "mountain", "say: mohn-TAH-nyah", "⛰️"], ["la playa", "beach", "say: PLAH-yah", "🏖️"], ["el mar", "sea", "say: mahr", "🌊"], ["la mariposa", "butterfly", "say: mah-ree-POH-sah", "🦋"], ["la hoja", "leaf", "say: OH-hah", "🍃"]], "tip": {"t": "For grown-ups", "p": "Take a nature walk in Spanish: pick up una hoja, find un árbol, and look for la luna at night."}, "blocks": [{"type": "match", "title": "Match the picture", "pairs": [["la luna", "🌕"], ["la montaña", "⛰️"], ["la playa", "🏖️"], ["la mariposa", "🦋"], ["el mar", "🌊"]]}, {"type": "build", "title": "Unscramble the words", "items": [{"en": "☀️  Spell the word", "a": "sol", "x": [], "j": ""}, {"en": "🌸  Spell the word", "a": "flor", "x": [], "j": ""}, {"en": "🍃  Spell the word", "a": "hoja", "x": [], "j": ""}, {"en": "🌕  Spell the word", "a": "luna", "x": [], "j": ""}]}, {"type": "mc", "title": "Nature questions", "items": [{"q": "At night you can see…", "o": ["el sol", "la luna", "la playa"], "a": 1, "why": "The answer is “la luna.”"}, {"q": "Which one can fly?", "o": ["la mariposa", "el árbol", "el río"], "a": 0, "why": "The answer is “la mariposa.”"}, {"q": "Where do you build sandcastles?", "o": ["la montaña", "la playa", "el río"], "a": 1, "why": "The answer is “la playa.”"}]}, {"type": "speak", "title": "Say it out loud", "intro": "Say each line out loud. Tap the speaker to hear it first.", "lines": ["¡Mira la luna!", "Me gusta la playa.", "Las flores son bonitas."]}]}, {"id": "salvajes", "num": "08", "title": "Animales salvajes", "sub": "Wild animals", "big": "Roar! Splash! Let’s meet animals from the jungle, the grasslands, and the ocean.", "margin": "¡Tú puedes!", "cards": [["el elefante", "elephant", "say: eh-leh-FAHN-teh", "🐘"], ["el mono", "monkey", "say: MOH-noh", "🐒"], ["el oso", "bear", "say: OH-soh", "🐻"], ["la serpiente", "snake", "say: sehr-PYEHN-teh", "🐍"], ["la tortuga", "turtle", "say: tohr-TOO-gah", "🐢"], ["el tiburón", "shark", "say: tee-boo-ROHN", "🦈"], ["la ballena", "whale", "say: bah-YEH-nah", "🐋"], ["el pulpo", "octopus", "say: POOL-poh", "🐙"], ["el cocodrilo", "crocodile", "say: koh-koh-DREE-loh", "🐊"], ["la cebra", "zebra", "say: SEH-brah", "🦓"]], "tip": {"t": "For grown-ups", "p": "Visit a zoo or aquarium, or watch a nature show, and name the animals in Spanish together."}, "blocks": [{"type": "match", "title": "Match the animals", "pairs": [["el elefante", "🐘"], ["el mono", "🐒"], ["el tiburón", "🦈"], ["el pulpo", "🐙"], ["la cebra", "🦓"]]}, {"type": "fill", "title": "Count and write", "intro": "Count the pictures. Type the number in Spanish.", "items": [{"p": "🐒🐒🐒🐒🐒🐒  ¿Cuántos?", "a": ["seis"]}, {"p": "🐙🐙🐙🐙🐙🐙🐙🐙  ¿Cuántos?", "a": ["ocho"]}, {"p": "🐢🐢🐢🐢🐢🐢🐢🐢🐢🐢🐢🐢  ¿Cuántos?", "a": ["doce"]}]}, {"type": "build", "title": "Unscramble the animals", "items": [{"en": "🐻  Spell the word", "a": "oso", "x": [], "j": ""}, {"en": "🐙  Spell the word", "a": "pulpo", "x": [], "j": ""}, {"en": "🦓  Spell the word", "a": "cebra", "x": [], "j": ""}]}, {"type": "mc", "title": "Animal riddles", "items": [{"q": "Which animal lives in the sea?", "o": ["el oso", "el pulpo", "la cebra"], "a": 1, "why": "The answer is “el pulpo.”"}, {"q": "Which animal has a very long trunk?", "o": ["el elefante", "el mono", "la tortuga"], "a": 0, "why": "The answer is “el elefante.”"}, {"q": "Which animal is very slow?", "o": ["el tiburón", "la tortuga", "el mono"], "a": 1, "why": "The answer is “la tortuga.”"}]}, {"type": "speak", "title": "Say it out loud", "intro": "Say each line out loud. Tap the speaker to hear it first.", "lines": ["El elefante es grande.", "La tortuga es lenta.", "Mi animal favorito es ___."]}]}, {"id": "trabajos", "num": "09", "title": "Los trabajos", "sub": "Community helpers", "big": "Who helps in your town? Let’s learn the names of jobs, and say what you want to be!", "margin": "¡Tú puedes!", "cards": [["el médico · la médica", "doctor", "say: MEH-dee-koh · MEH-dee-kah", "🩺"], ["el maestro · la maestra", "teacher", "say: mah-EHS-troh · mah-EHS-trah", "📝"], ["el bombero · la bombera", "firefighter", "say: bohm-BEH-roh · bohm-BEH-rah", "🚒"], ["el policía · la policía", "police officer", "say: poh-lee-SEE-ah", "👮"], ["el cocinero · la cocinera", "cook", "say: koh-see-NEH-roh · koh-see-NEH-rah", "🍲"], ["el granjero · la granjera", "farmer", "say: grahn-HEH-roh · grahn-HEH-rah", "🚜"], ["el artista · la artista", "artist", "say: ahr-TEES-tah", "🎨"], ["el dentista · la dentista", "dentist", "say: dehn-TEES-tah", "🦷"], ["el cartero · la cartera", "mail carrier", "say: kahr-TEH-roh · kahr-TEH-rah", "📬"], ["el astronauta · la astronauta", "astronaut", "say: ahs-troh-NOW-tah", "🚀"]], "tip": {"t": "For grown-ups", "p": "Many job words change for men and women: el maestro, la maestra. Ask ¿Qué quieres ser? (What do you want to be?)"}, "blocks": [{"type": "match", "title": "Match the helpers", "pairs": [["el bombero", "🚒"], ["la dentista", "🦷"], ["el granjero", "🚜"], ["la artista", "🎨"], ["el astronauta", "🚀"]]}, {"type": "mc", "title": "Who helps?", "items": [{"q": "Who puts out fires?", "o": ["el bombero", "el cartero", "el artista"], "a": 0, "why": "The answer is “el bombero.”"}, {"q": "Who teaches at school?", "o": ["la dentista", "la maestra", "la granjera"], "a": 1, "why": "The answer is “la maestra.”"}, {"q": "Who flies to space?", "o": ["el cocinero", "el policía", "la astronauta"], "a": 2, "why": "The answer is “la astronauta.”"}]}, {"type": "fill", "title": "Fill in the missing vowels", "intro": "Type the whole word.", "items": [{"p": "🩺  m_d_c_", "a": ["médico"], "h": "Fill in the vowels: a, e, i, o, u."}, {"p": "🦷  d_nt_st_", "a": ["dentista"], "h": "Fill in the vowels: a, e, i, o, u."}, {"p": "🎨  _rt_st_", "a": ["artista"], "h": "Fill in the vowels: a, e, i, o, u."}, {"p": "📬  c_rt_r_", "a": ["cartero"], "h": "Fill in the vowels: a, e, i, o, u."}]}, {"type": "speak", "title": "Say it out loud", "intro": "Say each line out loud. Tap the speaker to hear it first.", "lines": ["¿Qué quieres ser?", "Quiero ser ___.", "¡Gracias, bomberos!"]}]}, {"id": "cumpleanos", "num": "10", "title": "¡Feliz cumpleaños!", "sub": "Birthday party", "big": "¡Vamos a celebrar! Let’s learn party words and sing Happy Birthday in Spanish.", "margin": "¡Tú puedes!", "cards": [["el cumpleaños", "birthday", "say: koom-pleh-AH-nyohs", "🎂"], ["el pastel", "cake", "say: pahs-TEHL", "🍰"], ["la vela", "candle", "say: VEH-lah", "🕯️"], ["el globo", "balloon", "say: GLOH-boh", "🎈"], ["el regalo", "present", "say: reh-GAH-loh", "🎁"], ["la fiesta", "party", "say: FYEHS-tah", "🎉"], ["la música", "music", "say: MOO-see-kah", "🎵"], ["la piñata", "piñata", "say: pee-NYAH-tah", "🪅"], ["los dulces", "candy", "say: DOOL-sehs", "🍬"], ["la corona", "crown", "say: koh-ROH-nah", "👑"], ["¡Feliz cumpleaños!", "Happy birthday!", "say: feh-LEES koom-pleh-AH-nyohs", "🥳"]], "tip": {"t": "For grown-ups", "p": "Sing “Feliz cumpleaños” to the Happy Birthday tune at the next family birthday, and count the candles in Spanish!"}, "blocks": [{"type": "match", "title": "Match the party things", "pairs": [["el pastel", "🍰"], ["el globo", "🎈"], ["el regalo", "🎁"], ["la piñata", "🪅"], ["la vela", "🕯️"]]}, {"type": "fill", "title": "Count and write", "intro": "Count the pictures. Type the number in Spanish.", "items": [{"p": "🕯️🕯️🕯️🕯️🕯️🕯️🕯️  ¿Cuántos?", "a": ["siete"]}, {"p": "🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈  ¿Cuántos?", "a": ["diez"]}, {"p": "🍬🍬🍬🍬🍬🍬🍬🍬🍬🍬🍬🍬🍬🍬  ¿Cuántos?", "a": ["catorce"]}]}, {"type": "mc", "title": "Party questions", "items": [{"q": "On the cake, you blow out…", "o": ["las velas", "los globos", "los regalos"], "a": 0, "why": "The answer is “las velas.”"}, {"q": "Inside a piñata there are…", "o": ["los dulces", "los zapatos", "los libros"], "a": 0, "why": "The answer is “los dulces.”"}, {"q": "You say to the birthday kid:", "o": ["¡Buenas noches!", "¡Feliz cumpleaños!", "¡Adiós!"], "a": 1, "why": "The answer is “¡Feliz cumpleaños!.”"}]}, {"type": "speak", "title": "Say it out loud", "intro": "Say each line out loud. Tap the speaker to hear it first.", "lines": ["¡Feliz cumpleaños!", "¡Vamos a la fiesta!", "Tengo ___ años."]}]}];
+
+/* ================= STATE ================= */
+const KEY = 'spanish-explorers-2-v1';
+let S = {done:{}, journal:{}};
+function boot(data){
+  try{ const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); S = {done:{...(saved.done||{})}, journal:{...(saved.journal||{})}}; }catch(e){}
+  if(data && data.done){ S.done = {...S.done, ...data.done}; S.journal = {...S.journal, ...(data.journal||{})}; }
+  try{ window.claude?.hot?.snapshot?.(() => S); }catch(e){}
+  render();
+  window.addEventListener('hashchange', () => { render(); window.scrollTo(0,0); });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function mark(id){ if(!S.done[id]){ S.done[id] = true; save(); refreshProgress(); } }
+
+function itemIds(ch){
+  const ids = [];
+  ch.blocks.forEach((b,bi) => {
+    if(['mc','fill','build'].includes(b.type)) b.items.forEach((_,ii) => ids.push(`${ch.id}-${bi}-${ii}`));
+    else ids.push(`${ch.id}-${bi}`);
+  });
+  return ids;
+}
+function prog(ch){ const ids = itemIds(ch); const d = ids.filter(i => S.done[i]).length; return {d, t:ids.length, p: ids.length ? d/ids.length : 0}; }
+
+/* ================= HELPERS ================= */
+function h(tag, a, ...kids){
+  const e = document.createElement(tag);
+  if(a) for(const k in a){ const v = a[k]; if(v == null || v === false) continue;
+    if(k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if(k === 'class') e.className = v;
+    else if(k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v === true ? '' : v); }
+  for(const c of kids.flat()){ if(c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)); }
+  return e;
+}
+const shuffle = arr => { const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const strict = s => s.toLowerCase().replace(/[¿?¡!.,;:"“”]/g,'').replace(/\s+/g,' ').trim();
+const loose = s => strict(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+/* text-to-speech */
+const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+if(!TTS) document.documentElement.classList.add('no-tts');
+let esVoice = null;
+function pickVoice(){ try{ const v = speechSynthesis.getVoices(); esVoice = v.find(x => /^es[-_](MX|US|419)/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)) || null; }catch(e){} }
+if(TTS){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
+function speak(text){
+  if(!TTS) return;
+  try{
+    const clean = text.replace(/___/g,'').replace(/[·…]/g,',').replace(/\s+/g,' ');
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = esVoice ? esVoice.lang : 'es-MX'; if(esVoice) u.voice = esVoice; u.rate = .85;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+function sayBtn(text, cls='say-inline'){
+  return h('button', {type:'button', class:cls, 'aria-label':`Listen: ${text}`, title:'Listen', html:SPK, onclick:e => { e.stopPropagation(); speak(text); }});
+}
+
+/* ================= NAV & PROGRESS ================= */
+function current(){ const id = location.hash.slice(1); return CH.find(c => c.id === id) ? id : 'inicio'; }
+
+function renderNav(){
+  const nav = document.getElementById('nav'); nav.innerHTML = '';
+  const cur = current();
+  nav.append(h('a', {href:'#inicio', class:'home', 'aria-current': cur==='inicio' ? 'page' : null}, h('span',{class:'n'},'—'), h('span',{class:'t'},'Start here')));
+  CH.forEach(c => {
+    const p = prog(c);
+    nav.append(h('a', {href:'#'+c.id, 'aria-current': cur===c.id ? 'page' : null},
+      h('span',{class:'n'}, c.num), h('span',{class:'t'}, c.title),
+      h('span',{class:'bar'}, h('i',{style:`width:${Math.round(p.p*100)}%`, 'data-bar':c.id}))));
+  });
+}
+function refreshProgress(){
+  CH.forEach(c => { const el = document.querySelector(`[data-bar="${c.id}"]`); if(el) el.style.width = Math.round(prog(c).p*100)+'%'; });
+  const cur = current(); const ch = CH.find(c => c.id === cur);
+  if(ch){
+    const p = prog(ch); const st = document.getElementById('status');
+    if(st){ st.className = 'status' + (p.d===p.t ? ' complete' : ''); st.lastChild.textContent = p.d===p.t ? 'Chapter complete' : `${p.d} of ${p.t} activities done`; }
+    const cel = document.getElementById('celebrate'); if(cel) cel.hidden = p.d !== p.t;
+  }
+}
+
+/* ================= VIEWS ================= */
+function render(){
+  renderNav();
+  const main = document.getElementById('main'); main.innerHTML = '';
+  const cur = current();
+  main.append(cur === 'inicio' ? homeView() : chapterView(CH.find(c => c.id === cur)));
+}
+
+function homeView(){
+  let d=0,t=0; CH.forEach(c => { const p = prog(c); d+=p.d; t+=p.t; });
+  const next = CH.find(c => prog(c).p < 1) || CH[0];
+  const started = d > 0;
+  return h('div',{class:'wrap'},
+    h('header',{class:'hero'},
+      h('span',{class:'eyebrow'},'Ages 7–11 · Spanish for kids · Book 2'),
+      h('h1',{html:"Spanish<br><mark>Explorers</mark> 2"}),
+      h('div',{class:'subrow'},
+        h('p',{class:'subtitle'},'My Next Spanish Adventure'),
+        h('span',{class:'note', 'aria-hidden':'true'},'¡Tú puedes!', h('small',null,'(you’ve got this)'))),
+      h('div',{class:'overall'},
+        h('div',{class:'meter', role:'progressbar', 'aria-valuemin':0, 'aria-valuemax':t, 'aria-valuenow':d, 'aria-label':'Overall progress'}, h('i',{style:`width:${t?Math.round(d/t*100):0}%`})),
+        h('span',{class:'pct'}, `${d} of ${t} activities`),
+        h('a',{class:'btn', href:'#'+next.id}, started ? `Keep going: ${next.title}` : 'Start Chapter 1'))
+    ),
+    h('aside',{class:'buy','aria-label':'Printable PDF'}, h('div',null,h('b',null,'Grown-ups: want the printable book?'),h('p',null,'Coloring pages, matching, tracing and word games for all 10 chapters. Print as many copies as your family needs.')), h('a',{class:'btn ghost', href:'https://payhip.com/b/HEg7C', target:'_blank', rel:'noopener'}, 'Get the printable PDF ($7.99)')),
+    h('section',{class:'how', 'aria-label':'How it works'},
+      h('div',null,h('b',null,'Picture words'),h('p',null,'Tap a card to see what it means. Tap the speaker to hear it.')),
+      h('div',null,h('b',null,'Practice, no pressure'),h('p',null,'Every quiz gives you unlimited tries and explains the answer.')),
+      h('div',null,h('b',null,'Say it out loud'),h('p',null,'Every chapter ends with lines to say to a grown-up or a friend.'))
+    ),
+    h('section',{class:'section'},
+      h('div',{class:'sec-head'}, h('h2',null,'Chapters')),
+      h('div',{class:'chapters'}, CH.map(c => { const p = prog(c);
+        return h('a',{class:'chap'+(p.d===p.t?' complete':''), href:'#'+c.id},
+          h('span',{class:'n'},c.num), h('h3',null,c.title), h('p',null,c.sub),
+          h('span',{class:'foot'}, h('span',{class:'meter'}, h('i',{style:`width:${Math.round(p.p*100)}%`})), p.d===p.t ? '¡Hecho! Done' : `${p.d}/${p.t}`));
+      }))
+    ),
+    h('p',{class:'fine'}, TTS ? 'Audio uses your device’s built-in Spanish voice, so it can sound a little robotic. Progress and journal entries are saved in this browser only.' : 'Your browser doesn’t offer a speech voice, so the listen buttons are hidden. Progress and journal entries are saved in this browser only.')
+  );
+}
+
+function chapterView(ch){
+  const idx = CH.indexOf(ch); const p = prog(ch);
+  let sec = 0; const k = () => `${parseInt(ch.num,10)}.${++sec}`;
+  const wrap = h('div',{class:'wrap'});
+
+  wrap.append(h('header',{class:'ch-head'},
+    h('span',{class:'num','aria-hidden':'true'}, ch.num),
+    h('h1',null, ch.title), h('p',{class:'sub'}, `Chapter ${parseInt(ch.num,10)} · ${ch.sub}`)));
+  wrap.append(h('div',{class:'bigidea'},
+    h('div',{style:'display:flex;flex-direction:column;gap:12px'}, h('p',null,ch.big),
+      h('span',{id:'status', class:'status'+(p.d===p.t?' complete':'')}, h('span',{class:'dot'}), p.d===p.t ? 'Chapter complete' : `${p.d} of ${p.t} activities done`)),
+    h('span',{class:'note','aria-hidden':'true'}, ch.margin)));
+
+  // vocab
+  wrap.append(h('section',{class:'section'},
+    h('div',{class:'sec-head'}, h('span',{class:'k'},k()), h('h2',null,'Vocabulario')),
+    h('p',{class:'instr'}, TTS ? 'Tap a card to flip it. Tap the speaker to hear it.' : 'Tap a card to flip it.'),
+    h('div',{class:'cards'}, ch.cards.map(([es,en,note,pic]) => {
+      const c = h('button',{type:'button', class:'card', 'aria-label':`${es}. Tap to see the meaning`},
+        h('span',{class:'front'}, pic ? h('span',{class:'pic','aria-hidden':'true'}, pic) : null, h('span',{class:'es'}, es)),
+        h('span',{class:'back'}, h('span',{class:'side-label'}, es), h('span',{class:'en'}, en), note ? h('span',{class:'cn'}, note) : null));
+      c.addEventListener('click', () => { c.classList.toggle('flipped'); c.classList.remove('anim'); void c.offsetWidth; c.classList.add('anim'); });
+      c.append(sayBtn(es.replace(/\s+·\s+/g,'. ').replace(/^[a-zñ]{1,2}\s{2}·\s{2}/,''), 'say'));
+      return c;
+    }))));
+
+  if(ch.table){
+    wrap.append(h('section',{class:'section'},
+      h('div',{class:'sec-head'}, h('span',{class:'k'},k()), h('h2',null, ch.table.title)),
+      h('div',{class:'tbl-wrap'}, h('table',null,
+        h('thead',null, h('tr',null, ch.table.head.map(x => h('th',{scope:'col'},x)))),
+        h('tbody',null, ch.table.rows.map(r => h('tr',null, r.map(x => h('td',{html:x})))))))));
+  }
+
+  wrap.append(h('aside',{class:'tip'}, h('b',null, ch.tip.t), h('p',null, ch.tip.p)));
+
+  ch.blocks.forEach((b,bi) => wrap.append(block(ch, b, bi, k())));
+
+  wrap.append(h('div',{id:'celebrate', class:'celebrate', hidden: p.d!==p.t ? true : null},
+    h('span',{class:'note'},'¡Excelente!'),
+    h('p',null, idx < CH.length-1 ? `You finished ${ch.title}. On to the next chapter whenever you’re ready.` : 'You finished the whole workbook. That’s a real foundation in Spanish. ¡Felicidades!')));
+
+  wrap.append(h('nav',{class:'pager','aria-label':'Chapter navigation'},
+    idx > 0 ? h('a',{class:'btn ghost', href:'#'+CH[idx-1].id}, `← ${CH[idx-1].title}`) : h('a',{class:'btn ghost', href:'#inicio'}, '← All chapters'),
+    idx < CH.length-1 ? h('a',{class:'btn', href:'#'+CH[idx+1].id}, `Next: ${CH[idx+1].title} →`) : h('a',{class:'btn', href:'#inicio'}, 'Back to all chapters')));
+  return wrap;
+}
+
+function secHead(num, title, id){
+  const tag = h('span',{class:'done-tag', hidden: id && S.done[id] ? null : true}, '✓ Done');
+  return {el: h('div',{class:'sec-head'}, h('span',{class:'k'},num), h('h2',null,title), tag), tag};
+}
+
+function block(ch, b, bi, num, replay){
+  const base = `${ch.id}-${bi}`;
+  const single = ['match','dialogue','speak','journal'].includes(b.type);
+  const {el:head, tag} = secHead(num, b.title, single ? base : null);
+  const sec = h('section',{class:'section'}, head);
+  if(b.intro) sec.append(h('p',{class:'instr'}, b.intro));
+  const finish = () => { mark(base); tag.hidden = false; };
+
+  /* ---- multiple choice ---- */
+  if(b.type === 'mc'){
+    const list = h('div',{class:'items'});
+    b.items.forEach((it,ii) => {
+      const id = `${base}-${ii}`; const done = S.done[id];
+      const fb = h('div',{class:'fb good', hidden: done ? null : true, html:`<b>¡Sí!</b> ${it.why}`});
+      const box = h('div',{class:'item'+(done?' ok':'')}, h('p',{class:'q'}, h('span',{class:'qn'}, `${ii+1}.`), it.q));
+      const opts = h('div',{class:'opts'});
+      it.o.forEach((o,oi) => {
+        const btn = h('button',{type:'button', class:'opt'+(done && oi===it.a ? ' right' : ''), disabled: done ? true : null}, o);
+        btn.addEventListener('click', () => {
+          if(oi === it.a){ btn.classList.add('right'); opts.querySelectorAll('.opt').forEach(x => x.disabled = true);
+            box.classList.add('ok'); fb.className='fb good'; fb.innerHTML = `<b>¡Sí!</b> ${it.why}`; fb.hidden = false; mark(id); }
+          else { btn.classList.add('wrong'); btn.disabled = true; fb.className='fb bad'; fb.innerHTML = '<b>Not quite.</b> Try another one.'; fb.hidden = false; }
+        });
+        opts.append(btn);
+      });
+      box.append(opts, fb); list.append(box);
+    });
+    sec.append(list);
+  }
+
+  /* ---- fill in ---- */
+  if(b.type === 'fill'){
+    let last = null;
+    const acc = h('div',{class:'accents'}, h('span',null,'Accent keys:'),
+      ['á','é','í','ó','ú','ñ','ü','¿','¡'].map(ch => h('button',{type:'button','aria-label':`Insert ${ch}`, onmousedown:e => e.preventDefault(), onclick:() => {
+        const inp = last; if(!inp || inp.disabled) return;
+        const s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? s;
+        inp.value = inp.value.slice(0,s) + ch + inp.value.slice(en); inp.focus(); inp.setSelectionRange(s+1,s+1);
+      }}, ch)));
+    const list = h('div',{class:'items'});
+    b.items.forEach((it,ii) => {
+      const id = `${base}-${ii}`; const done = S.done[id];
+      const inp = h('input',{type:'text', id:`in-${id}`, autocomplete:'off', autocapitalize:'off', spellcheck:'false', 'aria-label':it.p, value: done ? it.a[0] : null, disabled: done ? true : null});
+      inp.addEventListener('focus', () => last = inp);
+      const fb = h('div',{class:'fb', hidden:true});
+      let tries = 0;
+      const box = h('div',{class:'item'+(done?' ok':'')});
+      const check = () => {
+        const v = inp.value; if(!v.trim()) { inp.focus(); return; }
+        const exact = it.a.some(a => strict(a) === strict(v));
+        const near = it.a.some(a => loose(a) === loose(v));
+        if(exact || near){
+          fb.className = 'fb good';
+          fb.innerHTML = exact ? '<b>¡Perfecto!</b>' : `<b>Correct!</b> Watch the accent: <strong>${it.a[0]}</strong>`;
+          fb.hidden = false; inp.value = it.a[0]; inp.disabled = true; chk.disabled = true; show.hidden = true; box.classList.add('ok'); mark(id);
+        } else {
+          tries++; fb.className = 'fb bad';
+          fb.innerHTML = `<b>Not yet.</b> ${it.h ? 'Hint: '+it.h : 'Check your spelling and try again.'}`; fb.hidden = false;
+          if(tries >= 2) show.hidden = false;
+        }
+      };
+      inp.addEventListener('keydown', e => { if(e.key === 'Enter') check(); });
+      const chk = h('button',{type:'button', class:'btn small', onclick:check, disabled: done ? true : null}, 'Check');
+      const show = h('button',{type:'button', class:'btn small ghost', hidden:true, onclick:() => { fb.className='fb bad'; fb.innerHTML = `The answer is <strong>${it.a[0]}</strong>. Type it in to lock it in.`; fb.hidden=false; inp.value=''; inp.focus(); }}, 'Show me');
+      box.append(h('p',{class:'q'}, h('span',{class:'qn'}, `${ii+1}.`), it.p), h('div',{class:'fill-row'}, inp, chk, show), fb);
+      list.append(box);
+    });
+    sec.append(acc, list);
+  }
+
+  /* ---- matching ---- */
+  if(b.type === 'match'){
+    const done = S.done[base];
+    const left = h('div',{class:'col'}), right = h('div',{class:'col'});
+    let selL = null, selR = null, count = 0;
+    const tryPair = () => {
+      if(!selL || !selR) return;
+      if(selL.dataset.k === selR.dataset.k){
+        [selL, selR].forEach(x => { x.classList.remove('sel'); x.classList.add('paired'); x.disabled = true; });
+        count++; if(count === b.pairs.length) finish();
+      } else {
+        const a = selL, c = selR; [a,c].forEach(x => { x.classList.remove('sel'); x.classList.remove('miss'); void x.offsetWidth; x.classList.add('miss'); });
+      }
+      selL = selR = null;
+    };
+    const mk = (txt, k, side) => {
+      const t = h('button',{type:'button', class:'tile'+(side==='L'?' es':'')+(done?' paired':''), 'data-k':k, disabled: done ? true : null}, txt);
+      t.addEventListener('click', () => {
+        if(side==='L'){ if(selL) selL.classList.remove('sel'); selL = t; } else { if(selR) selR.classList.remove('sel'); selR = t; }
+        t.classList.add('sel'); if(side==='L' && /^[A-Za-zÁÉÍÓÚáéíóúñÑ¿¡]/.test(txt) && txt.length > 2) speak(txt); tryPair();
+      });
+      return t;
+    };
+    shuffle(b.pairs.map((p,i)=>[p[0],i])).forEach(([t,i]) => left.append(mk(t,i,'L')));
+    shuffle(b.pairs.map((p,i)=>[p[1],i])).forEach(([t,i]) => right.append(mk(t,i,'R')));
+    sec.append(h('p',{class:'instr'},'Tap a Spanish word, then its match.'), h('div',{class:'match'}, left, right));
+  }
+
+  /* ---- sentence builder ---- */
+  if(b.type === 'build'){
+    const list = h('div',{class:'items'});
+    b.items.forEach((it,ii) => {
+      const id = `${base}-${ii}`; const done = S.done[id];
+      const line = h('div',{class:'answer-line'}), bank = h('div',{class:'bank'});
+      const fb = h('div',{class:'fb', hidden:true});
+      const box = h('div',{class:'item'+(done?' ok':'')});
+      const J = it.j ?? ' '; const tokens = J === '' ? [...it.a] : it.a.split(' ');
+      const move = w => { if(box.classList.contains('ok')) return; (w.parentElement === bank ? line : bank).append(w); fb.hidden = true; };
+      if(done){ tokens.forEach(t => line.append(h('span',{class:'word'}, t))); }
+      else shuffle([...tokens, ...it.x]).forEach(t => { const w = h('button',{type:'button', class:'word'}, t); w.addEventListener('click', () => move(w)); bank.append(w); });
+      const check = () => {
+        const got = [...line.children].map(x => x.textContent).join(J);
+        if(!got){ fb.className='fb bad'; fb.innerHTML='Tap the words to place them first.'; fb.hidden=false; return; }
+        if(got === it.a){ fb.className='fb good'; fb.innerHTML='<b>¡Perfecto!</b>'; fb.hidden=false; box.classList.add('ok'); bank.innerHTML=''; btns.remove(); line.append(sayBtn(it.a)); mark(id); speak(it.a); }
+        else if(J !== '' && loose(got) === loose(it.a)){ fb.className='fb bad'; fb.innerHTML='<b>So close.</b> Check the capital letter and punctuation.'; fb.hidden=false; }
+        else { fb.className='fb bad'; fb.innerHTML = J === '' ? '<b>Not quite.</b> Look at the picture and try again.' : '<b>Not quite.</b> Some words are extras you won’t need.'; fb.hidden=false; }
+      };
+      const btns = h('div',{class:'row-btns'},
+        h('button',{type:'button', class:'btn small', onclick:check}, 'Check'),
+        h('button',{type:'button', class:'btn small ghost', onclick:() => { [...line.children].forEach(w => bank.append(w)); fb.hidden = true; }}, 'Clear'));
+      box.append(h('p',{class:'q'}, h('span',{class:'qn'}, `${ii+1}.`), it.en), line, bank);
+      if(done){ line.append(sayBtn(it.a)); } else box.append(btns);
+      box.append(fb); list.append(box);
+    });
+    sec.append(list);
+  }
+
+  /* ---- dialogue ---- */
+  if(b.type === 'dialogue'){
+    const chat = h('div',{class:'chat'}, h('p',{class:'scene'}, b.scene));
+    const npc = l => h('div',{class:'bubble npc'}, h('span',{class:'who'}, b.who), h('span',{class:'es'}, l.npc, sayBtn(l.npc)), h('span',{class:'en'}, l.en));
+    const me = t => h('div',{class:'bubble me'}, h('span',{class:'who'}, 'You'), h('span',{class:'es'}, t));
+    const step = i => {
+      if(i >= b.lines.length){ chat.append(h('p',{class:'end'}, b.end)); finish(); return; }
+      const l = b.lines[i]; chat.append(npc(l));
+      if(S.done[base] && !replay){ chat.append(me(l.o.find(o => o[1])[0])); step(i+1); return; }
+      const fb = h('div',{class:'fb bad', hidden:true});
+      const opts = h('div',{class:'opts'});
+      l.o.forEach(([t, ok, why]) => {
+        const btn = h('button',{type:'button', class:'opt'}, t);
+        btn.addEventListener('click', () => {
+          if(ok){ opts.remove(); fb.remove(); chat.append(me(t)); speak(t); setTimeout(() => step(i+1), 350); }
+          else { btn.classList.add('wrong'); btn.disabled = true; fb.innerHTML = `<b>Hmm.</b> ${why}`; fb.hidden = false; }
+        });
+        opts.append(btn);
+      });
+      chat.append(opts, fb);
+    };
+    step(0);
+    const restart = h('button',{type:'button', class:'linkbtn', onclick:() => sec.replaceWith(block(ch, b, bi, num, true))}, 'Practice this conversation again');
+    sec.append(chat, restart);
+  }
+
+  /* ---- speaking ---- */
+  if(b.type === 'speak'){
+    const box = h('div',{class:'item'+(S.done[base]?' ok':'')},
+      h('ol',{class:'prompt-list'}, b.lines.map(l => h('li',null, h('span',{style:'font-family:var(--display);font-weight:600;font-size:19px'}, l), sayBtn(l)))));
+    const cb = h('input',{type:'checkbox', id:`cb-${base}`, checked: S.done[base] ? true : null});
+    cb.addEventListener('change', () => { if(cb.checked){ box.classList.add('ok'); finish(); } else { S.done[base] = false; save(); refreshProgress(); box.classList.remove('ok'); tag.hidden = true; } });
+    box.append(h('label',{class:'check', for:`cb-${base}`}, cb, 'I said it out loud'));
+    sec.append(box);
+  }
+
+  /* ---- journal ---- */
+  if(b.type === 'journal'){
+    const ta = h('textarea',{id:`j-${base}`, 'aria-label':b.prompt, placeholder:'Escribe aquí… (write here)'});
+    ta.value = S.journal[base] || '';
+    const st = h('span',{class:'saved'}, ta.value ? 'Saved in this browser.' : 'Write at least a sentence to complete this chapter’s journal.');
+    let tmr;
+    ta.addEventListener('input', () => {
+      clearTimeout(tmr); st.textContent = 'Saving…';
+      tmr = setTimeout(() => {
+        S.journal[base] = ta.value;
+        if(ta.value.trim().length >= 10){ S.done[base] = true; tag.hidden = false; } else { S.done[base] = false; tag.hidden = true; }
+        save(); refreshProgress(); st.textContent = 'Saved in this browser.';
+      }, 400);
+    });
+    sec.append(h('p',{class:'q', style:'font-weight:700'}, b.prompt), ta, st);
+  }
+  return sec;
+}
+
+/* ================= RESET ================= */
+const resetBtn = document.getElementById('reset'); let armed = null;
+resetBtn.addEventListener('click', () => {
+  if(!armed){ resetBtn.classList.add('armed'); resetBtn.textContent = 'Click again to erase all progress and journal entries';
+    armed = setTimeout(() => { armed = null; resetBtn.classList.remove('armed'); resetBtn.textContent = 'Reset my progress'; }, 4000); return; }
+  clearTimeout(armed); armed = null; S = {done:{}, journal:{}}; save();
+  resetBtn.classList.remove('armed'); resetBtn.textContent = 'Reset my progress'; render();
+});
+
+/* ================= INSTALL & OFFLINE ================= */
+if('serviceWorker' in navigator && location.protocol !== 'file:'){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+let deferredPrompt = null; const installBtn = document.getElementById('install');
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installBtn.hidden = false; });
+installBtn.addEventListener('click', async () => { if(!deferredPrompt) return; deferredPrompt.prompt(); try{ await deferredPrompt.userChoice; }catch(e){} deferredPrompt = null; installBtn.hidden = true; });
+window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
+
+/* ================= BOOT ================= */
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

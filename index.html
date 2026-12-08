@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="p:domain_verify" content="5c91e107aa394e34bf2b7d79daf99f37"/>
+<meta name="google-site-verification" content="hnUkD8lHblDMSAZKM22uVEoIW7Ro2F8K8XZOoZ8e3qo" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fun, no-stress workbooks, kids’ activity books, and student planners from A.L.E Study Co., plus free interactive Spanish practice apps.">
+<meta name="theme-color" content="#2443c9">
+<link rel="icon" type="image/png" href="talk-spanish-to-me/icons/icon-192.png">
+<title>A.L.E Study Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one publisher page, three books as cover cards; the tile band is the house mark. */
+  --paper:#f4f6fc; --surface:#fff; --ink:#18203f; --muted:#596284; --line:#dce1f0;
+  --cobalt:#2443c9; --marigold:#f4b52e;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{--paper:#0f1327;--surface:#171c36;--ink:#e8ebf7;--muted:#9ca5c6;--line:#2a3157;--cobalt:#93a8ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.tiles{height:14px;background-color:var(--cobalt);background-image:radial-gradient(circle,var(--marigold) 0 17%,transparent 19%),conic-gradient(from 45deg,#fff 0 25%,transparent 0 50%,#fff 0 75%,transparent 0);background-size:28px 28px,14px 14px;background-position:7px 0,0 0}
+main{max-width:1040px;margin:0 auto;padding:48px 20px 56px;display:flex;flex-direction:column;gap:44px}
+header{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--muted)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,7vw,72px);line-height:.95;letter-spacing:-.04em;margin:0;text-wrap:balance}
+h1 mark{background:linear-gradient(100deg,transparent 0 2%,rgba(244,181,46,.55) 3% 96%,transparent 97%);color:inherit;padding:0 .1em}
+.lede{font-size:19px;color:var(--muted);max-width:60ch;margin:0}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+.shelf{display:flex;flex-direction:column;gap:16px}
+.shelf-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.shelf-head h2{font-family:var(--display);font-size:30px;letter-spacing:-.02em;margin:0}
+.shelf-head span{color:var(--muted);font-size:15px}
+.book{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.book img{width:100%;aspect-ratio:8.5/11;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.book .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.book h2{font-family:var(--display);font-size:24px;line-height:1.1;margin:0;letter-spacing:-.02em}
+.book p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;background:var(--cobalt);color:#fff;border-radius:999px;padding:11px 18px;font-weight:700;text-decoration:none;margin-top:6px}
+@media (prefers-color-scheme: dark){.btn{color:#0f1327}}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--cobalt);border:2px solid var(--cobalt);padding:9px 16px}
+.actions{display:flex;flex-direction:column;gap:2px}
+.actions .btn{font-size:15px;padding-left:12px;padding-right:12px;white-space:nowrap}
+.btn:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.how{margin-top:-20px;border-top:none;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.how b{font-family:var(--display);font-size:18px;display:block}
+.how p{margin:4px 0 0;color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer p{margin:0}
+.flinks{display:flex;gap:20px;flex-wrap:wrap}
+.flinks a{color:var(--ink);font-weight:700;text-decoration:none}
+.flinks a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="tiles" aria-hidden="true"></div>
+<main>
+  <header>
+    <span class="eyebrow">A.L.E Study Co.</span>
+    <h1>Learn <mark>something new</mark><span style="margin-left:-.1em">,</span> one fun page at a time.</h1>
+    <p class="lede">Friendly, no-stress workbooks, activity books, and planners for kids, students, and grown-ups. Every Spanish book comes with a free interactive app, so you can practice on any device.</p>
+  </header>
+
+  <section class="shelf" aria-labelledby="spanish-h">
+  <div class="shelf-head"><h2 id="spanish-h">Spanish</h2><span>Workbooks for adults and kids, each with a free app</span></div>
+  <div class="books">
+    <article class="book">
+      <img src="covers/book1.jpg" alt="Cover of Talk Spanish to Me">
+      <div class="body">
+        <span class="tag">Adults · Beginner</span>
+        <h2>Talk Spanish to Me</h2>
+        <p>Your fun, no-stress start: greetings, numbers, ordering at a café, family, and more, in 10 short chapters.</p>
+        <div class="actions">
+          <a class="btn" href="talk-spanish-to-me/">Open the free app</a>
+          <a class="btn ghost" href="https://payhip.com/b/6dtxM" target="_blank" rel="noopener">Printable PDF · $7.99</a>
+        </div>
+      </div>
+    </article>
+    <article class="book">
+      <img src="covers/book2.jpg" alt="Cover of Talk Spanish to Me 2">
+      <div class="body">
+        <span class="tag">Adults · Level 2</span>
+        <h2>Talk Spanish to Me 2</h2>
+        <p>Keep the conversation going: the past tense, making plans, shopping, the doctor, travel, and sharing opinions.</p>
+        <div class="actions">
+          <a class="btn" href="talk-spanish-to-me-2/">Open the free app</a>
+          <a class="btn ghost" href="https://payhip.com/b/xKmze" target="_blank" rel="noopener">Printable PDF · $7.99</a>
+        </div>
+      </div>
+    </article>
+    <article class="book">
+      <img src="covers/kids.jpg" alt="Cover of Spanish Explorers">
+      <div class="body">
+        <span class="tag">Kids · Ages 7–11</span>
+        <h2>Spanish Explorers</h2>
+        <p>First Spanish words with pictures: colors, animals, food, school, and more, with games kids can play on their own.</p>
+        <div class="actions">
+          <a class="btn" href="spanish-explorers/">Open the free app</a>
+          <a class="btn ghost" href="https://payhip.com/b/mCXNb" target="_blank" rel="noopener">Printable PDF · $7.99</a>
+        </div>
+      </div>
+    </article>
+    <article class="book">
+      <img src="covers/kids2.jpg" alt="Cover of Spanish Explorers 2">
+      <div class="body">
+        <span class="tag">Kids · Ages 7–11 · Book 2</span>
+        <h2>Spanish Explorers 2</h2>
+        <p>The adventure continues: numbers to 20, feelings, days of the week, around town, nature, wild animals, and a birthday party.</p>
+        <div class="actions">
+          <a class="btn" href="spanish-explorers-2/">Open the free app</a>
+          <a class="btn ghost" href="https://payhip.com/b/HEg7C" target="_blank" rel="noopener">Printable PDF · $7.99</a>
+        </div>
+      </div>
+    </article>
+    <article class="book">
+      <img src="covers/vamonos.jpg" alt="Cover of ¡Vámonos! Spanish for Travel">
+      <div class="body">
+        <span class="tag">Adults · Beginner · Travel</span>
+        <h2>¡Vámonos! Spanish for Travel</h2>
+        <p>The Spanish you’ll actually use on your trip: the airport, hotels, taxis, restaurants, shopping, directions, and more, plus a pocket phrase card.</p>
+        <div class="actions">
+          <a class="btn" href="vamonos-spanish-for-travel/">Open the free app</a>
+          <a class="btn ghost" href="https://payhip.com/b/46UE7" target="_blank" rel="noopener">Printable PDF · $7.99</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  </section>
+
+  <section class="how" aria-label="How the free Spanish apps work">
+    <div><b>Free Spanish apps</b><p>Open them on a phone, tablet, or computer. No download or sign-up needed.</p></div>
+    <div><b>Keep it on your phone</b><p>Add an app to your home screen and it works even without internet.</p></div>
+    <div><b>Your progress stays with you</b><p>Each app remembers what you’ve finished, right on your device.</p></div>
+  </section>
+
+  <section class="shelf" aria-labelledby="bundle-h">
+  <div class="shelf-head"><h2 id="bundle-h">Spanish bundles</h2><span>Buy together and save</span></div>
+  <div class="books">
+    <article class="book">
+      <img src="covers/bundle-explorers.jpg" alt="Spanish Explorers 1 + 2 bundle">
+      <div class="body">
+        <span class="tag">Kids · Both books · Save $2.99</span>
+        <h2>Spanish Explorers 1 + 2</h2>
+        <p>Both kids’ activity books: 20 chapters of coloring, tracing, matching, and word searches.</p>
+        <div class="actions">
+          <a class="btn" href="https://payhip.com/b/obsvK" target="_blank" rel="noopener">Get the bundle · $12.99</a>
+        </div>
+      </div>
+    </article>
+    <article class="book">
+      <img src="covers/bundle-talk.jpg" alt="Talk Spanish to Me 1 + 2 bundle">
+      <div class="body">
+        <span class="tag">Adults · Both books · Save $2.99</span>
+        <h2>Talk Spanish to Me 1 + 2</h2>
+        <p>The beginner and Level 2 workbooks together, from first words to the past tense and beyond.</p>
+        <div class="actions">
+          <a class="btn" href="https://payhip.com/b/p6Dq5" target="_blank" rel="noopener">Get the bundle · $12.99</a>
+        </div>
+      </div>
+    </article>
+    <article class="book">
+      <img src="covers/bundle-complete.jpg" alt="The Complete Spanish Collection bundle">
+      <div class="body">
+        <span class="tag">Family · All 4 books · Save $8.97</span>
+        <h2>The Complete Spanish Collection</h2>
+        <p>Every Spanish book for adults and kids, so the whole family can learn together.</p>
+        <div class="actions">
+          <a class="btn" href="https://payhip.com/b/Xz6ki" target="_blank" rel="noopener">Get the bundle · $22.99</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  </section>
+
+  <section class="shelf" aria-labelledby="more-h">
+  <div class="shelf-head"><h2 id="more-h">More from A.L.E Study Co.</h2><span>Printable workbooks and planners</span></div>
+  <div class="books">
+    <article class="book">
+      <img src="covers/read-away.jpg" alt="Cover of Read Away! My First Sight Words">
+      <div class="body">
+        <span class="tag">Kids · Ages 4–6 · Sight words</span>
+        <h2>Read Away!</h2>
+        <p>My first sight words: read, trace, write, and find the 40 Dolch pre-primer words, plus word searches, a story, and flash cards.</p>
+        <div class="actions">
+          <a class="btn" href="https://payhip.com/b/ajclk" target="_blank" rel="noopener">Printable PDF · $7.99</a>
+        </div>
+      </div>
+    </article>
+    <article class="book">
+      <img src="covers/write-away.jpg" alt="Cover of Write Away! My First Handwriting Book">
+      <div class="body">
+        <span class="tag">Kids · Ages 4–7 · Handwriting</span>
+        <h2>Write Away!</h2>
+        <p>My first handwriting book: warm-ups, A to Z with stroke-order arrows, numbers 0–9, words, and short sentences.</p>
+        <div class="actions">
+          <a class="btn" href="https://payhip.com/b/5GkjD" target="_blank" rel="noopener">Printable PDF · $7.99</a>
+        </div>
+      </div>
+    </article>
+    <article class="book">
+      <img src="covers/write-away-cursive.jpg" alt="Cover of Write Away! Cursive">
+      <div class="body">
+        <span class="tag">Kids · Ages 7–10 · Cursive</span>
+        <h2>Write Away! Cursive</h2>
+        <p>From first loops to joined-up words: every small and capital letter, tricky joins, words, and sentences.</p>
+        <div class="actions">
+          <a class="btn" href="https://payhip.com/b/QAOB5" target="_blank" rel="noopener">Printable PDF · $7.99</a>
+        </div>
+      </div>
+    </article>
+    <article class="book">
+      <img src="covers/bundle-write-away.jpg" alt="Write Away! Print + Cursive bundle">
+      <div class="body">
+        <span class="tag">Kids · Both books · Save $2.99</span>
+        <h2>Write Away! Print + Cursive</h2>
+        <p>Both handwriting books together, from first print letters to joined-up cursive words.</p>
+        <div class="actions">
+          <a class="btn" href="https://payhip.com/b/OP1eZ" target="_blank" rel="noopener">Get the bundle · $12.99</a>
+        </div>
+      </div>
+    </article>
+    <article class="book">
+      <img src="covers/study-smarter.jpg" alt="Cover of The A+ Plan: The Undated Student Planner">
+      <div class="body">
+        <span class="tag">Students · High school &amp; college</span>
+        <h2>The A+ Plan</h2>
+        <p>An undated student planner: monthly and weekly pages, exam planners, grade and habit trackers, and Cornell note pages.</p>
+        <div class="actions">
+          <a class="btn" href="https://payhip.com/b/fsnCt" target="_blank" rel="noopener">Printable PDF · $8.99</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  </section>
+
+
+
+  <footer class="foot">
+    <div class="flinks"><a href="https://payhip.com/ALEStudyCo" target="_blank" rel="noopener">Shop all products</a><a href="https://www.instagram.com/alestudyco/" target="_blank" rel="noopener">Instagram @alestudyco</a></div>
+    <p>© 2026 A.L.E Study Co.</p>
+  </footer>
+</main>
+</body>
+</html>

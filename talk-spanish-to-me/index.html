@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2443c9">
+<meta name="description" content="A fun, no-stress interactive Spanish workbook for beginners.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Talk Spanish">
+<title>Talk Spanish to Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: a printed workbook with a chapter rail on the left; the teacher's
+     highlighter and handwritten margin notes are the one flourish. */
+  --paper:#f4f6fc;
+  --surface:#ffffff;
+  --ink:#18203f;
+  --muted:#596284;
+  --line:#dce1f0;
+  --cobalt:#2443c9;
+  --cobalt-soft:#e7ecfc;
+  --on-cobalt:#ffffff;
+  --marigold:#f4b52e;
+  --hl:rgba(244,181,46,.5);
+  --good:#1d8352;
+  --good-soft:#e1f3e9;
+  --bad:#c13a3a;
+  --bad-soft:#fbe8e7;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --hand:'Caveat','Segoe Print','Comic Sans MS',cursive;
+  --radius:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1327; --surface:#171c36; --ink:#e8ebf7; --muted:#9ca5c6; --line:#2a3157;
+    --cobalt:#93a8ff; --cobalt-soft:#1f2852; --on-cobalt:#0f1327;
+    --marigold:#f6c55a; --hl:rgba(246,197,90,.3);
+    --good:#56c993; --good-soft:#143127; --bad:#ff8585; --bad-soft:#3b1d24;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1327; --surface:#171c36; --ink:#e8ebf7; --muted:#9ca5c6; --line:#2a3157;
+  --cobalt:#93a8ff; --cobalt-soft:#1f2852; --on-cobalt:#0f1327;
+  --marigold:#f6c55a; --hl:rgba(246,197,90,.3);
+  --good:#56c993; --good-soft:#143127; --bad:#ff8585; --bad-soft:#3b1d24;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--cobalt)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px;border-radius:6px}
+mark{background:linear-gradient(100deg,transparent 0 2%,var(--hl) 3% 96%,transparent 97%);color:inherit;padding:0 .12em;border-radius:3px}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--surface);padding:22px 16px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);padding:0 8px}
+.brand b{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.brand span{font-size:13px;color:var(--muted)}
+.tiles{height:12px;border-radius:3px;background-color:var(--cobalt-soft);
+  background-image:radial-gradient(circle,var(--marigold) 0 18%,transparent 19%),
+  conic-gradient(from 45deg,var(--cobalt) 0 25%,transparent 0 50%,var(--cobalt) 0 75%,transparent 0);
+  background-size:24px 24px,12px 12px;background-position:6px 0,0 0}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:grid;grid-template-columns:30px 1fr;gap:2px 8px;align-items:center;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.nav a:hover{background:var(--cobalt-soft)}
+.nav a[aria-current="page"]{background:var(--cobalt-soft);box-shadow:inset 3px 0 0 var(--cobalt)}
+.nav .n{font-family:var(--display);font-weight:700;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav .t{font-weight:700;font-size:15px}
+.nav .bar{grid-column:2;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.nav .bar i{display:block;height:100%;background:var(--cobalt);border-radius:2px;transition:width .4s}
+.nav a.home{grid-template-columns:30px 1fr}
+.rail-foot{margin-top:auto;font-size:13px;color:var(--muted);padding:0 8px;display:flex;flex-direction:column;gap:8px}
+.linkbtn{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;text-align:left}
+.linkbtn.armed{color:var(--bad);font-weight:700}
+
+main{padding:40px clamp(16px,5vw,64px) 80px;min-width:0}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+
+/* ---------- home ---------- */
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+.buy b{font-family:var(--display);font-size:19px;display:block}
+.buy p{color:var(--muted);font-size:15px;max-width:52ch}
+.hero{position:relative;display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(46px,8.5vw,92px);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.hero .subtitle{font-family:var(--display);font-size:clamp(20px,2.6vw,26px);font-weight:500;color:var(--muted);letter-spacing:-.01em}
+.note{font-family:var(--hand);font-size:26px;line-height:1.05;color:var(--cobalt);transform:rotate(-4deg);display:inline-block}
+.subrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.hero .note{text-align:center}
+.hero .note small{display:block;font-size:19px;color:var(--muted)}
+.overall{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:10px}
+.meter{flex:1 1 220px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--cobalt);transition:width .5s}
+.overall .pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted);font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--cobalt);background:var(--cobalt);color:var(--on-cobalt);border-radius:999px;padding:10px 20px;font-weight:700;text-decoration:none;cursor:pointer;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--cobalt)}
+.btn.small{padding:6px 14px;font-size:14px}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how div{border-top:3px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.how b{font-family:var(--display);font-size:19px}
+.how p{color:var(--muted);font-size:15px}
+
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.chap{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.chap:hover{transform:translateY(-2px);border-color:var(--cobalt)}
+.chap .n{font-family:var(--display);font-weight:800;font-size:34px;color:var(--cobalt);line-height:1;font-variant-numeric:tabular-nums}
+.chap h3{font-size:22px}
+.chap p{color:var(--muted);font-size:15px;flex:1}
+.chap .foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chap .foot .meter{height:6px;flex:1}
+.chap.complete{border-color:var(--good)}
+.chap.complete .n{color:var(--good)}
+.fine{font-size:14px;color:var(--muted)}
+
+/* ---------- chapter ---------- */
+.ch-head{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;position:relative}
+.ch-head .num{grid-row:span 2;font-family:var(--display);font-weight:800;font-size:clamp(64px,11vw,120px);line-height:.8;color:var(--cobalt);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ch-head h1{font-size:clamp(36px,6vw,58px);font-weight:800}
+.ch-head .sub{font-family:var(--display);color:var(--muted);font-size:20px;font-weight:500}
+.bigidea{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px;align-items:start}
+.bigidea p{font-size:19px;max-width:62ch}
+.bigidea .note{font-size:24px;margin-top:4px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.status .dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.status.complete{color:var(--good)}
+.status.complete .dot{background:var(--good)}
+
+.section{display:flex;flex-direction:column;gap:14px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sec-head .k{font-family:var(--display);font-weight:800;font-size:15px;color:var(--cobalt);font-variant-numeric:tabular-nums}
+.sec-head h2{font-size:26px;font-weight:700}
+.sec-head .done-tag{margin-left:auto;font-size:13px;font-weight:700;color:var(--good);white-space:nowrap}
+.instr{color:var(--muted);font-size:15px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.card{position:relative;min-height:112px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:14px 14px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.card:hover{border-color:var(--cobalt)}
+.card .es{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.15;padding-right:28px}
+.card .en{font-weight:700;font-size:17px}
+.card .cn{font-size:13px;color:var(--muted);line-height:1.35}
+.card .side-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card .back{display:none}
+.card.flipped{background:var(--cobalt-soft);border-color:var(--cobalt)}
+.card.flipped .front{display:none}
+.card.flipped .back{display:flex;flex-direction:column;gap:3px}
+.card.anim{animation:flip .28s ease}
+@keyframes flip{0%{transform:perspective(600px) rotateX(0)}50%{transform:perspective(600px) rotateX(80deg)}100%{transform:perspective(600px) rotateX(0)}}
+.say{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;color:var(--cobalt);padding:0}
+.say:hover{border-color:var(--cobalt)}
+.say svg{width:15px;height:15px}
+.no-tts .say,.no-tts .say-inline{display:none}
+.say-inline{display:inline-grid;place-items:center;vertical-align:middle;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--cobalt);cursor:pointer;padding:0;margin-left:6px}
+.say-inline svg{width:13px;height:13px}
+
+.tip{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--marigold);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.tip b{font-family:var(--display);font-size:18px}
+.tip p{max-width:65ch}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--cobalt)}
+
+/* exercises */
+.items{display:flex;flex-direction:column;gap:12px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.item.ok{border-color:var(--good)}
+.item .q{font-weight:700;font-size:17px}
+.item .q .qn{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:700;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--cobalt)}
+.opt.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);text-decoration:line-through;cursor:default}
+.opt:disabled{cursor:default}
+.fb{font-size:15px;border-radius:8px;padding:10px 12px}
+.fb.good{background:var(--good-soft);color:var(--ink)}
+.fb.good b{color:var(--good)}
+.fb.bad{background:var(--bad-soft);color:var(--ink)}
+.fb.bad b{color:var(--bad)}
+
+.fill-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fill-row input{font:inherit;font-size:18px;border:2px solid var(--line);border-radius:8px;padding:7px 12px;background:var(--paper);color:var(--ink);min-width:0;width:220px;max-width:100%}
+.fill-row input:focus{border-color:var(--cobalt);outline:none}
+.item.ok input{border-color:var(--good);background:var(--good-soft)}
+.accents{display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:sticky;top:8px;z-index:2;background:var(--paper);padding:6px 0}
+.accents span{font-size:13px;color:var(--muted);margin-right:4px}
+.accents button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:18px;font-weight:700;cursor:pointer}
+.accents button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.tile{border:2px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 14px;text-align:left;cursor:pointer;font-weight:700;font-size:16px;min-height:48px}
+.tile:hover:not(:disabled){border-color:var(--cobalt)}
+.tile.sel{border-color:var(--cobalt);background:var(--cobalt-soft)}
+.tile.paired{border-color:var(--good);background:var(--good-soft);color:var(--good);cursor:default}
+.tile.miss{animation:shake .35s}
+.tile.es{font-family:var(--display);font-size:18px}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* build */
+.answer-line{min-height:54px;border-bottom:2px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}
+.answer-line:empty::before{content:"Tap words below to build the sentence";color:var(--muted);font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.word{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 12px;font-family:var(--display);font-weight:700;font-size:18px;cursor:pointer}
+.word:hover{border-color:var(--cobalt)}
+.answer-line .word{background:var(--cobalt-soft);border-color:var(--cobalt)}
+.item.ok .answer-line .word{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* dialogue */
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px}
+.scene{font-size:15px;color:var(--muted);font-style:italic}
+.bubble{max-width:80%;padding:10px 14px;border-radius:14px;display:flex;flex-direction:column;gap:2px}
+.bubble .who{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bubble .es{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.25}
+.bubble .en{font-size:14px;color:var(--muted)}
+.bubble.npc{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.bubble.me{background:var(--cobalt);color:var(--on-cobalt);align-self:flex-end;border-bottom-right-radius:4px}
+.bubble.me .who,.bubble.me .en{color:var(--on-cobalt);opacity:.8}
+.chat .opts{flex-direction:column;align-items:flex-end}
+.chat .opt{text-align:right;border-radius:14px}
+.chat .end{align-self:center;font-family:var(--hand);font-size:26px;color:var(--good)}
+
+/* speak & journal */
+.check{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--good)}
+.prompt-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.prompt-list li::marker{color:var(--cobalt);font-weight:700}
+textarea{width:100%;min-height:150px;font:inherit;font-size:18px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 14px;resize:vertical;
+  background-color:var(--surface);
+  background-image:linear-gradient(to bottom,transparent 31px,var(--line) 31px,var(--line) 32px);
+  background-size:100% 32px;background-attachment:local;line-height:32px}
+textarea:focus{outline:none;border-color:var(--cobalt)}
+.saved{font-size:13px;color:var(--muted)}
+
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+.celebrate{background:var(--good-soft);border:1px solid var(--good);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.celebrate .note{color:var(--good);transform:rotate(-2deg);font-size:30px}
+
+/* ---------- responsive ---------- */
+@media (max-width:880px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:sticky;top:0;height:auto;z-index:5;flex-direction:row;align-items:center;padding:10px 12px;gap:12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .rail .tiles,.rail-foot,.brand span{display:none}
+  .brand b{font-size:17px;white-space:nowrap}
+  .nav{flex-direction:row;gap:4px}
+  .nav a{grid-template-columns:auto auto;white-space:nowrap;padding:7px 10px}
+  .nav .bar{display:none}
+  .nav a.home{display:none}
+  .accents{top:64px}
+  main{padding-top:28px}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .how{grid-template-columns:1fr}
+  .bigidea{grid-template-columns:1fr}
+  .match{gap:8px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card .es{font-size:18px}
+  .bubble{max-width:92%}
+  .ch-head{grid-template-columns:1fr}
+  .ch-head .num{grid-row:auto}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#inicio"><b>Talk Spanish<br>to Me</b><span>The workbook</span></a>
+    <div class="tiles" aria-hidden="true"></div>
+    <nav class="nav" id="nav" aria-label="Chapters"></nav>
+    <div class="rail-foot">
+      <p>Progress is saved in this browser only.</p>
+      <button class="linkbtn" id="install" type="button" hidden>Install the app</button>
+      <button class="linkbtn" id="reset" type="button">Reset my progress</button>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+/* ================= CONTENT ================= */
+const CH = [
+{
+  id:'hola', num:'01', title:'¡Hola!', sub:'Greetings & introductions',
+  big:'You can have a real (tiny) conversation by the end of this page. A greeting, your name, how you feel, and a way to say goodbye cover most first meetings.',
+  margin:'Smile. It counts as half the greeting.',
+  cards:[
+    ['Hola','Hello','The h is silent: “OH-lah”'],
+    ['Buenos días','Good morning','Until around lunchtime'],
+    ['Buenas tardes','Good afternoon','Lunch until dark'],
+    ['Buenas noches','Good evening / Good night','Works as hello and goodbye'],
+    ['¿Cómo estás?','How are you?','Casual: friends, kids, coworkers'],
+    ['¿Cómo está usted?','How are you?','Polite: elders, strangers, your boss'],
+    ['Bien, gracias','Fine, thanks',''],
+    ['Más o menos','So-so','Literally “more or less”'],
+    ['¿Cómo te llamas?','What’s your name?','Literally “how do you call yourself?”'],
+    ['Me llamo…','My name is…',''],
+    ['Mucho gusto','Nice to meet you','Literally “much pleasure”'],
+    ['De nada','You’re welcome','The answer to gracias'],
+    ['Hasta luego','See you later',''],
+    ['Adiós','Goodbye','']
+  ],
+  tip:{t:'No-stress note', p:'Spanish has a casual “you” (tú) and a polite “you” (usted). If you aren’t sure which to use, pick usted. Nobody is offended by politeness, and people will often tell you to switch to tú.'},
+  blocks:[
+    {type:'mc', title:'Pick the right greeting', items:[
+      {q:'It’s 9 a.m. and you walk into a bakery. What do you say?', o:['Buenos días','Buenas noches','Hasta luego','De nada'], a:0, why:'Buenos días is for the morning, roughly until lunch.'},
+      {q:'Someone says “¡Gracias!” to you. You answer:', o:['Mucho gusto','De nada','Adiós','Más o menos'], a:1, why:'De nada (“it’s nothing”) is the standard “you’re welcome.”'},
+      {q:'You’re meeting your friend’s grandmother. Which question fits best?', o:['¿Cómo estás?','¿Cómo te llamas, amigo?','¿Cómo está usted?'], a:2, why:'Usted is the polite form, a good choice for elders and strangers.'},
+      {q:'It’s 10 p.m. and you’re leaving a party. Which works as a goodbye?', o:['Buenos días','Buenas noches','Mucho gusto','Me llamo'], a:1, why:'Buenas noches works as both “good evening” and “good night.”'}
+    ]},
+    {type:'match', title:'Match the pairs', pairs:[['Hola','Hello'],['Adiós','Goodbye'],['Mucho gusto','Nice to meet you'],['Hasta luego','See you later'],['Más o menos','So-so']]},
+    {type:'dialogue', title:'Your first conversation', scene:'You’re at a language exchange meetup. You’re Sam. Lucía walks over.', who:'Lucía', lines:[
+      {npc:'¡Hola! Me llamo Lucía. ¿Cómo te llamas?', en:'Hi! My name is Lucía. What’s your name?', o:[['Me llamo Sam.',1],['Buenas noches.',0,'That’s a greeting, but she asked your name.'],['De nada.',0,'That means “you’re welcome.”']]},
+      {npc:'Mucho gusto, Sam. ¿Cómo estás?', en:'Nice to meet you, Sam. How are you?', o:[['Me llamo bien.',0,'Me llamo is only for names.'],['Bien, gracias. ¿Y tú?',1],['Adiós, gracias.',0,'Adiós would end the conversation.']]},
+      {npc:'¡Muy bien! Bueno, tengo clase. ¡Hasta luego!', en:'Very well! OK, I have class. See you later!', o:[['¿Cómo te llamas?',0,'You already know her name.'],['Mucho gusto, buenos días.',0,'She’s leaving, so say goodbye.'],['¡Hasta luego, Lucía!',1]]}
+    ], end:'¡Muy bien, Sam!'},
+    {type:'speak', title:'Say it out loud', intro:'Stand up, face a mirror or a pet, and introduce yourself in three sentences:', lines:['Hola, buenos días.','Me llamo ___.','Estoy bien, gracias. ¿Y tú?']},
+    {type:'journal', title:'Your journal', prompt:'Write the message you’d send a new Spanish-speaking coworker on their first day. Use a greeting, your name, and mucho gusto.'}
+  ]
+},
+{
+  id:'sonidos', num:'02', title:'Sonidos', sub:'The sounds of Spanish',
+  big:'Good news: Spanish is spelled the way it sounds. Learn five vowels and a few special letters, and you can read almost any word out loud correctly, even ones you don’t know yet.',
+  margin:'Five vowels. Always the same. ¡Fácil!',
+  cards:[
+    ['a  ·  casa','“ah” as in father','casa = house'],
+    ['e  ·  mesa','“eh” as in bet','mesa = table'],
+    ['i  ·  sí','“ee” as in see','sí = yes'],
+    ['o  ·  ojo','“oh”, short and clean','ojo = eye'],
+    ['u  ·  luna','“oo” as in moon','luna = moon'],
+    ['ñ  ·  año','“ny” as in canyon','año = year'],
+    ['ll  ·  llamar','“y” as in yes','llamar = to call'],
+    ['rr  ·  perro','a rolled r','perro = dog'],
+    ['j  ·  jugo','a breathy English h','jugo = juice'],
+    ['h  ·  hola','always silent','hola = hello'],
+    ['z  ·  zapato','“s” (Latin America) or “th” (Spain)','zapato = shoe'],
+    ['¿ ¡','upside-down marks','They open every question and exclamation']
+  ],
+  tip:{t:'Where does the stress go?', p:'Words ending in a vowel, n, or s are stressed on the second-to-last syllable (CA-sa, HA-blan). Words ending in any other consonant are stressed on the last syllable (ho-TEL, ha-BLAR). An accent mark overrides both rules: ca-FÉ, mú-si-ca.'},
+  blocks:[
+    {type:'mc', title:'Sound detective', items:[
+      {q:'Which letter is always silent?', o:['j','h','ñ','ll'], a:1, why:'The h is never pronounced: hola sounds like “OH-lah.”'},
+      {q:'How does the j in “jugo” sound?', o:['Like the j in “jam”','Like a breathy English h','It’s silent','Like a y'], a:1, why:'Spanish j is a breathy h sound from the back of the throat: “HOO-go.”'},
+      {q:'“Pero” means “but.” What does “perro” mean?', o:['Pear','Dog','Hair','Door'], a:1, why:'One r is a quick tap; rr is rolled, and changes the word completely.'},
+      {q:'Where is the stress in “hablan” (they speak)?', o:['HA-blan','ha-BLAN'], a:0, why:'It ends in n, so the stress falls on the second-to-last syllable.'},
+      {q:'Where is the stress in “hotel”?', o:['HO-tel','ho-TEL'], a:1, why:'It ends in l (not a vowel, n, or s), so the last syllable is stressed.'}
+    ]},
+    {type:'fill', title:'Type it with the special keys', intro:'Use the accent keys when you need ñ, é, or í. Close-but-unaccented answers still count; we’ll just point out the accent.', items:[
+      {p:'“Year” in Spanish:', a:['año'], h:'It has an ñ.'},
+      {p:'“Yes” in Spanish:', a:['sí'], h:'Two letters, with an accent on the i. (Without it, si means “if.”)'},
+      {p:'“Coffee” in Spanish:', a:['café'], h:'Accent on the last letter.'},
+      {p:'“Dog” in Spanish:', a:['perro'], h:'Double r.'}
+    ]},
+    {type:'match', title:'Match the letter to its sound', pairs:[['ñ','“ny” as in canyon'],['ll','“y” as in yes'],['j','breathy h'],['h','silent'],['u','“oo” as in moon']]},
+    {type:'speak', title:'Say it out loud', intro:'Read these slowly, then faster. Tap the speaker to compare.', lines:['casa · mesa · sí · ojo · luna','pero · perro','hola · jugo · año','Me llamo Sam y tengo un perro.']},
+    {type:'journal', title:'Your journal', prompt:'Which sound is hardest for you? Write three Spanish words that use it, and practice them each day this week.'}
+  ]
+},
+{
+  id:'numeros', num:'03', title:'Números', sub:'Counting, ages & prices',
+  big:'Numbers show up everywhere: prices, phone numbers, ages, addresses. Learn 0 to 20 and the tens, and you can build almost any number you’ll need day to day.',
+  margin:'16 = diez y seis, squished together!',
+  cards:[
+    ['cero','0',''],['uno','1','un before a noun: un café'],['dos','2',''],['tres','3',''],['cuatro','4',''],
+    ['cinco','5',''],['seis','6',''],['siete','7',''],['ocho','8',''],['nueve','9',''],
+    ['diez','10',''],['once','11',''],['doce','12',''],['trece','13',''],['catorce','14',''],
+    ['quince','15',''],['dieciséis','16','diez + y + seis'],['diecisiete','17',''],['dieciocho','18',''],['diecinueve','19',''],
+    ['veinte','20',''],['veintidós','22','21–29 are one word'],['treinta y cinco','35','31 and up use y'],['cuarenta','40',''],
+    ['cincuenta','50',''],['cien','100','']
+  ],
+  tip:{t:'The pattern', p:'From 31 to 99, say the ten, then y (“and”), then the one: cuarenta y ocho = 48, noventa y nueve = 99. From 16 to 29 the pieces are written as one word: dieciséis, veintitrés.'},
+  blocks:[
+    {type:'fill', title:'Write the number', intro:'Spell each number in Spanish.', items:[
+      {p:'7', a:['siete']},
+      {p:'12', a:['doce']},
+      {p:'15', a:['quince']},
+      {p:'16', a:['dieciséis'], h:'diez + seis, as one word, with an accent on the é.'},
+      {p:'22', a:['veintidós'], h:'veinte + dos, as one word.'},
+      {p:'35', a:['treinta y cinco'], h:'treinta … y … cinco'}
+    ]},
+    {type:'match', title:'Match the numbers', pairs:[['cuatro','4'],['nueve','9'],['catorce','14'],['cuarenta','40'],['cien','100']]},
+    {type:'mc', title:'Numbers in real life', items:[
+      {q:'Someone asks “¿Cuántos años tienes?” They want to know your…', o:['Phone number','Age','Address','Favorite number'], a:1, why:'Literally “how many years do you have?”'},
+      {q:'“Tengo treinta años” means:', o:['I’m 13','I’m 30','I have 30 friends','I’m 3'], a:1, why:'Spanish uses tener (to have) for age: “I have thirty years.”'},
+      {q:'A sign says “Cuesta cincuenta pesos.” How much is it?', o:['15 pesos','50 pesos','500 pesos','5 pesos'], a:1, why:'Cincuenta = 50. Quince would be 15.'}
+    ]},
+    {type:'build', title:'Build the sentence', items:[
+      {en:'I am twenty years old.', a:'Tengo veinte años.', x:['Soy','tiene']},
+      {en:'It costs three euros.', a:'Cuesta tres euros.', x:['treinta','Tengo']}
+    ]},
+    {type:'speak', title:'Say it out loud', intro:'Count out loud, then say these:', lines:['Uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez.','Tengo ___ años.','Mi número es: ___ ___ ___ ___.']},
+    {type:'journal', title:'Your journal', prompt:'Write five numbers from your own life in Spanish: your age, your street number, how many people live with you, and two more.'}
+  ]
+},
+{
+  id:'verbos', num:'04', title:'Verbos -ar', sub:'Talking about what you do',
+  big:'Most Spanish verbs ending in -ar follow one pattern. Drop the -ar, add an ending that shows who is doing it, and you’re done. Learn it once and you can use hundreds of verbs.',
+  margin:'One pattern, hundreds of verbs.',
+  cards:[
+    ['hablar','to speak',''],['trabajar','to work',''],['estudiar','to study',''],['cocinar','to cook',''],
+    ['escuchar','to listen (to)','No “to” needed: escucho música'],['bailar','to dance',''],['caminar','to walk',''],['necesitar','to need','']
+  ],
+  table:{title:'The pattern: hablar (to speak)', head:['Who','Ending','hablar','Meaning'], rows:[
+    ['yo','-o','<strong>hablo</strong>','I speak'],
+    ['tú','-as','<strong>hablas</strong>','you speak (casual)'],
+    ['él / ella / usted','-a','<strong>habla</strong>','he / she speaks, you speak (polite)'],
+    ['nosotros / nosotras','-amos','<strong>hablamos</strong>','we speak'],
+    ['vosotros / vosotras','-áis','<strong>habláis</strong>','you all speak (Spain only)'],
+    ['ellos / ellas / ustedes','-an','<strong>hablan</strong>','they speak, you all speak']
+  ]},
+  tip:{t:'No-stress note', p:'The ending already tells you who’s talking, so Spanish speakers usually drop yo, tú, and nosotros. “Hablo español” is perfectly natural. Outside Spain, you can skip vosotros entirely and use ustedes for “you all.”'},
+  blocks:[
+    {type:'fill', title:'Conjugate the verb', intro:'Fill in the right form of the verb in parentheses.', items:[
+      {p:'Yo ___ español. (hablar)', a:['hablo']},
+      {p:'Tú ___ mucho. (trabajar)', a:['trabajas']},
+      {p:'Ella ___ muy bien. (cocinar)', a:['cocina']},
+      {p:'Nosotros ___ salsa. (bailar)', a:['bailamos']},
+      {p:'Ellos ___ inglés. (estudiar)', a:['estudian']},
+      {p:'Usted ___ ayuda. (necesitar)', a:['necesita'], h:'Usted uses the same ending as él and ella.'}
+    ]},
+    {type:'mc', title:'Who’s doing it?', items:[
+      {q:'“Escuchamos música.” Who is listening?', o:['I am','We are','They are','You are'], a:1, why:'The -amos ending means “we.”'},
+      {q:'“Hablan” can mean:', o:['I speak','We speak','They speak, or you all speak','She speaks'], a:2, why:'The -an ending covers ellos, ellas, and ustedes.'},
+      {q:'How do you say “I don’t work on Sundays”?', o:['No trabajo los domingos.','Trabajo no los domingos.','No trabajas los domingos.'], a:0, why:'Put no right before the verb. Trabajo (not trabajas) is the yo form.'}
+    ]},
+    {type:'build', title:'Build the sentence', items:[
+      {en:'She listens to music.', a:'Ella escucha música.', x:['escuchas','la']},
+      {en:'I don’t speak French.', a:'No hablo francés.', x:['hablas','Yo no']},
+      {en:'We dance on Saturdays.', a:'Bailamos los sábados.', x:['Bailo','el']}
+    ]},
+    {type:'speak', title:'Say it out loud', intro:'Describe your week using three -ar verbs:', lines:['Trabajo / Estudio en ___.','Camino con mi perro.','Los sábados cocino / bailo / escucho música.']},
+    {type:'journal', title:'Your journal', prompt:'Write five true sentences about your week, each with a different -ar verb. Add one sentence with no.'}
+  ]
+},
+{
+  id:'cafe', num:'05', title:'En el café', sub:'Ordering food & drinks',
+  big:'Ordering at a café is the perfect first real-world win. It’s short, predictable, and the server wants to understand you. A handful of phrases will get you through it.',
+  margin:'Quisiera = the magic word.',
+  cards:[
+    ['Quisiera…','I would like…','Softer and more polite than quiero'],
+    ['un café con leche','a coffee with milk',''],
+    ['un té','a tea',''],
+    ['agua sin gas','still water','con gas = sparkling'],
+    ['un jugo de naranja','an orange juice','In Spain: un zumo'],
+    ['una tostada','a piece of toast',''],
+    ['para aquí','for here',''],
+    ['para llevar','to go',''],
+    ['¿Algo más?','Anything else?','You’ll hear this a lot'],
+    ['Nada más, gracias','Nothing else, thanks',''],
+    ['¿Cuánto cuesta?','How much does it cost?',''],
+    ['La cuenta, por favor','The check, please','']
+  ],
+  tip:{t:'No-stress note', p:'You don’t need perfect grammar to order. “Un café, por favor” with a smile works everywhere. Quisiera just makes you sound extra polite.'},
+  blocks:[
+    {type:'dialogue', title:'Order a coffee', scene:'You walk up to the counter of a small café in Madrid. The server greets you.', who:'Mesero', lines:[
+      {npc:'Buenas tardes. ¿Qué desea?', en:'Good afternoon. What would you like?', o:[['Me llamo café.',0,'Me llamo is for your name, not your order.'],['Quisiera un café con leche, por favor.',1],['Hasta luego, agua.',0,'Hasta luego means “see you later.”']]},
+      {npc:'Muy bien. ¿Para aquí o para llevar?', en:'Great. For here or to go?', o:[['Para llevar, por favor.',1],['Más o menos.',0,'That means “so-so.”'],['Tengo veinte años.',0,'That’s your age!']]},
+      {npc:'¿Algo más?', en:'Anything else?', o:[['Sí, mucho gusto.',0,'Mucho gusto is for meeting people.'],['Buenas noches, cuatro.',0,'He asked if you want anything else.'],['Nada más, gracias. ¿Cuánto cuesta?',1]]},
+      {npc:'Son tres euros.', en:'That’s three euros.', o:[['De nada, tres.',0,'De nada answers gracias.'],['Aquí tiene. ¡Gracias!',1],['¿Cómo te llamas?',0,'Maybe next visit.']]}
+    ], end:'¡Buen provecho! Enjoy your coffee.'},
+    {type:'mc', title:'What does it mean?', items:[
+      {q:'The server asks “¿Algo más?” They mean:', o:['Is everything OK?','Anything else?','For here?','What’s your name?'], a:1, why:'Algo = something, más = more.'},
+      {q:'You want sparkling water. You ask for:', o:['agua sin gas','agua con gas','agua de naranja'], a:1, why:'Con = with, sin = without.'},
+      {q:'Which is the most polite way to order?', o:['Quiero un té.','Quisiera un té, por favor.','Un té.'], a:1, why:'All three work, but quisiera + por favor sounds the most polite.'}
+    ]},
+    {type:'build', title:'Build the sentence', items:[
+      {en:'I would like a tea, please.', a:'Quisiera un té, por favor.', x:['una','Quiero']},
+      {en:'The check, please.', a:'La cuenta, por favor.', x:['El','cuesta']}
+    ]},
+    {type:'fill', title:'Fill the gap', items:[
+      {p:'Still water = agua ___ gas', a:['sin']},
+      {p:'To go = para ___', a:['llevar']},
+      {p:'¿Cuánto ___? (How much does it cost?)', a:['cuesta']}
+    ]},
+    {type:'speak', title:'Say it out loud', intro:'Practice your order until it feels easy:', lines:['Buenos días. Quisiera un café con leche, por favor.','Para llevar.','Nada más, gracias. ¿Cuánto cuesta?']},
+    {type:'journal', title:'Your journal', prompt:'Write your dream café order in Spanish: what you’d drink, what you’d eat, and whether it’s para aquí or para llevar.'}
+  ]
+},
+{
+  id:'familia', num:'06', title:'Mi familia', sub:'People you love',
+  big:'Talking about family is one of the first ways people connect. You’ll learn the key family words, plus two small grammar ideas: el/la (masculine and feminine) and mi/mis (my).',
+  margin:'Mis hermanos = brothers AND sisters.',
+  cards:[
+    ['la madre · mamá','mother · mom',''],['el padre · papá','father · dad',''],['los padres','parents','Not just fathers'],
+    ['el hermano','brother',''],['la hermana','sister',''],['los hermanos','siblings','Or “brothers”'],
+    ['el abuelo','grandfather',''],['la abuela','grandmother',''],['el hijo','son',''],['la hija','daughter',''],
+    ['el tío · la tía','uncle · aunt',''],['el primo · la prima','cousin','Male · female'],['el perro · el gato','dog · cat','Family too!']
+  ],
+  tip:{t:'Two small rules', p:'Words for men usually end in -o and take el; words for women usually end in -a and take la. A group with any males in it uses the masculine plural, so mis hermanos can mean brothers and sisters together. Mi means “my” for one thing; mis is for more than one.'},
+  blocks:[
+    {type:'fill', title:'el, la, mi, or mis?', intro:'Fill in the missing word.', items:[
+      {p:'___ abuela (the grandmother)', a:['la']},
+      {p:'___ tío (the uncle)', a:['el']},
+      {p:'___ madre se llama Ana. (My)', a:['mi']},
+      {p:'___ hermanos son altos. (My, plural)', a:['mis']},
+      {p:'Tengo dos ___. (sisters)', a:['hermanas']}
+    ]},
+    {type:'mc', title:'Family puzzles', items:[
+      {q:'“Los padres” means:', o:['The fathers only','The parents','The grandparents','The brothers'], a:1, why:'Masculine plural covers mixed groups: mom + dad = los padres.'},
+      {q:'The daughter of my aunt is my…', o:['hermana','abuela','prima','hija'], a:2, why:'Your aunt’s daughter is your cousin: la prima.'},
+      {q:'The father of my mother is my…', o:['tío','abuelo','padre','primo'], a:1, why:'Your mother’s father is your grandfather: el abuelo.'}
+    ]},
+    {type:'match', title:'Match the family', pairs:[['el hijo','son'],['la abuela','grandmother'],['el tío','uncle'],['la hermana','sister'],['los padres','parents']]},
+    {type:'build', title:'Build the sentence', items:[
+      {en:'My sister is called Sofía.', a:'Mi hermana se llama Sofía.', x:['Mis','llamo']},
+      {en:'I have two brothers.', a:'Tengo dos hermanos.', x:['hermano','Tienes']}
+    ]},
+    {type:'speak', title:'Say it out loud', intro:'Introduce your family, real or imaginary:', lines:['Tengo ___ hermanos.','Mi madre se llama ___.','Mi perro / gato se llama ___.']},
+    {type:'journal', title:'Your journal', prompt:'Describe your family in four sentences. Use Tengo…, Mi ___ se llama…, and at least one plural with mis.'}
+  ]
+},
+{
+  id:'dias', num:'07', title:'Días y hora', sub:'Days of the week & telling time',
+  big:'Making plans needs two things: the day and the time. Spanish days are easy to learn, and telling time uses one simple pattern: son las + the number.',
+  margin:'No capital letters for days!',
+  cards:[
+    ['lunes','Monday','Named after the moon (luna)'],['martes','Tuesday',''],['miércoles','Wednesday','Accent on the é'],
+    ['jueves','Thursday',''],['viernes','Friday',''],['sábado','Saturday',''],['domingo','Sunday',''],
+    ['hoy','today',''],['mañana','tomorrow','Also means “morning”'],['ayer','yesterday',''],
+    ['¿Qué hora es?','What time is it?',''],['Es la una','It’s one o’clock','Only for 1:00'],['Son las tres','It’s three o’clock','For every other hour'],
+    ['y media','half past','Son las dos y media = 2:30'],['y cuarto','quarter past',''],['menos cuarto','quarter to','Son las cinco menos cuarto = 4:45'],
+    ['de la mañana','in the morning (a.m.)',''],['de la tarde','in the afternoon',''],['de la noche','at night','']
+  ],
+  tip:{t:'Two handy patterns', p:'Days aren’t capitalized in Spanish. Put el before a day to mean “on”: el lunes = on Monday. Make it plural to mean “every”: los lunes = on Mondays. For time, use es la for one o’clock and son las for every other hour.'},
+  blocks:[
+    {type:'mc', title:'Plans & times', items:[
+      {q:'“Son las cuatro y media” means:', o:['4:15','4:30','4:45','14:00'], a:1, why:'Y media = half past.'},
+      {q:'A friend texts “Nos vemos el viernes.” When are you meeting?', o:['On Friday','On Thursday','Every Friday','Tomorrow'], a:0, why:'El viernes = on Friday. Los viernes would mean every Friday.'},
+      {q:'Which is correct for 1:15?', o:['Son la una y cuarto','Es la una y cuarto','Es las una y cuarto'], a:1, why:'One o’clock is singular, so it takes es la.'},
+      {q:'“Mañana” can mean:', o:['Tomorrow or morning','Yesterday','Tonight','Midday'], a:0, why:'Context tells you which: “mañana” alone usually means tomorrow; “por la mañana” means in the morning.'}
+    ]},
+    {type:'match', title:'Match the days', pairs:[['sábado','Saturday'],['jueves','Thursday'],['domingo','Sunday'],['martes','Tuesday'],['ayer','yesterday']]},
+    {type:'fill', title:'Fill the gap', items:[
+      {p:'Monday = ___', a:['lunes']},
+      {p:'Wednesday = ___', a:['miércoles'], h:'It has an accent on the first e.'},
+      {p:'It’s 2:00 = Son las ___.', a:['dos']},
+      {p:'It’s 1:00 = Es la ___.', a:['una']},
+      {p:'Today = ___', a:['hoy'], h:'Three letters, with a silent h.'}
+    ]},
+    {type:'build', title:'Build the sentence', items:[
+      {en:'Today is Friday.', a:'Hoy es viernes.', x:['Mañana','son']},
+      {en:'It’s three thirty.', a:'Son las tres y media.', x:['Es','la']}
+    ]},
+    {type:'speak', title:'Say it out loud', intro:'Check a clock and say these out loud:', lines:['Hoy es ___.','Mañana es ___.','Son las ___ de la ___.']},
+    {type:'journal', title:'Your journal', prompt:'Write your week in Spanish. Pick three days and say what you do and when. Example: Los lunes trabajo a las nueve de la mañana.'}
+  ]
+},
+{
+  id:'ser-estar', num:'08', title:'Ser y estar', sub:'Two ways to say “to be”',
+  big:'English has one verb “to be.” Spanish has two. Ser is for what something is: who you are, where you’re from, what you do. Estar is for how and where something is right now.',
+  margin:'How you feel and where you are? Use estar!',
+  cards:[
+    ['Soy…','I am… (identity)','Soy Sam. Soy de Texas.'],['Estoy…','I am… (state or place)','Estoy cansado. Estoy en casa.'],
+    ['de','from','Soy de México'],['estudiante','student',''],['profesor · profesora','teacher',''],
+    ['alto · alta','tall','A trait, so use ser'],['simpático · simpática','nice, friendly',''],
+    ['cansado · cansada','tired','A state, so use estar'],['contento · contenta','happy, pleased',''],
+    ['ocupado · ocupada','busy',''],['aburrido · aburrida','bored',''],['en casa','at home','A location, so use estar']
+  ],
+  table:{title:'Side by side: ser and estar', head:['Who','ser','estar'], rows:[
+    ['yo','<strong>soy</strong>','<strong>estoy</strong>'],
+    ['tú','<strong>eres</strong>','<strong>estás</strong>'],
+    ['él / ella / usted','<strong>es</strong>','<strong>está</strong>'],
+    ['nosotros / nosotras','<strong>somos</strong>','<strong>estamos</strong>'],
+    ['vosotros / vosotras','<strong>sois</strong>','<strong>estáis</strong>'],
+    ['ellos / ellas / ustedes','<strong>son</strong>','<strong>están</strong>']
+  ]},
+  tip:{t:'No-stress note', p:'Words describing people change their ending: cansado for a man, cansada for a woman. And if you mix up ser and estar, people will still understand you. Even advanced learners slip sometimes, so treat it as a skill you’ll keep polishing.'},
+  blocks:[
+    {type:'mc', title:'Ser or estar?', items:[
+      {q:'“I’m from Chicago.”', o:['Soy de Chicago.','Estoy de Chicago.'], a:0, why:'Where you’re from is part of who you are, so it takes ser.'},
+      {q:'“I’m tired.”', o:['Soy cansado.','Estoy cansado.'], a:1, why:'Tired is how you feel right now, so it takes estar.'},
+      {q:'“Where is the bank?”', o:['¿Dónde es el banco?','¿Dónde está el banco?'], a:1, why:'Location takes estar.'},
+      {q:'“She is a doctor.”', o:['Ella es doctora.','Ella está doctora.'], a:0, why:'A profession is identity, so it takes ser.'},
+      {q:'Why is it “Son las tres” and not “Están las tres”?', o:['Time always uses ser','It’s a location','It’s a feeling'], a:0, why:'Telling time is one of ser’s jobs.'}
+    ]},
+    {type:'fill', title:'Pick the right form', intro:'The verb to use is in parentheses.', items:[
+      {p:'Yo ___ estudiante. (ser)', a:['soy']},
+      {p:'Nosotros ___ en casa. (estar)', a:['estamos']},
+      {p:'Tú ___ muy alto. (ser)', a:['eres']},
+      {p:'Ellos ___ cansados. (estar)', a:['están'], h:'Ends in -án, with an accent.'},
+      {p:'¿Cómo ___ usted? (estar)', a:['está']}
+    ]},
+    {type:'build', title:'Build the sentence', items:[
+      {en:'My mom is a teacher.', a:'Mi madre es profesora.', x:['está','profesor']},
+      {en:'We are happy today.', a:'Hoy estamos contentos.', x:['somos','contento']}
+    ]},
+    {type:'speak', title:'Say it out loud', intro:'Describe yourself with both verbs:', lines:['Soy ___. Soy de ___.','Soy alto / alta / simpático / simpática.','Hoy estoy contento / contenta / cansado / cansada.','Ahora estoy en ___.']},
+    {type:'journal', title:'Your journal', prompt:'Write three sentences with ser (who you are, where you’re from, what you do) and three with estar (how you feel and where you are right now).'}
+  ]
+},
+{
+  id:'ciudad', num:'09', title:'¿Dónde está?', sub:'Getting around town',
+  big:'Asking for directions is a real-world superpower. Start with “Disculpe” (excuse me), ask “¿Dónde está…?”, and listen for a few key words: left, right, straight, near, and far.',
+  margin:'Disculpe = the polite door-opener.',
+  cards:[
+    ['Disculpe','Excuse me','Polite, for getting attention'],['¿Dónde está…?','Where is…?',''],
+    ['el baño','the bathroom',''],['el banco','the bank',''],['la farmacia','the pharmacy',''],
+    ['el supermercado','the supermarket',''],['la estación de tren','the train station',''],['la calle','the street',''],
+    ['a la derecha','to the right',''],['a la izquierda','to the left',''],['todo recto','straight ahead','Also: todo derecho in Latin America'],
+    ['cerca','near, close',''],['lejos','far',''],['al lado de','next to','de + el = del: al lado del banco'],
+    ['Más despacio, por favor','Slower, please','Your best friend as a learner'],['¿Puede repetir?','Can you repeat?','']
+  ],
+  tip:{t:'No-stress note', p:'Native speakers often give directions fast. That’s normal. “Más despacio, por favor” and “¿Puede repetir?” are perfectly polite, and most people are happy to slow down and point.'},
+  blocks:[
+    {type:'dialogue', title:'Find the pharmacy', scene:'You need a pharmacy. You stop a woman on the street.', who:'Señora', lines:[
+      {npc:'¿Sí? ¿Le puedo ayudar?', en:'Yes? Can I help you?', o:[['Son las tres.',0,'She didn’t ask the time.'],['Disculpe, ¿dónde está la farmacia?',1],['Me llamo farmacia.',0,'Me llamo is for your name.']]},
+      {npc:'Está cerca. Todo recto y luego a la derecha.', en:'It’s close. Straight ahead and then to the right.', o:[['Bien, ¿y tú?',0,'She didn’t ask how you are.'],['Lejos, gracias.',0,'She said it’s close, not far.'],['Más despacio, por favor.',1]]},
+      {npc:'Claro. Todo recto… a la derecha. Está al lado del banco.', en:'Sure. Straight ahead… to the right. It’s next to the bank.', o:[['¡Muchas gracias!',1],['De nada.',0,'You’re the one saying thanks here.'],['¿Dónde está?',0,'She just told you!']]}
+    ], end:'¡Llegaste! You made it.'},
+    {type:'mc', title:'Directions decoder', items:[
+      {q:'“Gire a la izquierda” means turn…', o:['Right','Left','Around','Back'], a:1, why:'Izquierda = left, derecha = right.'},
+      {q:'“Está lejos” means:', o:['It’s far','It’s close','It’s closed','It’s straight ahead'], a:0, why:'Lejos = far, cerca = near.'},
+      {q:'Why is it “al lado del banco” and not “al lado de el banco”?', o:['It’s a typo','de + el always join to make del','Banks are special'], a:1, why:'De + el contracts to del, just like a + el becomes al.'}
+    ]},
+    {type:'match', title:'Match the pairs', pairs:[['el baño','bathroom'],['cerca','near'],['a la derecha','to the right'],['la calle','street'],['todo recto','straight ahead']]},
+    {type:'fill', title:'Fill the gap', items:[
+      {p:'¿Dónde ___ el hotel? (is)', a:['está']},
+      {p:'To the left = a la ___', a:['izquierda']},
+      {p:'Far = ___', a:['lejos']}
+    ]},
+    {type:'speak', title:'Say it out loud', intro:'Practice asking and answering:', lines:['Disculpe, ¿dónde está el baño?','Está a la derecha.','Más despacio, por favor.','¡Muchas gracias!']},
+    {type:'journal', title:'Your journal', prompt:'Write directions in Spanish from your front door to your favorite place nearby, using derecha, izquierda, todo recto, and cerca or lejos.'}
+  ]
+},
+{
+  id:'gustos', num:'10', title:'Me gusta', sub:'Likes, loves & dislikes',
+  big:'Sharing what you like is how small talk turns into a real conversation. Spanish says it a little differently: “me gusta” really means “it pleases me.” Once that clicks, the rest is easy.',
+  margin:'Me gusta = it pleases me.',
+  cards:[
+    ['Me gusta…','I like… (one thing or an activity)','Me gusta el café. Me gusta leer.'],
+    ['Me gustan…','I like… (more than one thing)','Me gustan los perros.'],
+    ['No me gusta…','I don’t like…',''],['¿Te gusta…?','Do you like…?',''],
+    ['Me encanta…','I love…','For things and activities'],['A mí también','Me too','When you agree with a like'],
+    ['A mí tampoco','Me neither','When you agree with a dislike'],
+    ['la música','music',''],['el fútbol','soccer','American football: fútbol americano'],['leer','to read, reading',''],
+    ['viajar','to travel, traveling',''],['las películas','movies',''],['la comida','food',''],['mucho · un poco','a lot · a little','']
+  ],
+  tip:{t:'The one rule to remember', p:'The thing you like decides the verb. One thing or an activity takes gusta (me gusta el café, me gusta bailar). Two or more things take gustan (me gustan los tacos). Spanish also keeps the article: me gusta el café, not “me gusta café.”'},
+  blocks:[
+    {type:'mc', title:'Gusta or gustan?', items:[
+      {q:'“I like dogs.”', o:['Me gusta los perros.','Me gustan los perros.','Yo gusto perros.'], a:1, why:'Dogs are plural, so gustan.'},
+      {q:'“I like to read.”', o:['Me gusta leer.','Me gustan leer.','Yo gusto leer.'], a:0, why:'Activities always take gusta.'},
+      {q:'A friend says “Me encanta la pizza.” You love it too. You say:', o:['A mí tampoco.','A mí también.','De nada.'], a:1, why:'También = also/too. Tampoco is for agreeing with a negative.'},
+      {q:'“¿Te gusta bailar?” means:', o:['Do you dance?','Do you like to dance?','Do you want to dance?'], a:1, why:'Te gusta = do you like (literally “does it please you?”).'}
+    ]},
+    {type:'fill', title:'Fill the gap', items:[
+      {p:'Me ___ el chocolate.', a:['gusta']},
+      {p:'Me ___ las películas de terror.', a:['gustan']},
+      {p:'No me ___ correr.', a:['gusta'], h:'Correr is an activity.'},
+      {p:'¿___ gusta viajar? (Do you like…)', a:['te']}
+    ]},
+    {type:'build', title:'Build the sentence', items:[
+      {en:'I love Mexican food.', a:'Me encanta la comida mexicana.', x:['encantan','Yo']},
+      {en:'I don’t like movies.', a:'No me gustan las películas.', x:['gusta','Yo']}
+    ]},
+    {type:'speak', title:'Say it out loud', intro:'Tell someone about yourself:', lines:['Me gusta ___.','Me gustan ___.','Me encanta ___.','No me gusta ___.']},
+    {type:'journal', title:'Your journal', prompt:'Write three things you like, one thing you love, and two things you don’t like. Use gusta and gustan at least once each.'}
+  ]
+}
+];
+
+/* ================= STATE ================= */
+const KEY = 'talk-spanish-to-me-v1';
+let S = {done:{}, journal:{}};
+function boot(data){
+  try{ const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); S = {done:{...(saved.done||{})}, journal:{...(saved.journal||{})}}; }catch(e){}
+  if(data && data.done){ S.done = {...S.done, ...data.done}; S.journal = {...S.journal, ...(data.journal||{})}; }
+  try{ window.claude?.hot?.snapshot?.(() => S); }catch(e){}
+  render();
+  window.addEventListener('hashchange', () => { render(); window.scrollTo(0,0); });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function mark(id){ if(!S.done[id]){ S.done[id] = true; save(); refreshProgress(); } }
+
+function itemIds(ch){
+  const ids = [];
+  ch.blocks.forEach((b,bi) => {
+    if(['mc','fill','build'].includes(b.type)) b.items.forEach((_,ii) => ids.push(`${ch.id}-${bi}-${ii}`));
+    else ids.push(`${ch.id}-${bi}`);
+  });
+  return ids;
+}
+function prog(ch){ const ids = itemIds(ch); const d = ids.filter(i => S.done[i]).length; return {d, t:ids.length, p: ids.length ? d/ids.length : 0}; }
+
+/* ================= HELPERS ================= */
+function h(tag, a, ...kids){
+  const e = document.createElement(tag);
+  if(a) for(const k in a){ const v = a[k]; if(v == null || v === false) continue;
+    if(k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if(k === 'class') e.className = v;
+    else if(k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v === true ? '' : v); }
+  for(const c of kids.flat()){ if(c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)); }
+  return e;
+}
+const shuffle = arr => { const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const strict = s => s.toLowerCase().replace(/[¿?¡!.,;:"“”]/g,'').replace(/\s+/g,' ').trim();
+const loose = s => strict(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+/* text-to-speech */
+const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+if(!TTS) document.documentElement.classList.add('no-tts');
+let esVoice = null;
+function pickVoice(){ try{ const v = speechSynthesis.getVoices(); esVoice = v.find(x => /^es[-_](MX|US|419)/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)) || null; }catch(e){} }
+if(TTS){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
+function speak(text){
+  if(!TTS) return;
+  try{
+    const clean = text.replace(/___/g,'').replace(/[·…]/g,',').replace(/\s+/g,' ');
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = esVoice ? esVoice.lang : 'es-MX'; if(esVoice) u.voice = esVoice; u.rate = .85;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+function sayBtn(text, cls='say-inline'){
+  return h('button', {type:'button', class:cls, 'aria-label':`Listen: ${text}`, title:'Listen', html:SPK, onclick:e => { e.stopPropagation(); speak(text); }});
+}
+
+/* ================= NAV & PROGRESS ================= */
+function current(){ const id = location.hash.slice(1); return CH.find(c => c.id === id) ? id : 'inicio'; }
+
+function renderNav(){
+  const nav = document.getElementById('nav'); nav.innerHTML = '';
+  const cur = current();
+  nav.append(h('a', {href:'#inicio', class:'home', 'aria-current': cur==='inicio' ? 'page' : null}, h('span',{class:'n'},'—'), h('span',{class:'t'},'Start here')));
+  CH.forEach(c => {
+    const p = prog(c);
+    nav.append(h('a', {href:'#'+c.id, 'aria-current': cur===c.id ? 'page' : null},
+      h('span',{class:'n'}, c.num), h('span',{class:'t'}, c.title),
+      h('span',{class:'bar'}, h('i',{style:`width:${Math.round(p.p*100)}%`, 'data-bar':c.id}))));
+  });
+}
+function refreshProgress(){
+  CH.forEach(c => { const el = document.querySelector(`[data-bar="${c.id}"]`); if(el) el.style.width = Math.round(prog(c).p*100)+'%'; });
+  const cur = current(); const ch = CH.find(c => c.id === cur);
+  if(ch){
+    const p = prog(ch); const st = document.getElementById('status');
+    if(st){ st.className = 'status' + (p.d===p.t ? ' complete' : ''); st.lastChild.textContent = p.d===p.t ? 'Chapter complete' : `${p.d} of ${p.t} activities done`; }
+    const cel = document.getElementById('celebrate'); if(cel) cel.hidden = p.d !== p.t;
+  }
+}
+
+/* ================= VIEWS ================= */
+function render(){
+  renderNav();
+  const main = document.getElementById('main'); main.innerHTML = '';
+  const cur = current();
+  main.append(cur === 'inicio' ? homeView() : chapterView(CH.find(c => c.id === cur)));
+}
+
+function homeView(){
+  let d=0,t=0; CH.forEach(c => { const p = prog(c); d+=p.d; t+=p.t; });
+  const next = CH.find(c => prog(c).p < 1) || CH[0];
+  const started = d > 0;
+  return h('div',{class:'wrap'},
+    h('header',{class:'hero'},
+      h('span',{class:'eyebrow'},'An interactive workbook · Beginner (A1)'),
+      h('h1',{html:'Talk <mark>Spanish</mark><br>to Me'}),
+      h('div',{class:'subrow'},
+        h('p',{class:'subtitle'},'Your Fun, No-Stress Language Adventure'),
+        h('span',{class:'note', 'aria-hidden':'true'},'¡Tú puedes!', h('small',null,'(you’ve got this)'))),
+      h('div',{class:'overall'},
+        h('div',{class:'meter', role:'progressbar', 'aria-valuemin':0, 'aria-valuemax':t, 'aria-valuenow':d, 'aria-label':'Overall progress'}, h('i',{style:`width:${t?Math.round(d/t*100):0}%`})),
+        h('span',{class:'pct'}, `${d} of ${t} activities`),
+        h('a',{class:'btn', href:'#'+next.id}, started ? `Keep going: ${next.title}` : 'Start Chapter 1'))
+    ),
+    h('aside',{class:'buy','aria-label':'Printable PDF'}, h('div',null,h('b',null,'Prefer pen and paper?'),h('p',null,'Get the printable workbook: all 10 chapters, journal pages and an answer key. Print it at home.')), h('a',{class:'btn ghost', href:'https://payhip.com/b/6dtxM', target:'_blank', rel:'noopener'}, 'Get the printable PDF ($7.99)')),
+    h('section',{class:'how', 'aria-label':'How it works'},
+      h('div',null,h('b',null,'Learn the words'),h('p',null,'Tap cards to flip them, and tap the speaker to hear a Spanish voice.')),
+      h('div',null,h('b',null,'Practice, no pressure'),h('p',null,'Every quiz gives you unlimited tries and explains the answer.')),
+      h('div',null,h('b',null,'Make it yours'),h('p',null,'Say each chapter out loud, then write a few lines in your journal.'))
+    ),
+    h('section',{class:'section'},
+      h('div',{class:'sec-head'}, h('h2',null,'Chapters')),
+      h('div',{class:'chapters'}, CH.map(c => { const p = prog(c);
+        return h('a',{class:'chap'+(p.d===p.t?' complete':''), href:'#'+c.id},
+          h('span',{class:'n'},c.num), h('h3',null,c.title), h('p',null,c.sub),
+          h('span',{class:'foot'}, h('span',{class:'meter'}, h('i',{style:`width:${Math.round(p.p*100)}%`})), p.d===p.t ? '¡Hecho! Done' : `${p.d}/${p.t}`));
+      }))
+    ),
+    h('p',{class:'fine'}, TTS ? 'Audio uses your device’s built-in Spanish voice, so it can sound a little robotic. Progress and journal entries are saved in this browser only.' : 'Your browser doesn’t offer a speech voice, so the listen buttons are hidden. Progress and journal entries are saved in this browser only.')
+  );
+}
+
+function chapterView(ch){
+  const idx = CH.indexOf(ch); const p = prog(ch);
+  let sec = 0; const k = () => `${parseInt(ch.num,10)}.${++sec}`;
+  const wrap = h('div',{class:'wrap'});
+
+  wrap.append(h('header',{class:'ch-head'},
+    h('span',{class:'num','aria-hidden':'true'}, ch.num),
+    h('h1',null, ch.title), h('p',{class:'sub'}, `Chapter ${parseInt(ch.num,10)} · ${ch.sub}`)));
+  wrap.append(h('div',{class:'bigidea'},
+    h('div',{style:'display:flex;flex-direction:column;gap:12px'}, h('p',null,ch.big),
+      h('span',{id:'status', class:'status'+(p.d===p.t?' complete':'')}, h('span',{class:'dot'}), p.d===p.t ? 'Chapter complete' : `${p.d} of ${p.t} activities done`)),
+    h('span',{class:'note','aria-hidden':'true'}, ch.margin)));
+
+  // vocab
+  wrap.append(h('section',{class:'section'},
+    h('div',{class:'sec-head'}, h('span',{class:'k'},k()), h('h2',null,'Vocabulario')),
+    h('p',{class:'instr'}, TTS ? 'Tap a card to flip it. Tap the speaker to hear it.' : 'Tap a card to flip it.'),
+    h('div',{class:'cards'}, ch.cards.map(([es,en,note]) => {
+      const c = h('button',{type:'button', class:'card', 'aria-label':`${es}. Tap to see the meaning`},
+        h('span',{class:'front'}, h('span',{class:'es'}, es)),
+        h('span',{class:'back'}, h('span',{class:'side-label'}, es), h('span',{class:'en'}, en), note ? h('span',{class:'cn'}, note) : null));
+      c.addEventListener('click', () => { c.classList.toggle('flipped'); c.classList.remove('anim'); void c.offsetWidth; c.classList.add('anim'); });
+      c.append(sayBtn(es.replace(/\s+·\s+/g,'. ').replace(/^[a-zñ]{1,2}\s{2}·\s{2}/,''), 'say'));
+      return c;
+    }))));
+
+  if(ch.table){
+    wrap.append(h('section',{class:'section'},
+      h('div',{class:'sec-head'}, h('span',{class:'k'},k()), h('h2',null, ch.table.title)),
+      h('div',{class:'tbl-wrap'}, h('table',null,
+        h('thead',null, h('tr',null, ch.table.head.map(x => h('th',{scope:'col'},x)))),
+        h('tbody',null, ch.table.rows.map(r => h('tr',null, r.map(x => h('td',{html:x})))))))));
+  }
+
+  wrap.append(h('aside',{class:'tip'}, h('b',null, ch.tip.t), h('p',null, ch.tip.p)));
+
+  ch.blocks.forEach((b,bi) => wrap.append(block(ch, b, bi, k())));
+
+  wrap.append(h('div',{id:'celebrate', class:'celebrate', hidden: p.d!==p.t ? true : null},
+    h('span',{class:'note'},'¡Excelente!'),
+    h('p',null, idx < CH.length-1 ? `You finished ${ch.title}. On to the next chapter whenever you’re ready.` : 'You finished the whole workbook. That’s a real foundation in Spanish. ¡Felicidades!')));
+
+  wrap.append(h('nav',{class:'pager','aria-label':'Chapter navigation'},
+    idx > 0 ? h('a',{class:'btn ghost', href:'#'+CH[idx-1].id}, `← ${CH[idx-1].title}`) : h('a',{class:'btn ghost', href:'#inicio'}, '← All chapters'),
+    idx < CH.length-1 ? h('a',{class:'btn', href:'#'+CH[idx+1].id}, `Next: ${CH[idx+1].title} →`) : h('a',{class:'btn', href:'#inicio'}, 'Back to all chapters')));
+  return wrap;
+}
+
+function secHead(num, title, id){
+  const tag = h('span',{class:'done-tag', hidden: id && S.done[id] ? null : true}, '✓ Done');
+  return {el: h('div',{class:'sec-head'}, h('span',{class:'k'},num), h('h2',null,title), tag), tag};
+}
+
+function block(ch, b, bi, num, replay){
+  const base = `${ch.id}-${bi}`;
+  const single = ['match','dialogue','speak','journal'].includes(b.type);
+  const {el:head, tag} = secHead(num, b.title, single ? base : null);
+  const sec = h('section',{class:'section'}, head);
+  if(b.intro) sec.append(h('p',{class:'instr'}, b.intro));
+  const finish = () => { mark(base); tag.hidden = false; };
+
+  /* ---- multiple choice ---- */
+  if(b.type === 'mc'){
+    const list = h('div',{class:'items'});
+    b.items.forEach((it,ii) => {
+      const id = `${base}-${ii}`; const done = S.done[id];
+      const fb = h('div',{class:'fb good', hidden: done ? null : true, html:`<b>¡Sí!</b> ${it.why}`});
+      const box = h('div',{class:'item'+(done?' ok':'')}, h('p',{class:'q'}, h('span',{class:'qn'}, `${ii+1}.`), it.q));
+      const opts = h('div',{class:'opts'});
+      it.o.forEach((o,oi) => {
+        const btn = h('button',{type:'button', class:'opt'+(done && oi===it.a ? ' right' : ''), disabled: done ? true : null}, o);
+        btn.addEventListener('click', () => {
+          if(oi === it.a){ btn.classList.add('right'); opts.querySelectorAll('.opt').forEach(x => x.disabled = true);
+            box.classList.add('ok'); fb.className='fb good'; fb.innerHTML = `<b>¡Sí!</b> ${it.why}`; fb.hidden = false; mark(id); }
+          else { btn.classList.add('wrong'); btn.disabled = true; fb.className='fb bad'; fb.innerHTML = '<b>Not quite.</b> Try another one.'; fb.hidden = false; }
+        });
+        opts.append(btn);
+      });
+      box.append(opts, fb); list.append(box);
+    });
+    sec.append(list);
+  }
+
+  /* ---- fill in ---- */
+  if(b.type === 'fill'){
+    let last = null;
+    const acc = h('div',{class:'accents'}, h('span',null,'Accent keys:'),
+      ['á','é','í','ó','ú','ñ','ü','¿','¡'].map(ch => h('button',{type:'button','aria-label':`Insert ${ch}`, onmousedown:e => e.preventDefault(), onclick:() => {
+        const inp = last; if(!inp || inp.disabled) return;
+        const s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? s;
+        inp.value = inp.value.slice(0,s) + ch + inp.value.slice(en); inp.focus(); inp.setSelectionRange(s+1,s+1);
+      }}, ch)));
+    const list = h('div',{class:'items'});
+    b.items.forEach((it,ii) => {
+      const id = `${base}-${ii}`; const done = S.done[id];
+      const inp = h('input',{type:'text', id:`in-${id}`, autocomplete:'off', autocapitalize:'off', spellcheck:'false', 'aria-label':it.p, value: done ? it.a[0] : null, disabled: done ? true : null});
+      inp.addEventListener('focus', () => last = inp);
+      const fb = h('div',{class:'fb', hidden:true});
+      let tries = 0;
+      const box = h('div',{class:'item'+(done?' ok':'')});
+      const check = () => {
+        const v = inp.value; if(!v.trim()) { inp.focus(); return; }
+        const exact = it.a.some(a => strict(a) === strict(v));
+        const near = it.a.some(a => loose(a) === loose(v));
+        if(exact || near){
+          fb.className = 'fb good';
+          fb.innerHTML = exact ? '<b>¡Perfecto!</b>' : `<b>Correct!</b> Watch the accent: <strong>${it.a[0]}</strong>`;
+          fb.hidden = false; inp.value = it.a[0]; inp.disabled = true; chk.disabled = true; show.hidden = true; box.classList.add('ok'); mark(id);
+        } else {
+          tries++; fb.className = 'fb bad';
+          fb.innerHTML = `<b>Not yet.</b> ${it.h ? 'Hint: '+it.h : 'Check your spelling and try again.'}`; fb.hidden = false;
+          if(tries >= 2) show.hidden = false;
+        }
+      };
+      inp.addEventListener('keydown', e => { if(e.key === 'Enter') check(); });
+      const chk = h('button',{type:'button', class:'btn small', onclick:check, disabled: done ? true : null}, 'Check');
+      const show = h('button',{type:'button', class:'btn small ghost', hidden:true, onclick:() => { fb.className='fb bad'; fb.innerHTML = `The answer is <strong>${it.a[0]}</strong>. Type it in to lock it in.`; fb.hidden=false; inp.value=''; inp.focus(); }}, 'Show me');
+      box.append(h('p',{class:'q'}, h('span',{class:'qn'}, `${ii+1}.`), it.p), h('div',{class:'fill-row'}, inp, chk, show), fb);
+      list.append(box);
+    });
+    sec.append(acc, list);
+  }
+
+  /* ---- matching ---- */
+  if(b.type === 'match'){
+    const done = S.done[base];
+    const left = h('div',{class:'col'}), right = h('div',{class:'col'});
+    let selL = null, selR = null, count = 0;
+    const tryPair = () => {
+      if(!selL || !selR) return;
+      if(selL.dataset.k === selR.dataset.k){
+        [selL, selR].forEach(x => { x.classList.remove('sel'); x.classList.add('paired'); x.disabled = true; });
+        count++; if(count === b.pairs.length) finish();
+      } else {
+        const a = selL, c = selR; [a,c].forEach(x => { x.classList.remove('sel'); x.classList.remove('miss'); void x.offsetWidth; x.classList.add('miss'); });
+      }
+      selL = selR = null;
+    };
+    const mk = (txt, k, side) => {
+      const t = h('button',{type:'button', class:'tile'+(side==='L'?' es':'')+(done?' paired':''), 'data-k':k, disabled: done ? true : null}, txt);
+      t.addEventListener('click', () => {
+        if(side==='L'){ if(selL) selL.classList.remove('sel'); selL = t; } else { if(selR) selR.classList.remove('sel'); selR = t; }
+        t.classList.add('sel'); if(side==='L' && /^[A-Za-zÁÉÍÓÚáéíóúñÑ¿¡]/.test(txt) && txt.length > 2) speak(txt); tryPair();
+      });
+      return t;
+    };
+    shuffle(b.pairs.map((p,i)=>[p[0],i])).forEach(([t,i]) => left.append(mk(t,i,'L')));
+    shuffle(b.pairs.map((p,i)=>[p[1],i])).forEach(([t,i]) => right.append(mk(t,i,'R')));
+    sec.append(h('p',{class:'instr'},'Tap a Spanish word, then its match.'), h('div',{class:'match'}, left, right));
+  }
+
+  /* ---- sentence builder ---- */
+  if(b.type === 'build'){
+    const list = h('div',{class:'items'});
+    b.items.forEach((it,ii) => {
+      const id = `${base}-${ii}`; const done = S.done[id];
+      const line = h('div',{class:'answer-line'}), bank = h('div',{class:'bank'});
+      const fb = h('div',{class:'fb', hidden:true});
+      const box = h('div',{class:'item'+(done?' ok':'')});
+      const tokens = it.a.split(' ');
+      const move = w => { if(box.classList.contains('ok')) return; (w.parentElement === bank ? line : bank).append(w); fb.hidden = true; };
+      if(done){ tokens.forEach(t => line.append(h('span',{class:'word'}, t))); }
+      else shuffle([...tokens, ...it.x]).forEach(t => { const w = h('button',{type:'button', class:'word'}, t); w.addEventListener('click', () => move(w)); bank.append(w); });
+      const check = () => {
+        const got = [...line.children].map(x => x.textContent).join(' ');
+        if(!got){ fb.className='fb bad'; fb.innerHTML='Tap the words to place them first.'; fb.hidden=false; return; }
+        if(got === it.a){ fb.className='fb good'; fb.innerHTML='<b>¡Perfecto!</b>'; fb.hidden=false; box.classList.add('ok'); bank.innerHTML=''; btns.remove(); line.append(sayBtn(it.a)); mark(id); speak(it.a); }
+        else if(loose(got) === loose(it.a)){ fb.className='fb bad'; fb.innerHTML='<b>So close.</b> Check the capital letter and punctuation.'; fb.hidden=false; }
+        else { fb.className='fb bad'; fb.innerHTML='<b>Not quite.</b> Some words are extras you won’t need.'; fb.hidden=false; }
+      };
+      const btns = h('div',{class:'row-btns'},
+        h('button',{type:'button', class:'btn small', onclick:check}, 'Check'),
+        h('button',{type:'button', class:'btn small ghost', onclick:() => { [...line.children].forEach(w => bank.append(w)); fb.hidden = true; }}, 'Clear'));
+      box.append(h('p',{class:'q'}, h('span',{class:'qn'}, `${ii+1}.`), it.en), line, bank);
+      if(done){ line.append(sayBtn(it.a)); } else box.append(btns);
+      box.append(fb); list.append(box);
+    });
+    sec.append(list);
+  }
+
+  /* ---- dialogue ---- */
+  if(b.type === 'dialogue'){
+    const chat = h('div',{class:'chat'}, h('p',{class:'scene'}, b.scene));
+    const npc = l => h('div',{class:'bubble npc'}, h('span',{class:'who'}, b.who), h('span',{class:'es'}, l.npc, sayBtn(l.npc)), h('span',{class:'en'}, l.en));
+    const me = t => h('div',{class:'bubble me'}, h('span',{class:'who'}, 'You'), h('span',{class:'es'}, t));
+    const step = i => {
+      if(i >= b.lines.length){ chat.append(h('p',{class:'end'}, b.end)); finish(); return; }
+      const l = b.lines[i]; chat.append(npc(l));
+      if(S.done[base] && !replay){ chat.append(me(l.o.find(o => o[1])[0])); step(i+1); return; }
+      const fb = h('div',{class:'fb bad', hidden:true});
+      const opts = h('div',{class:'opts'});
+      l.o.forEach(([t, ok, why]) => {
+        const btn = h('button',{type:'button', class:'opt'}, t);
+        btn.addEventListener('click', () => {
+          if(ok){ opts.remove(); fb.remove(); chat.append(me(t)); speak(t); setTimeout(() => step(i+1), 350); }
+          else { btn.classList.add('wrong'); btn.disabled = true; fb.innerHTML = `<b>Hmm.</b> ${why}`; fb.hidden = false; }
+        });
+        opts.append(btn);
+      });
+      chat.append(opts, fb);
+    };
+    step(0);
+    const restart = h('button',{type:'button', class:'linkbtn', onclick:() => sec.replaceWith(block(ch, b, bi, num, true))}, 'Practice this conversation again');
+    sec.append(chat, restart);
+  }
+
+  /* ---- speaking ---- */
+  if(b.type === 'speak'){
+    const box = h('div',{class:'item'+(S.done[base]?' ok':'')},
+      h('ol',{class:'prompt-list'}, b.lines.map(l => h('li',null, h('span',{style:'font-family:var(--display);font-weight:600;font-size:19px'}, l), sayBtn(l)))));
+    const cb = h('input',{type:'checkbox', id:`cb-${base}`, checked: S.done[base] ? true : null});
+    cb.addEventListener('change', () => { if(cb.checked){ box.classList.add('ok'); finish(); } else { S.done[base] = false; save(); refreshProgress(); box.classList.remove('ok'); tag.hidden = true; } });
+    box.append(h('label',{class:'check', for:`cb-${base}`}, cb, 'I said it out loud'));
+    sec.append(box);
+  }
+
+  /* ---- journal ---- */
+  if(b.type === 'journal'){
+    const ta = h('textarea',{id:`j-${base}`, 'aria-label':b.prompt, placeholder:'Escribe aquí… (write here)'});
+    ta.value = S.journal[base] || '';
+    const st = h('span',{class:'saved'}, ta.value ? 'Saved in this browser.' : 'Write at least a sentence to complete this chapter’s journal.');
+    let tmr;
+    ta.addEventListener('input', () => {
+      clearTimeout(tmr); st.textContent = 'Saving…';
+      tmr = setTimeout(() => {
+        S.journal[base] = ta.value;
+        if(ta.value.trim().length >= 10){ S.done[base] = true; tag.hidden = false; } else { S.done[base] = false; tag.hidden = true; }
+        save(); refreshProgress(); st.textContent = 'Saved in this browser.';
+      }, 400);
+    });
+    sec.append(h('p',{class:'q', style:'font-weight:700'}, b.prompt), ta, st);
+  }
+  return sec;
+}
+
+/* ================= RESET ================= */
+const resetBtn = document.getElementById('reset'); let armed = null;
+resetBtn.addEventListener('click', () => {
+  if(!armed){ resetBtn.classList.add('armed'); resetBtn.textContent = 'Click again to erase all progress and journal entries';
+    armed = setTimeout(() => { armed = null; resetBtn.classList.remove('armed'); resetBtn.textContent = 'Reset my progress'; }, 4000); return; }
+  clearTimeout(armed); armed = null; S = {done:{}, journal:{}}; save();
+  resetBtn.classList.remove('armed'); resetBtn.textContent = 'Reset my progress'; render();
+});
+
+/* ================= INSTALL & OFFLINE ================= */
+if('serviceWorker' in navigator && location.protocol !== 'file:'){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+let deferredPrompt = null; const installBtn = document.getElementById('install');
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installBtn.hidden = false; });
+installBtn.addEventListener('click', async () => { if(!deferredPrompt) return; deferredPrompt.prompt(); try{ await deferredPrompt.userChoice; }catch(e){} deferredPrompt = null; installBtn.hidden = true; });
+window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
+
+/* ================= BOOT ================= */
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

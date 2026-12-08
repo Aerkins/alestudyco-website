@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d9502f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="¡Vámonos!">
+<title>¡Vámonos! Spanish for Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: a printed workbook with a chapter rail on the left; the teacher's
+     highlighter and handwritten margin notes are the one flourish. */
+  --paper:#fff4ea;
+  --surface:#ffffff;
+  --ink:#2b1a14;
+  --muted:#596284;
+  --line:#dce1f0;
+  --cobalt:#c2452a;
+  --cobalt-soft:#fde6dc;
+  --on-cobalt:#ffffff;
+  --marigold:#f4b52e;
+  --hl:rgba(244,181,46,.5);
+  --good:#1d8352;
+  --good-soft:#e1f3e9;
+  --bad:#c13a3a;
+  --bad-soft:#fbe8e7;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --hand:'Caveat','Segoe Print','Comic Sans MS',cursive;
+  --radius:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1327; --surface:#171c36; --ink:#e8ebf7; --muted:#9ca5c6; --line:#2a3157;
+    --cobalt:#ff9b7d; --cobalt-soft:#3a2219; --on-cobalt:#0f1327;
+    --marigold:#f6c55a; --hl:rgba(246,197,90,.3);
+    --good:#56c993; --good-soft:#143127; --bad:#ff8585; --bad-soft:#3b1d24;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1327; --surface:#171c36; --ink:#e8ebf7; --muted:#9ca5c6; --line:#2a3157;
+  --cobalt:#ff9b7d; --cobalt-soft:#3a2219; --on-cobalt:#0f1327;
+  --marigold:#f6c55a; --hl:rgba(246,197,90,.3);
+  --good:#56c993; --good-soft:#143127; --bad:#ff8585; --bad-soft:#3b1d24;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--cobalt)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px;border-radius:6px}
+mark{background:linear-gradient(100deg,transparent 0 2%,var(--hl) 3% 96%,transparent 97%);color:inherit;padding:0 .12em;border-radius:3px}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--surface);padding:22px 16px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);padding:0 8px}
+.brand b{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.brand span{font-size:13px;color:var(--muted)}
+.tiles{height:12px;border-radius:3px;background-color:var(--cobalt-soft);
+  background-image:radial-gradient(circle,var(--marigold) 0 18%,transparent 19%),
+  conic-gradient(from 45deg,var(--cobalt) 0 25%,transparent 0 50%,var(--cobalt) 0 75%,transparent 0);
+  background-size:24px 24px,12px 12px;background-position:6px 0,0 0}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:grid;grid-template-columns:30px 1fr;gap:2px 8px;align-items:center;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.nav a:hover{background:var(--cobalt-soft)}
+.nav a[aria-current="page"]{background:var(--cobalt-soft);box-shadow:inset 3px 0 0 var(--cobalt)}
+.nav .n{font-family:var(--display);font-weight:700;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav .t{font-weight:700;font-size:15px}
+.nav .bar{grid-column:2;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.nav .bar i{display:block;height:100%;background:var(--cobalt);border-radius:2px;transition:width .4s}
+.nav a.home{grid-template-columns:30px 1fr}
+.rail-foot{margin-top:auto;font-size:13px;color:var(--muted);padding:0 8px;display:flex;flex-direction:column;gap:8px}
+.linkbtn{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;text-align:left}
+.linkbtn.armed{color:var(--bad);font-weight:700}
+
+main{padding:40px clamp(16px,5vw,64px) 80px;min-width:0}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+
+/* ---------- home ---------- */
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+.buy b{font-family:var(--display);font-size:19px;display:block}
+.buy p{color:var(--muted);font-size:15px;max-width:52ch}
+.hero{position:relative;display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(46px,8.5vw,92px);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.hero .subtitle{font-family:var(--display);font-size:clamp(20px,2.6vw,26px);font-weight:500;color:var(--muted);letter-spacing:-.01em}
+.note{font-family:var(--hand);font-size:26px;line-height:1.05;color:var(--cobalt);transform:rotate(-4deg);display:inline-block}
+.subrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.hero .note{text-align:center}
+.hero .note small{display:block;font-size:19px;color:var(--muted)}
+.overall{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:10px}
+.meter{flex:1 1 220px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--cobalt);transition:width .5s}
+.overall .pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted);font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--cobalt);background:var(--cobalt);color:var(--on-cobalt);border-radius:999px;padding:10px 20px;font-weight:700;text-decoration:none;cursor:pointer;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--cobalt)}
+.btn.small{padding:6px 14px;font-size:14px}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how div{border-top:3px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.how b{font-family:var(--display);font-size:19px}
+.how p{color:var(--muted);font-size:15px}
+
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.chap{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.chap:hover{transform:translateY(-2px);border-color:var(--cobalt)}
+.chap .n{font-family:var(--display);font-weight:800;font-size:34px;color:var(--cobalt);line-height:1;font-variant-numeric:tabular-nums}
+.chap h3{font-size:22px}
+.chap p{color:var(--muted);font-size:15px;flex:1}
+.chap .foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chap .foot .meter{height:6px;flex:1}
+.chap.complete{border-color:var(--good)}
+.chap.complete .n{color:var(--good)}
+.fine{font-size:14px;color:var(--muted)}
+
+/* ---------- chapter ---------- */
+.ch-head{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;position:relative}
+.ch-head .num{grid-row:span 2;font-family:var(--display);font-weight:800;font-size:clamp(64px,11vw,120px);line-height:.8;color:var(--cobalt);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ch-head h1{font-size:clamp(36px,6vw,58px);font-weight:800}
+.ch-head .sub{font-family:var(--display);color:var(--muted);font-size:20px;font-weight:500}
+.bigidea{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px;align-items:start}
+.bigidea p{font-size:19px;max-width:62ch}
+.bigidea .note{font-size:24px;margin-top:4px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.status .dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.status.complete{color:var(--good)}
+.status.complete .dot{background:var(--good)}
+
+.section{display:flex;flex-direction:column;gap:14px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sec-head .k{font-family:var(--display);font-weight:800;font-size:15px;color:var(--cobalt);font-variant-numeric:tabular-nums}
+.sec-head h2{font-size:26px;font-weight:700}
+.sec-head .done-tag{margin-left:auto;font-size:13px;font-weight:700;color:var(--good);white-space:nowrap}
+.instr{color:var(--muted);font-size:15px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.card{position:relative;min-height:112px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:14px 14px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.card:hover{border-color:var(--cobalt)}
+.card .pic{font-size:40px;line-height:1;display:block;margin-bottom:4px}
+.card .es{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.15;padding-right:28px}
+.card .en{font-weight:700;font-size:17px}
+.card .cn{font-size:13px;color:var(--muted);line-height:1.35}
+.card .side-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card .back{display:none}
+.card.flipped{background:var(--cobalt-soft);border-color:var(--cobalt)}
+.card.flipped .front{display:none}
+.card.flipped .back{display:flex;flex-direction:column;gap:3px}
+.card.anim{animation:flip .28s ease}
+@keyframes flip{0%{transform:perspective(600px) rotateX(0)}50%{transform:perspective(600px) rotateX(80deg)}100%{transform:perspective(600px) rotateX(0)}}
+.say{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;color:var(--cobalt);padding:0}
+.say:hover{border-color:var(--cobalt)}
+.say svg{width:15px;height:15px}
+.no-tts .say,.no-tts .say-inline{display:none}
+.say-inline{display:inline-grid;place-items:center;vertical-align:middle;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--cobalt);cursor:pointer;padding:0;margin-left:6px}
+.say-inline svg{width:13px;height:13px}
+
+.tip{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--marigold);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.tip b{font-family:var(--display);font-size:18px}
+.tip p{max-width:65ch}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--cobalt)}
+
+/* exercises */
+.items{display:flex;flex-direction:column;gap:12px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.item.ok{border-color:var(--good)}
+.item .q{font-weight:700;font-size:17px}
+.item .q .qn{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:700;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--cobalt)}
+.opt.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);text-decoration:line-through;cursor:default}
+.opt:disabled{cursor:default}
+.fb{font-size:15px;border-radius:8px;padding:10px 12px}
+.fb.good{background:var(--good-soft);color:var(--ink)}
+.fb.good b{color:var(--good)}
+.fb.bad{background:var(--bad-soft);color:var(--ink)}
+.fb.bad b{color:var(--bad)}
+
+.fill-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fill-row input{font:inherit;font-size:18px;border:2px solid var(--line);border-radius:8px;padding:7px 12px;background:var(--paper);color:var(--ink);min-width:0;width:220px;max-width:100%}
+.fill-row input:focus{border-color:var(--cobalt);outline:none}
+.item.ok input{border-color:var(--good);background:var(--good-soft)}
+.accents{display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:sticky;top:8px;z-index:2;background:var(--paper);padding:6px 0}
+.accents span{font-size:13px;color:var(--muted);margin-right:4px}
+.accents button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:18px;font-weight:700;cursor:pointer}
+.accents button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.tile{border:2px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 14px;text-align:left;cursor:pointer;font-weight:700;font-size:16px;min-height:48px}
+.tile:hover:not(:disabled){border-color:var(--cobalt)}
+.tile.sel{border-color:var(--cobalt);background:var(--cobalt-soft)}
+.tile.paired{border-color:var(--good);background:var(--good-soft);color:var(--good);cursor:default}
+.tile.miss{animation:shake .35s}
+.tile.es{font-family:var(--display);font-size:18px}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* build */
+.answer-line{min-height:54px;border-bottom:2px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}
+.answer-line:empty::before{content:"Tap words below to build the sentence";color:var(--muted);font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.word{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 12px;font-family:var(--display);font-weight:700;font-size:18px;cursor:pointer}
+.word:hover{border-color:var(--cobalt)}
+.answer-line .word{background:var(--cobalt-soft);border-color:var(--cobalt)}
+.item.ok .answer-line .word{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* dialogue */
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px}
+.scene{font-size:15px;color:var(--muted);font-style:italic}
+.bubble{max-width:80%;padding:10px 14px;border-radius:14px;display:flex;flex-direction:column;gap:2px}
+.bubble .who{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bubble .es{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.25}
+.bubble .en{font-size:14px;color:var(--muted)}
+.bubble.npc{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.bubble.me{background:var(--cobalt);color:var(--on-cobalt);align-self:flex-end;border-bottom-right-radius:4px}
+.bubble.me .who,.bubble.me .en{color:var(--on-cobalt);opacity:.8}
+.chat .opts{flex-direction:column;align-items:flex-end}
+.chat .opt{text-align:right;border-radius:14px}
+.chat .end{align-self:center;font-family:var(--hand);font-size:26px;color:var(--good)}
+
+/* speak & journal */
+.check{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--good)}
+.prompt-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.prompt-list li::marker{color:var(--cobalt);font-weight:700}
+textarea{width:100%;min-height:150px;font:inherit;font-size:18px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 14px;resize:vertical;
+  background-color:var(--surface);
+  background-image:linear-gradient(to bottom,transparent 31px,var(--line) 31px,var(--line) 32px);
+  background-size:100% 32px;background-attachment:local;line-height:32px}
+textarea:focus{outline:none;border-color:var(--cobalt)}
+.saved{font-size:13px;color:var(--muted)}
+
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+.celebrate{background:var(--good-soft);border:1px solid var(--good);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.celebrate .note{color:var(--good);transform:rotate(-2deg);font-size:30px}
+
+/* ---------- responsive ---------- */
+@media (max-width:880px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:sticky;top:0;height:auto;z-index:5;flex-direction:row;align-items:center;padding:10px 12px;gap:12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .rail .tiles,.rail-foot,.brand span{display:none}
+  .brand b{font-size:17px;white-space:nowrap}
+  .nav{flex-direction:row;gap:4px}
+  .nav a{grid-template-columns:auto auto;white-space:nowrap;padding:7px 10px}
+  .nav .bar{display:none}
+  .nav a.home{display:none}
+  .accents{top:64px}
+  main{padding-top:28px}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .how{grid-template-columns:1fr}
+  .bigidea{grid-template-columns:1fr}
+  .match{gap:8px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card .pic{font-size:40px;line-height:1;display:block;margin-bottom:4px}
+.card .es{font-size:18px}
+  .bubble{max-width:92%}
+  .ch-head{grid-template-columns:1fr}
+  .ch-head .num{grid-row:auto}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#inicio"><b>¡Vámonos!</b><span>Spanish for Travel</span></a>
+    <div class="tiles" aria-hidden="true"></div>
+    <nav class="nav" id="nav" aria-label="Chapters"></nav>
+    <div class="rail-foot">
+      <p>Progress is saved in this browser only.</p>
+      <button class="linkbtn" id="install" type="button" hidden>Install the app</button>
+      <button class="linkbtn" id="reset" type="button">Reset my progress</button>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+/* ================= CONTENT ================= */
+const CH = [{"id": "basico", "num": "01", "title": "Lo básico", "sub": "Survival phrases for any trip", "big": "You don’t need perfect Spanish to have a great trip. A handful of polite phrases opens almost every door. Start every request with a greeting, add por favor, and finish with gracias, and people will be happy to help you.", "margin": "Por favor + gracias = magic words.", "cards": [["Hola", "Hello", ""], ["Buenos días", "Good morning", "until about noon"], ["Buenas tardes", "Good afternoon", "noon until dark"], ["Buenas noches", "Good evening · Good night", ""], ["Por favor", "Please", ""], ["Gracias", "Thank you", ""], ["De nada", "You’re welcome", ""], ["Perdón · Disculpe", "Excuse me · Sorry", "Disculpe gets someone’s attention"], ["No entiendo", "I don’t understand", ""], ["¿Habla inglés?", "Do you speak English?", "polite form"], ["Más despacio, por favor", "Slower, please", ""], ["¿Puede repetir?", "Can you repeat?", ""], ["Sí · No", "Yes · No", ""], ["¿Cuánto cuesta?", "How much is it?", ""]], "table": {"title": "Numbers you’ll use every day", "head": ["Number", "Spanish", "Number", "Spanish"], "rows": [["1", "<strong>uno</strong>", "10", "<strong>diez</strong>"], ["2", "<strong>dos</strong>", "20", "<strong>veinte</strong>"], ["3", "<strong>tres</strong>", "50", "<strong>cincuenta</strong>"], ["4", "<strong>cuatro</strong>", "100", "<strong>cien</strong>"], ["5", "<strong>cinco</strong>", "500", "<strong>quinientos</strong>"], ["6 · 7 · 8 · 9", "<strong>seis · siete · ocho · nueve</strong>", "1,000", "<strong>mil</strong>"]]}, "tip": {"t": "Usted: your polite “you”", "p": "With strangers, staff, and older people, use usted, the polite form of “you.” That’s why you say “¿Habla inglés?” and “¿Puede repetir?” instead of the friendly tú forms. Nobody will be upset if you mix them up, but usted always sounds respectful."}, "blocks": [{"type": "mc", "title": "What would you say?", "items": [{"q": "It’s 9 a.m. and you walk into a café. You say:", "o": ["Buenas noches", "Buenos días", "Hasta luego"], "a": 1, "why": "Buenos días is used in the morning, until about noon."}, {"q": "The waiter speaks very fast. You say:", "o": ["De nada.", "¿Cuánto cuesta?", "Más despacio, por favor."], "a": 2, "why": "Más despacio means “slower.”"}, {"q": "Someone says “Gracias.” You answer:", "o": ["Perdón", "De nada", "No entiendo"], "a": 1, "why": "De nada = you’re welcome."}, {"q": "How do you ask the price?", "o": ["¿Cuánto cuesta?", "¿Cómo está?", "¿Dónde está?"], "a": 0, "why": "¿Cuánto cuesta? = How much does it cost?"}]}, {"type": "fill", "title": "Complete the phrase", "items": [{"p": "Buenas ___. (good afternoon)", "a": ["tardes"]}, {"p": "No ___. (I don’t understand)", "a": ["entiendo"]}, {"p": "¿Habla ___? (Do you speak English?)", "a": ["inglés", "ingles"]}, {"p": "Más despacio, por ___.", "a": ["favor"]}, {"p": "¿Puede ___? (Can you repeat?)", "a": ["repetir"]}]}, {"type": "match", "title": "Match the pairs", "pairs": [["Disculpe", "Excuse me"], ["De nada", "You’re welcome"], ["veinte", "twenty"], ["cien", "one hundred"], ["Gracias", "Thank you"]]}, {"type": "dialogue", "title": "Your first conversation", "scene": "You walk up to a ticket counter at a museum in the morning.", "who": "Clerk", "lines": [{"npc": "¡Buenos días! ¿En qué le puedo ayudar?", "en": "Good morning! How can I help you?", "o": [["Buenos días. Una entrada, por favor.", 1], ["Buenas noches.", 0, "It’s morning: say buenos días."], ["De nada.", 0, "De nada answers a thank-you."]]}, {"npc": "Son quince euros.", "en": "That’s fifteen euros.", "o": [["¿Cómo se llama?", 0, "That asks for a name."], ["Perdón, no entiendo. ¿Cuánto cuesta?", 1], ["Sí, mucho gusto.", 0, "Mucho gusto is for meeting people."]]}, {"npc": "Quince. Uno, cinco: quince.", "en": "Fifteen. One, five: fifteen.", "o": [["No, gracias.", 0, "You want the ticket!"], ["Hasta mañana.", 0, "You haven’t paid yet."], ["¡Ah, quince! Gracias.", 1]]}], "end": "¡Disfrute el museo! Enjoy the museum!"}, {"type": "build", "title": "Build the sentence", "items": [{"en": "Slower, please.", "a": "Más despacio, por favor.", "x": ["Gracias", "rápido"]}, {"en": "Excuse me, do you speak English?", "a": "Disculpe, ¿habla inglés?", "x": ["entiendo", "De"]}]}, {"type": "speak", "title": "Say it out loud", "intro": "Practice your survival lines until they feel easy:", "lines": ["Hola, buenos días. Disculpe…", "Perdón, no entiendo. Más despacio, por favor.", "Muchas gracias. ¡Adiós!"]}, {"type": "journal", "title": "Trip planner", "prompt": "Where are you going, and when? Write the five phrases you think you’ll use most on this trip, and practice saying each one three times."}]}, {"id": "aeropuerto", "num": "02", "title": "En el aeropuerto", "sub": "Check-in, security & your flight", "big": "Airports are busy, but the Spanish you need is very predictable. Staff ask the same few questions every day, and signs repeat the same words. Learn them once and every airport gets easier.", "margin": "Salidas = departures. Llegadas = arrivals.", "cards": [["el pasaporte", "the passport", ""], ["el vuelo", "the flight", ""], ["la puerta (de embarque)", "the gate", ""], ["la tarjeta de embarque", "the boarding pass", ""], ["la maleta", "the suitcase", ""], ["el equipaje de mano", "the carry-on", ""], ["facturar", "to check (a bag)", ""], ["las salidas", "departures", ""], ["las llegadas", "arrivals", ""], ["retrasado", "delayed", ""], ["cancelado", "canceled", ""], ["la aduana", "customs", ""], ["el asiento", "the seat", "ventana = window, pasillo = aisle"], ["¿Algo que declarar?", "Anything to declare?", ""]], "table": {"title": "Questions you’ll hear at the airport", "head": ["They ask", "It means", "You can say"], "rows": [["¿Su pasaporte, por favor?", "Your passport, please?", "<strong>Aquí tiene.</strong> (Here you go.)"], ["¿Va a facturar maletas?", "Are you checking bags?", "<strong>Sí, una.</strong> / <strong>No, solo equipaje de mano.</strong>"], ["¿Ventana o pasillo?", "Window or aisle?", "<strong>Ventana, por favor.</strong>"], ["¿Cuál es el motivo de su viaje?", "What’s the reason for your trip?", "<strong>Turismo.</strong> / <strong>Trabajo.</strong>"], ["¿Cuántos días va a estar?", "How many days will you stay?", "<strong>Diez días.</strong>"]]}, "tip": {"t": "Aquí tiene: the most useful airport phrase", "p": "Whenever someone asks for your passport, ticket, or boarding pass, hand it over and say “Aquí tiene” (Here you go). It works at hotels, shops, and restaurants too, any time you hand something to someone."}, "blocks": [{"type": "mc", "title": "Read the signs", "items": [{"q": "You need to catch your flight. Follow the sign that says:", "o": ["Llegadas", "Salidas", "Aduana"], "a": 1, "why": "Salidas = departures. Llegadas is for arriving passengers."}, {"q": "The screen says your flight is “retrasado.” That means:", "o": ["Delayed", "On time", "Boarding"], "a": 0, "why": "Retrasado = delayed. Cancelado = canceled."}, {"q": "“Puerta 12” tells you:", "o": ["Your seat", "Your bag number", "Your gate"], "a": 2, "why": "La puerta (de embarque) is the gate."}, {"q": "The agent asks “¿Ventana o pasillo?” She wants to know:", "o": ["Your seat choice", "Your meal choice", "Your name"], "a": 0, "why": "Window or aisle seat?"}]}, {"type": "fill", "title": "Airport words", "items": [{"p": "Aquí tiene mi ___. (passport)", "a": ["pasaporte"]}, {"p": "Quiero ___ una maleta. (to check)", "a": ["facturar"]}, {"p": "Mi ___ está retrasado. (flight)", "a": ["vuelo"]}, {"p": "¿Dónde está la ___ 8? (gate)", "a": ["puerta"]}, {"p": "Un asiento de ___, por favor. (window)", "a": ["ventana"]}, {"p": "No tengo nada que ___. (declare)", "a": ["declarar"]}]}, {"type": "match", "title": "Match the pairs", "pairs": [["la maleta", "the suitcase"], ["las llegadas", "arrivals"], ["cancelado", "canceled"], ["la aduana", "customs"], ["el pasillo", "the aisle"]]}, {"type": "dialogue", "title": "At the check-in desk", "scene": "You’re checking in for your flight to Bogotá.", "who": "Agent", "lines": [{"npc": "Buenas tardes. ¿Su pasaporte, por favor?", "en": "Good afternoon. Your passport, please?", "o": [["No, gracias.", 0, "You need to show it!"], ["Me llamo pasaporte.", 0, "Me llamo is only for your name."], ["Aquí tiene.", 1]]}, {"npc": "Gracias. ¿Va a facturar maletas?", "en": "Thanks. Are you checking any bags?", "o": [["Sí, una maleta.", 1], ["Ventana, por favor.", 0, "She hasn’t asked about seats yet."], ["Diez días.", 0, "That answers how long you’ll stay."]]}, {"npc": "Muy bien. ¿Ventana o pasillo?", "en": "Very good. Window or aisle?", "o": [["Puerta doce.", 0, "That’s a gate, not a seat."], ["Pasillo, por favor.", 1], ["Turismo.", 0, "That’s the reason for your trip."]]}, {"npc": "Su vuelo sale de la puerta doce.", "en": "Your flight leaves from gate twelve.", "o": [["¿Habla inglés? No entiendo nada.", 0, "You understood! Gate twelve."], ["Buenas noches.", 0, "It’s the afternoon, and you aren’t leaving yet."], ["¡Perfecto, gracias!", 1]]}], "end": "¡Buen viaje! Have a good trip!"}, {"type": "build", "title": "Build the sentence", "items": [{"en": "Where is gate five?", "a": "¿Dónde está la puerta cinco?", "x": ["maleta", "Cuánto"]}, {"en": "My flight is delayed.", "a": "Mi vuelo está retrasado.", "x": ["cancelado", "Su"]}]}, {"type": "speak", "title": "Say it out loud", "intro": "Answer the airport questions about YOUR trip:", "lines": ["Aquí tiene mi pasaporte.", "Sí, voy a facturar ___ maleta(s).", "Voy a estar ___ días. Es un viaje de turismo."]}, {"type": "journal", "title": "Trip planner", "prompt": "Write a mini script for your own airport day: what you’ll hand over, how many bags you have, your seat choice, and the reason for your trip."}]}, {"id": "transporte", "num": "03", "title": "Cómo moverse", "sub": "Taxis, buses, trains & tickets", "big": "Getting around is where travelers use Spanish the most. You’ll buy tickets, ask when the next bus leaves, and tell a driver where to go. Two little words do a lot of work here: a (to) and de (from).", "margin": "Al = a + el · Del = de + el", "cards": [["el taxi", "the taxi", ""], ["el autobús", "the bus", "camión in Mexico, guagua in the Caribbean"], ["el metro", "the subway", ""], ["el tren", "the train", ""], ["la estación", "the station", ""], ["la parada", "the stop (bus)", ""], ["un boleto · un billete", "a ticket", "boleto in Latin America, billete in Spain"], ["ida y vuelta", "round trip", ""], ["solo ida", "one way", ""], ["el próximo", "the next one", ""], ["¿A qué hora sale…?", "What time does … leave?", ""], ["Lléveme a…", "Take me to…", "to a taxi driver"], ["Aquí está bien", "Here is fine", "to stop a taxi"], ["¿Cuánto es?", "How much is it?", ""]], "table": {"title": "Telling time for schedules", "head": ["Clock", "Spanish", "Clock", "Spanish"], "rows": [["1:00", "<strong>a la una</strong>", "7:30", "<strong>a las siete y media</strong>"], ["3:00", "<strong>a las tres</strong>", "8:15", "<strong>a las ocho y cuarto</strong>"], ["5:10", "<strong>a las cinco y diez</strong>", "9:45", "<strong>a las diez menos cuarto</strong>"], ["12:00 p.m.", "<strong>al mediodía</strong>", "14:00", "<strong>a las catorce</strong> (2 p.m., on tickets)"]]}, "tip": {"t": "Tickets use the 24-hour clock", "p": "Train and bus schedules usually use the 24-hour clock: 14:00 is 2 p.m. and 20:30 is 8:30 p.m. Just subtract 12. In conversation, people say “a las dos de la tarde” or “a las ocho y media de la noche.”"}, "blocks": [{"type": "mc", "title": "On the move", "items": [{"q": "You want to go to Toledo and come back the same day. Ask for:", "o": ["Solo ida", "Andén", "Ida y vuelta"], "a": 2, "why": "Ida y vuelta = round trip."}, {"q": "“El próximo tren sale a las cuatro.” This means:", "o": ["The next train leaves at four", "The train arrived at four", "The last train is at four"], "a": 0, "why": "Próximo = next; sale = leaves."}, {"q": "You’re in a taxi and want to get out now. Say:", "o": ["Aquí está bien, gracias.", "Lléveme al hotel.", "¿A qué hora sale?"], "a": 0, "why": "Aquí está bien = here is fine."}, {"q": "A ticket says 18:30. That’s:", "o": ["8:30 a.m.", "8:30 p.m.", "6:30 p.m."], "a": 2, "why": "18 − 12 = 6, so 6:30 p.m."}]}, {"type": "fill", "title": "Getting around", "items": [{"p": "Un boleto de ida y ___, por favor.", "a": ["vuelta"]}, {"p": "¿A qué hora ___ el autobús? (leaves)", "a": ["sale"]}, {"p": "Lléveme ___ aeropuerto, por favor. (to the)", "a": ["al"]}, {"p": "¿Dónde está la ___ de metro? (station)", "a": ["estación", "estacion"]}, {"p": "El tren sale a las siete y ___. (7:30)", "a": ["media"]}]}, {"type": "match", "title": "Match the pairs", "pairs": [["la parada", "the stop"], ["solo ida", "one way"], ["el próximo", "the next one"], ["el tren", "the train"], ["¿Cuánto es?", "How much is it?"]]}, {"type": "dialogue", "title": "At the bus station", "scene": "You’re buying a bus ticket to the beach town of Tulum.", "who": "Ticket seller", "lines": [{"npc": "Buenos días, ¿adónde va?", "en": "Good morning, where are you going?", "o": [["A las tres.", 0, "That’s a time, not a place."], ["A Tulum, por favor.", 1], ["Soy de Tulum.", 0, "Soy de tells where you’re from."]]}, {"npc": "¿Ida y vuelta o solo ida?", "en": "Round trip or one way?", "o": [["Sí.", 0, "It’s an either/or question. Pick one."], ["El taxi.", 0, "You’re buying a bus ticket."], ["Solo ida, por favor.", 1]]}, {"npc": "Son doscientos pesos.", "en": "That’s two hundred pesos.", "o": [["Aquí tiene. ¿A qué hora sale el próximo autobús?", 1], ["No, mil pesos.", 0, "Don’t offer more than the price!"], ["Buenas noches.", 0, "You’re not finished yet."]]}, {"npc": "Sale a las diez y cuarto, del andén cuatro.", "en": "It leaves at 10:15, from platform four.", "o": [["¿A las diez menos cuarto?", 0, "Menos cuarto would be 9:45. She said y cuarto: 10:15."], ["Perfecto. ¡Muchas gracias!", 1], ["Lléveme a Tulum.", 0, "That’s what you’d say to a taxi driver."]]}], "end": "¡Buen viaje!"}, {"type": "build", "title": "Build the sentence", "items": [{"en": "What time does the next train leave?", "a": "¿A qué hora sale el próximo tren?", "x": ["Dónde", "autobuses"]}, {"en": "Take me to the station, please.", "a": "Lléveme a la estación, por favor.", "x": ["al", "gracias"]}]}, {"type": "speak", "title": "Say it out loud", "intro": "Fill in your own destinations:", "lines": ["Lléveme a ___, por favor.", "Un boleto de ida y vuelta a ___.", "¿A qué hora sale el próximo ___?"]}, {"type": "journal", "title": "Trip planner", "prompt": "How will you get from the airport to your hotel? Write what you’ll say to the driver or ticket seller, and practice saying three times out loud."}]}, {"id": "hotel", "num": "04", "title": "En el hotel", "sub": "Check-in, your room & small problems", "big": "At the hotel you’ll check in, ask about breakfast and Wi-Fi, and maybe report a small problem. One verb carries most of these conversations: tener (to have). “Tengo una reserva” is the sentence that starts every check-in.", "margin": "No funciona = it doesn’t work.", "cards": [["Tengo una reserva", "I have a reservation", ""], ["a nombre de…", "under the name…", ""], ["la habitación", "the room", ""], ["la llave · la tarjeta", "the key · the key card", ""], ["el desayuno", "breakfast", ""], ["la contraseña del wifi", "the Wi-Fi password", ""], ["el piso", "the floor (level)", "planta in Spain"], ["el ascensor", "the elevator", ""], ["la toalla", "the towel", ""], ["el aire acondicionado", "the air conditioning", ""], ["No funciona", "It doesn’t work", ""], ["No hay…", "There isn’t / aren’t…", ""], ["¿A qué hora es…?", "What time is…?", ""], ["la salida", "checkout · exit", ""]], "table": {"title": "The verb tener (to have)", "head": ["Who", "tener", "Example"], "rows": [["yo", "<strong>tengo</strong>", "Tengo una reserva."], ["tú", "<strong>tienes</strong>", "¿Tienes la llave?"], ["él / ella / usted", "<strong>tiene</strong>", "¿Tiene habitaciones libres?"], ["nosotros / nosotras", "<strong>tenemos</strong>", "Tenemos dos maletas."], ["ellos / ellas / ustedes", "<strong>tienen</strong>", "¿Tienen desayuno?"]]}, "tip": {"t": "Hay: one word, two jobs", "p": "Hay means “there is” and “there are.” Use it to ask questions (“¿Hay wifi?” Is there Wi-Fi?) and to report problems (“No hay toallas.” There are no towels). It never changes form, so it’s one of the easiest and most useful words you’ll learn."}, "blocks": [{"type": "mc", "title": "Hotel talk", "items": [{"q": "You arrive at the front desk. You start with:", "o": ["Tengo una reserva a nombre de…", "No funciona.", "¿A qué hora es la salida?"], "a": 0, "why": "Tengo una reserva = I have a reservation."}, {"q": "“Su habitación está en el tercer piso.” Your room is:", "o": ["Room three", "On the third floor", "Three minutes away"], "a": 1, "why": "El piso = the floor (level)."}, {"q": "The shower won’t turn on. You say:", "o": ["No hay ducha.", "La ducha no funciona.", "La ducha es bonita."], "a": 1, "why": "No funciona = it doesn’t work."}, {"q": "“¿Hay desayuno?” asks:", "o": ["Is there breakfast?", "Where is breakfast?", "I want breakfast."], "a": 0, "why": "¿Hay…? = Is there…?"}]}, {"type": "fill", "title": "At the front desk", "items": [{"p": "___ una reserva. (I have)", "a": ["Tengo"]}, {"p": "¿Cuál es la contraseña del ___?", "a": ["wifi"]}, {"p": "El aire acondicionado no ___. (doesn’t work)", "a": ["funciona"]}, {"p": "No ___ toallas en la habitación. (there aren’t)", "a": ["hay"]}, {"p": "¿A qué hora es el ___? (breakfast)", "a": ["desayuno"]}, {"p": "¿Dónde está el ___? (elevator)", "a": ["ascensor"]}]}, {"type": "match", "title": "Match the pairs", "pairs": [["la llave", "the key"], ["la toalla", "the towel"], ["el piso", "the floor"], ["la salida", "checkout"], ["la habitación", "the room"]]}, {"type": "dialogue", "title": "Checking in", "scene": "You arrive at your hotel in Buenos Aires in the evening.", "who": "Receptionist", "lines": [{"npc": "¡Buenas noches! Bienvenido.", "en": "Good evening! Welcome.", "o": [["Buenas noches. Tengo una reserva a nombre de Smith.", 1], ["Buenos días. Una entrada, por favor.", 0, "It’s evening, and you need a room, not a ticket."], ["No funciona.", 0, "Nothing is broken yet!"]]}, {"npc": "Sí, aquí está. Habitación 305, en el tercer piso.", "en": "Yes, here it is. Room 305, on the third floor.", "o": [["¿Habla inglés? ¿Cuánto cuesta el tren?", 0, "You’re at the hotel, not the station."], ["Gracias. ¿A qué hora es el desayuno?", 1], ["No, tengo dos maletas.", 0, "That doesn’t answer anything."]]}, {"npc": "De siete a diez. Aquí tiene su llave.", "en": "From seven to ten. Here’s your key.", "o": [["Lléveme al hotel.", 0, "You’re already here!"], ["Solo ida.", 0, "That’s for tickets."], ["Muchas gracias. ¿Y la contraseña del wifi?", 1]]}], "end": "¡Que descanse! Rest well!"}, {"type": "build", "title": "Build the sentence", "items": [{"en": "The Wi-Fi doesn’t work.", "a": "El wifi no funciona.", "x": ["hay", "tengo"]}, {"en": "Is there air conditioning?", "a": "¿Hay aire acondicionado?", "x": ["Tengo", "funciona"]}]}, {"type": "speak", "title": "Say it out loud", "intro": "Practice your check-in:", "lines": ["Buenas tardes. Tengo una reserva a nombre de ___.", "¿A qué hora es el desayuno?", "Perdón, la ___ no funciona."]}, {"type": "journal", "title": "Trip planner", "prompt": "Write your own check-in conversation: your name, how many nights, and two questions you want to ask (breakfast, Wi-Fi, checkout, or the pool)."}]}, {"id": "direcciones", "num": "05", "title": "¿Dónde está?", "sub": "Asking for & understanding directions", "big": "Asking for directions is easy: “Disculpe, ¿dónde está…?” Understanding the answer is the real skill. Focus on a few key words: izquierda, derecha, todo recto, and cuadras. Hand gestures help too, so watch the person’s hands!", "margin": "Izquierda = left. Derecha = right.", "cards": [["¿Dónde está…?", "Where is…?", ""], ["¿Dónde hay…?", "Where is there a…?", "for any bank, any pharmacy"], ["a la izquierda", "to the left", ""], ["a la derecha", "to the right", ""], ["todo recto · derecho", "straight ahead", "recto in Spain, derecho in Latin America"], ["la cuadra · la manzana", "the block", "cuadra in Latin America"], ["la esquina", "the corner", ""], ["cerca", "near · close", ""], ["lejos", "far", ""], ["al lado de", "next to", ""], ["enfrente de", "across from", ""], ["gire", "turn", "gire a la derecha"], ["siga", "keep going", "siga todo recto"], ["el baño", "the bathroom", "los servicios in Spain"]], "table": {"title": "Places you’ll look for", "head": ["Spanish", "English", "Spanish", "English"], "rows": [["<strong>el baño</strong>", "the bathroom", "<strong>la farmacia</strong>", "the pharmacy"], ["<strong>el banco</strong>", "the bank", "<strong>el cajero</strong>", "the ATM"], ["<strong>la playa</strong>", "the beach", "<strong>el museo</strong>", "the museum"], ["<strong>el mercado</strong>", "the market", "<strong>la plaza</strong>", "the town square"], ["<strong>el supermercado</strong>", "the supermarket", "<strong>la iglesia</strong>", "the church"]]}, "tip": {"t": "¿Dónde está? vs. ¿Dónde hay?", "p": "Use ¿Dónde está…? for a specific place: “¿Dónde está el Museo del Prado?” Use ¿Dónde hay…? when any one will do: “¿Dónde hay una farmacia?” (Where is there a pharmacy?) And don’t forget: “¿Está cerca?” (Is it close?) can save you a long walk."}, "blocks": [{"type": "mc", "title": "Which way?", "items": [{"q": "“Gire a la izquierda.” You should turn:", "o": ["Right", "Left", "Around"], "a": 1, "why": "Izquierda = left. Derecha = right."}, {"q": "“Siga todo recto dos cuadras.” You should:", "o": ["Go straight two blocks", "Turn at the second corner", "Take the second bus"], "a": 0, "why": "Siga = keep going; todo recto = straight; cuadras = blocks."}, {"q": "You need any ATM. Ask:", "o": ["¿Dónde está el cajero?", "¿Dónde hay un cajero?", "¿Cuánto cuesta el cajero?"], "a": 1, "why": "¿Dónde hay…? works when any one will do."}, {"q": "“Está enfrente del museo.” It’s:", "o": ["Behind the museum", "Inside the museum", "Across from the museum"], "a": 2, "why": "Enfrente de = across from."}]}, {"type": "fill", "title": "Directions", "items": [{"p": "Disculpe, ¿dónde ___ la plaza? (is)", "a": ["está", "esta"]}, {"p": "Gire a la ___. (right)", "a": ["derecha"]}, {"p": "¿Está ___? (close)", "a": ["cerca"]}, {"p": "La farmacia está en la ___. (corner)", "a": ["esquina"]}, {"p": "El banco está al ___ del hotel. (next to)", "a": ["lado"]}]}, {"type": "match", "title": "Match the pairs", "pairs": [["lejos", "far"], ["la cuadra", "the block"], ["siga", "keep going"], ["el cajero", "the ATM"], ["el baño", "the bathroom"]]}, {"type": "dialogue", "title": "Lost in Madrid", "scene": "You’re looking for the Prado Museum and stop someone on the street.", "who": "Local", "lines": [{"npc": "¿Sí? ¿Le puedo ayudar?", "en": "Yes? Can I help you?", "o": [["Sí, tengo una reserva.", 0, "That’s for hotels and restaurants."], ["¿A qué hora sale el museo?", 0, "Museums don’t leave! Ask where it is."], ["Sí, disculpe. ¿Dónde está el Museo del Prado?", 1]]}, {"npc": "Siga todo recto y gire a la derecha en la segunda calle.", "en": "Go straight and turn right at the second street.", "o": [["Todo recto y a la derecha. ¿Está lejos?", 1], ["¿A la izquierda?", 0, "She said derecha: right."], ["No funciona.", 0, "Nothing is broken."]]}, {"npc": "No, está muy cerca. Cinco minutos a pie.", "en": "No, it’s very close. Five minutes on foot.", "o": [["Cinco euros, por favor.", 0, "She said minutes, not euros."], ["¡Perfecto! Muchas gracias.", 1], ["Lléveme al Prado.", 0, "You’d say that to a taxi driver."]]}], "end": "¡De nada! ¡Que disfrute!"}, {"type": "build", "title": "Build the sentence", "items": [{"en": "Excuse me, where is the bathroom?", "a": "Disculpe, ¿dónde está el baño?", "x": ["hay", "la"]}, {"en": "Turn left at the corner.", "a": "Gire a la izquierda en la esquina.", "x": ["derecha", "siga"]}]}, {"type": "speak", "title": "Say it out loud", "intro": "Ask for places on YOUR trip:", "lines": ["Disculpe, ¿dónde está ___?", "¿Dónde hay una farmacia / un cajero?", "¿Está cerca o lejos?"]}, {"type": "journal", "title": "Trip planner", "prompt": "Pick three places you want to visit. For each one, write how you’ll ask where it is, and write directions from your hotel using izquierda, derecha, and todo recto."}]}, {"id": "restaurante", "num": "06", "title": "En el restaurante", "sub": "Ordering food & drinks", "big": "Eating out is the best part of many trips. The key word is quisiera (I would like): it’s polite, it works for anything, and you just add what you want. “Quisiera una mesa para dos.” “Quisiera el pollo.”", "margin": "Quisiera = I would like (very polite).", "cards": [["Una mesa para dos", "A table for two", ""], ["la carta · el menú", "the menu", "el menú del día = set lunch"], ["Quisiera…", "I would like…", ""], ["Para mí…", "For me…", ""], ["el agua (sin gas / con gas)", "water (still / sparkling)", ""], ["una cerveza", "a beer", ""], ["un vino tinto / blanco", "a red / white wine", ""], ["la cuenta", "the check", ""], ["la propina", "the tip", ""], ["¿Qué me recomienda?", "What do you recommend?", ""], ["Soy alérgico / alérgica a…", "I’m allergic to…", "-o for men, -a for women"], ["sin…", "without…", "sin carne = without meat"], ["¡Está delicioso!", "It’s delicious!", ""], ["¿Se puede pagar con tarjeta?", "Can I pay by card?", ""]], "table": {"title": "Words on the menu", "head": ["Spanish", "English", "Spanish", "English"], "rows": [["<strong>el pollo</strong>", "chicken", "<strong>el pescado</strong>", "fish"], ["<strong>la carne</strong>", "meat · beef", "<strong>los mariscos</strong>", "seafood"], ["<strong>el cerdo</strong>", "pork", "<strong>las verduras</strong>", "vegetables"], ["<strong>la sopa</strong>", "soup", "<strong>la ensalada</strong>", "salad"], ["<strong>el postre</strong>", "dessert", "<strong>el café</strong>", "coffee"]]}, "tip": {"t": "You have to ask for the check", "p": "In most Spanish-speaking countries, it’s rude for a waiter to bring the check before you ask, because it would feel like rushing you. When you’re ready, catch their eye and say “La cuenta, por favor.” Tipping customs vary: about 10% is common in much of Latin America, while in Spain a few coins or rounding up is enough."}, "blocks": [{"type": "mc", "title": "At the table", "items": [{"q": "You walk in with one friend. You say:", "o": ["La cuenta, por favor.", "Para mí, el pollo.", "Una mesa para dos, por favor."], "a": 2, "why": "Una mesa para dos = a table for two."}, {"q": "You’re ready to pay. You say:", "o": ["La carta, por favor.", "La cuenta, por favor.", "La propina, por favor."], "a": 1, "why": "La cuenta = the check. La carta is the menu!"}, {"q": "You can’t eat peanuts. You say:", "o": ["Soy alérgico al cacahuate.", "Quisiera cacahuates.", "Está delicioso."], "a": 0, "why": "Soy alérgico/alérgica a… = I’m allergic to…"}, {"q": "“Agua con gas” is:", "o": ["Hot water", "Sparkling water", "Tap water"], "a": 1, "why": "Con gas = sparkling. Sin gas = still."}]}, {"type": "fill", "title": "Order like a pro", "items": [{"p": "___ el pescado, por favor. (I would like)", "a": ["Quisiera"]}, {"p": "Una ___ para cuatro, por favor. (table)", "a": ["mesa"]}, {"p": "¿Qué me ___? (recommend)", "a": ["recomienda"]}, {"p": "Una ensalada ___ carne. (without)", "a": ["sin"]}, {"p": "La ___, por favor. (the check)", "a": ["cuenta"]}, {"p": "¿Se puede pagar con ___? (card)", "a": ["tarjeta"]}]}, {"type": "match", "title": "Match the pairs", "pairs": [["el pollo", "chicken"], ["las verduras", "vegetables"], ["el postre", "dessert"], ["la propina", "the tip"], ["los mariscos", "seafood"]]}, {"type": "dialogue", "title": "Dinner in Mexico City", "scene": "You sit down at a busy taquería.", "who": "Waiter", "lines": [{"npc": "¡Buenas noches! ¿Qué le traigo de tomar?", "en": "Good evening! What can I bring you to drink?", "o": [["La cuenta, por favor.", 0, "You just sat down!"], ["Un agua sin gas, por favor.", 1], ["Una mesa para dos.", 0, "You’re already seated."]]}, {"npc": "¿Y para comer?", "en": "And to eat?", "o": [["Soy de Chicago.", 0, "He asked what you want to eat."], ["Gire a la derecha.", 0, "Those are directions."], ["¿Qué me recomienda?", 1]]}, {"npc": "Los tacos al pastor están muy buenos. Son de cerdo.", "en": "The al pastor tacos are very good. They’re pork.", "o": [["Perfecto, quisiera tres tacos al pastor.", 1], ["No hay tacos.", 0, "He just recommended tacos!"], ["Aquí tiene mi pasaporte.", 0, "No passport needed for tacos."]]}, {"npc": "¿Algo más?", "en": "Anything else?", "o": [["Sí, el aeropuerto.", 0, "That’s not on the menu."], ["No, gracias. Más tarde, la cuenta, por favor.", 1], ["Buenos días.", 0, "It’s the evening, and you’ve already said hello."]]}], "end": "¡Buen provecho! Enjoy your meal!"}, {"type": "build", "title": "Build the sentence", "items": [{"en": "I would like the chicken, please.", "a": "Quisiera el pollo, por favor.", "x": ["cuenta", "tengo"]}, {"en": "Can I pay by card?", "a": "¿Se puede pagar con tarjeta?", "x": ["carta", "efectivo"]}]}, {"type": "speak", "title": "Say it out loud", "intro": "Order your favorite meal:", "lines": ["Una mesa para ___, por favor.", "Quisiera ___ y un ___.", "¡Está delicioso! La cuenta, por favor."]}, {"type": "journal", "title": "Trip planner", "prompt": "What food do you want to try on your trip? Write how you’ll order it, one question for the waiter, and any allergy or food you avoid."}]}, {"id": "compras", "num": "07", "title": "De compras", "sub": "Shopping, money & souvenirs", "big": "Markets and shops are fun places to practice. You’ll ask prices, look for sizes, and decide how to pay. Learn este (this) and ese (that), so you can point and ask “¿Cuánto cuesta este?” about anything.", "margin": "¿Cuánto cuesta? one thing · ¿Cuánto cuestan? more than one", "cards": [["¿Cuánto cuesta este?", "How much is this one?", ""], ["¿Cuánto cuestan?", "How much are they?", ""], ["Solo estoy mirando", "I’m just looking", ""], ["¿Tiene otro color?", "Do you have another color?", ""], ["¿Tiene una talla más grande?", "Do you have a bigger size?", "más pequeña = smaller"], ["¿Me lo puedo probar?", "Can I try it on?", ""], ["Me lo llevo · Me la llevo", "I’ll take it", "la for feminine words: la bolsa"], ["caro · barato", "expensive · cheap", ""], ["el efectivo", "cash", ""], ["la tarjeta", "the card", ""], ["el recuerdo", "the souvenir", ""], ["la bolsa", "the bag", ""], ["¿Me hace un descuento?", "Can you give me a discount?", "OK at markets, not in stores"], ["el cambio", "change · currency exchange", ""]], "table": {"title": "This one & that one", "head": ["", "Masculine", "Feminine", "Example"], "rows": [["this", "<strong>este</strong>", "<strong>esta</strong>", "este sombrero, esta camisa"], ["these", "<strong>estos</strong>", "<strong>estas</strong>", "estos aretes, estas tazas"], ["that", "<strong>ese</strong>", "<strong>esa</strong>", "ese bolso, esa playera"], ["those", "<strong>esos</strong>", "<strong>esas</strong>", "esos zapatos, esas postales"]]}, "tip": {"t": "Bargaining: where and how", "p": "At outdoor markets and craft stalls, friendly bargaining is often expected. Smile, ask “¿Me hace un descuento?”, and offer a little less. In stores, malls, and supermarkets, prices are fixed, so don’t bargain there. Carry small bills and coins: vendors often can’t make change for large bills."}, "blocks": [{"type": "mc", "title": "At the market", "items": [{"q": "A shop assistant asks if you need help, but you’re just browsing. You say:", "o": ["Solo estoy mirando, gracias.", "Me lo llevo.", "¿Me lo puedo probar?"], "a": 0, "why": "Solo estoy mirando = I’m just looking."}, {"q": "You love the hat (el sombrero) and want to buy it. You say:", "o": ["Es muy caro.", "¿Tiene otro color?", "Me lo llevo."], "a": 2, "why": "Me lo llevo = I’ll take it."}, {"q": "You’re asking about two hats. You say:", "o": ["¿Cuánto cuesta?", "¿Cuánto cuestan?", "¿Dónde está?"], "a": 1, "why": "Cuestan is for more than one item."}, {"q": "“¿Efectivo o tarjeta?” The seller wants to know:", "o": ["How you’re paying", "Your size", "Your favorite color"], "a": 0, "why": "Cash or card?"}]}, {"type": "fill", "title": "Shopping talk", "items": [{"p": "¿Cuánto ___ esta camisa? (costs)", "a": ["cuesta"]}, {"p": "¿Tiene una ___ más grande? (size)", "a": ["talla"]}, {"p": "Es muy ___. ¿Me hace un descuento? (expensive)", "a": ["caro", "cara"]}, {"p": "Quiero pagar en ___. (cash)", "a": ["efectivo"]}, {"p": "___ aretes son bonitos. (These)", "a": ["Estos"]}]}, {"type": "match", "title": "Match the pairs", "pairs": [["barato", "cheap"], ["el recuerdo", "the souvenir"], ["la bolsa", "the bag"], ["caro", "expensive"], ["la talla", "the size"]]}, {"type": "dialogue", "title": "A craft market in Oaxaca", "scene": "You’re looking at a handmade bag at a market stall.", "who": "Vendor", "lines": [{"npc": "¡Pásele, pásele! ¿Qué busca?", "en": "Come in, come in! What are you looking for?", "o": [["Solo estoy mirando, gracias.", 1], ["La cuenta, por favor.", 0, "That’s for restaurants."], ["Tengo una reserva.", 0, "That’s for hotels."]]}, {"npc": "Esta bolsa está hecha a mano. ¡Muy bonita!", "en": "This bag is handmade. Very pretty!", "o": [["No funciona.", 0, "Bags don’t need to work!"], ["Sí, es bonita. ¿Cuánto cuesta?", 1], ["¿Dónde está el baño?", 0, "Stay on topic: ask the price."]]}, {"npc": "Seiscientos pesos.", "en": "Six hundred pesos.", "o": [["¿Seis pesos? ¡Qué barato!", 0, "Seiscientos is 600, not 6."], ["Gire a la izquierda.", 0, "Those are directions."], ["Mmm, es un poco cara. ¿Me hace un descuento?", 1]]}, {"npc": "Bueno, para usted, quinientos.", "en": "OK, for you, five hundred.", "o": [["¡Perfecto! Me la llevo.", 1], ["¿Tiene una talla más grande?", 0, "Sizes are for clothes."], ["Buenas noches, adiós.", 0, "You got a deal! Take it."]]}], "end": "¡Gracias! ¡Que le vaya bien!"}, {"type": "build", "title": "Build the sentence", "items": [{"en": "How much is this hat?", "a": "¿Cuánto cuesta este sombrero?", "x": ["cuestan", "esta"]}, {"en": "Can I pay in cash?", "a": "¿Puedo pagar en efectivo?", "x": ["tarjeta", "Tiene"]}]}, {"type": "speak", "title": "Say it out loud", "intro": "Go shopping:", "lines": ["¿Cuánto cuesta este / esta ___?", "¿Tiene otro color? ¿Y una talla más ___?", "Me lo llevo. ¿Puedo pagar con tarjeta?"]}, {"type": "journal", "title": "Trip planner", "prompt": "Make your souvenir list: who are you shopping for, and what do you want to bring home? Write how you’d ask the price and pay for two of them."}]}, {"id": "turismo", "num": "08", "title": "¡A explorar!", "sub": "Sightseeing, tours & activities", "big": "Museums, tours, beaches, and festivals: this chapter is about the fun stuff. You’ll ask about opening hours, buy tickets, and ask permission with one handy phrase: ¿Se puede…? (Is it OK to…?)", "margin": "¿Se puede? = Is it allowed?", "cards": [["la entrada", "the ticket (to get in) · the entrance", ""], ["¿A qué hora abre / cierra?", "What time does it open / close?", ""], ["abierto · cerrado", "open · closed", ""], ["el horario", "the schedule · opening hours", ""], ["la visita guiada", "the guided tour", ""], ["en inglés", "in English", ""], ["¿Se puede sacar fotos?", "Can you take photos?", ""], ["¿Se puede entrar?", "Can we go in?", ""], ["prohibido", "not allowed", ""], ["gratis", "free (no cost)", ""], ["el descuento para estudiantes", "the student discount", ""], ["¿Me saca una foto?", "Will you take a photo of me?", ""], ["la excursión", "the day trip", ""], ["¡Qué bonito!", "How beautiful!", ""]], "table": {"title": "Days of the week", "head": ["Spanish", "English", "Spanish", "English"], "rows": [["<strong>lunes</strong>", "Monday", "<strong>viernes</strong>", "Friday"], ["<strong>martes</strong>", "Tuesday", "<strong>sábado</strong>", "Saturday"], ["<strong>miércoles</strong>", "Wednesday", "<strong>domingo</strong>", "Sunday"], ["<strong>jueves</strong>", "Thursday", "<strong>todos los días</strong>", "every day"]]}, "tip": {"t": "Check the closing day", "p": "Many museums close one day a week, often on lunes (Monday). Some smaller shops and sites also close in the afternoon for a long lunch break, especially in Spain and in small towns. Ask “¿A qué hora cierra?” before you plan your day, and look for signs that say “cerrado los lunes.”"}, "blocks": [{"type": "mc", "title": "Plan the day", "items": [{"q": "A sign says “Cerrado los lunes.” The place is:", "o": ["Open on Mondays", "Closed on Mondays", "Free on Mondays"], "a": 1, "why": "Cerrado = closed; los lunes = on Mondays."}, {"q": "“Entrada gratis” means:", "o": ["Free entry", "Exit only", "Tickets sold out"], "a": 0, "why": "Gratis = free of charge."}, {"q": "You want to know if photos are allowed. Ask:", "o": ["¿Me saca una foto?", "¿Cuánto cuesta la foto?", "¿Se puede sacar fotos?"], "a": 2, "why": "¿Se puede…? asks if something is allowed."}, {"q": "“Prohibido nadar” means:", "o": ["Swimming lessons", "No swimming", "Swim here"], "a": 1, "why": "Prohibido = not allowed."}]}, {"type": "fill", "title": "Sightseeing", "items": [{"p": "¿A qué hora ___ el museo? (opens)", "a": ["abre"]}, {"p": "Dos ___, por favor. (tickets)", "a": ["entradas"]}, {"p": "¿Hay una visita ___ en inglés? (guided)", "a": ["guiada"]}, {"p": "¿Se ___ entrar con la mochila? (can)", "a": ["puede"]}, {"p": "El castillo está ___ los martes. (closed)", "a": ["cerrado"]}]}, {"type": "match", "title": "Match the pairs", "pairs": [["abierto", "open"], ["gratis", "free"], ["la excursión", "the day trip"], ["domingo", "Sunday"], ["el horario", "opening hours"]]}, {"type": "dialogue", "title": "At the ruins", "scene": "You’re at the ticket booth at the Mayan ruins of Chichén Itzá.", "who": "Ticket seller", "lines": [{"npc": "Buenos días. ¿Cuántas entradas?", "en": "Good morning. How many tickets?", "o": [["A las dos.", 0, "She asked how many, not what time."], ["Ida y vuelta.", 0, "That’s for transportation."], ["Dos entradas, por favor.", 1]]}, {"npc": "¿Son estudiantes? Hay descuento.", "en": "Are you students? There’s a discount.", "o": [["No, lo siento. ¿Hay una visita guiada en inglés?", 1], ["Sí, soy alérgico.", 0, "Allergies are for restaurants."], ["Me lo llevo.", 0, "That’s for buying things in shops."]]}, {"npc": "Sí, a las diez y a las doce.", "en": "Yes, at ten and at twelve.", "o": [["¿Dónde está el aeropuerto?", 0, "Stay on topic."], ["Perfecto, a las diez. ¿Se puede sacar fotos?", 1], ["El wifi no funciona.", 0, "You’re not at the hotel."]]}, {"npc": "¡Claro! Pero está prohibido subir a la pirámide.", "en": "Of course! But climbing the pyramid isn’t allowed.", "o": [["¡Vamos a subir!", 0, "She said it’s not allowed."], ["Una mesa para dos.", 0, "You’re at the ruins, not a restaurant."], ["Entiendo. ¡Gracias!", 1]]}], "end": "¡Disfruten la visita!"}, {"type": "build", "title": "Build the sentence", "items": [{"en": "What time does the museum close?", "a": "¿A qué hora cierra el museo?", "x": ["abre", "Dónde"]}, {"en": "Will you take a photo of me, please?", "a": "¿Me saca una foto, por favor?", "x": ["Se", "puede"]}]}, {"type": "speak", "title": "Say it out loud", "intro": "Plan an outing:", "lines": ["¿A qué hora abre ___?", "___ entradas, por favor. ¿Hay descuento para estudiantes?", "¡Qué bonito! ¿Me saca una foto?"]}, {"type": "journal", "title": "Trip planner", "prompt": "Plan one perfect day of your trip: where you’ll go, what time it opens, what you’ll ask at the ticket desk, and what you hope to see."}]}, {"id": "ayuda", "num": "09", "title": "¡Ayuda!", "sub": "Health, the pharmacy & emergencies", "big": "Nobody plans to get sick or lose their wallet, but knowing a few phrases will help you stay calm if it happens. Me duele (it hurts) and necesito (I need) are the two most important structures here.", "margin": "Me duele la cabeza = My head hurts.", "cards": [["¡Ayuda!", "Help!", ""], ["Necesito un médico", "I need a doctor", ""], ["Llame a una ambulancia", "Call an ambulance", ""], ["la farmacia", "the pharmacy", ""], ["Me duele…", "My … hurts", ""], ["Estoy enfermo / enferma", "I’m sick", ""], ["la fiebre", "fever", ""], ["la pastilla", "the pill", ""], ["la policía", "the police", ""], ["Perdí…", "I lost…", ""], ["Me robaron…", "Someone stole my…", ""], ["la cartera", "the wallet", ""], ["la embajada", "the embassy", ""], ["Es una emergencia", "It’s an emergency", ""]], "table": {"title": "Me duele…: what hurts?", "head": ["Spanish", "English", "Spanish", "English"], "rows": [["<strong>la cabeza</strong>", "head", "<strong>el estómago</strong>", "stomach"], ["<strong>la garganta</strong>", "throat", "<strong>la espalda</strong>", "back"], ["<strong>el oído</strong>", "ear", "<strong>la muela</strong>", "tooth (molar)"], ["<strong>el pie</strong>", "foot", "<strong>la pierna</strong>", "leg"]]}, "tip": {"t": "Pharmacies are a great first stop", "p": "For small problems like a headache, an upset stomach, or a sunburn, pharmacists in many Spanish-speaking countries can give advice and simple medicine. Look for the green cross. For anything serious, call the local emergency number (112 in Spain and the EU, 911 in Mexico and many other countries) and check your country’s embassy information before you travel."}, "blocks": [{"type": "mc", "title": "What do you need?", "items": [{"q": "You have a headache. You tell the pharmacist:", "o": ["Me duele el pie.", "Tengo una reserva.", "Me duele la cabeza."], "a": 2, "why": "La cabeza = head."}, {"q": "“Perdí mi pasaporte” means:", "o": ["I found my passport", "I lost my passport", "Here is my passport"], "a": 1, "why": "Perdí = I lost."}, {"q": "Someone took your wallet. You tell the police:", "o": ["Me robaron la cartera.", "Me lo llevo.", "Necesito una mesa."], "a": 0, "why": "Me robaron… = someone stole my…"}, {"q": "“Tome una pastilla cada ocho horas” means:", "o": ["Take eight pills now", "Buy eight pills", "Take one pill every eight hours"], "a": 2, "why": "Cada = every; horas = hours."}]}, {"type": "fill", "title": "Stay safe", "items": [{"p": "Necesito un ___. (doctor)", "a": ["médico", "medico"]}, {"p": "Me ___ el estómago. (hurts)", "a": ["duele"]}, {"p": "Tengo ___. (a fever)", "a": ["fiebre"]}, {"p": "¿Dónde está la ___ más cercana? (pharmacy)", "a": ["farmacia"]}, {"p": "___ mi cartera. (I lost)", "a": ["Perdí", "Perdi"]}]}, {"type": "match", "title": "Match the pairs", "pairs": [["la garganta", "the throat"], ["la policía", "the police"], ["¡Ayuda!", "Help!"], ["la embajada", "the embassy"], ["la espalda", "the back"]]}, {"type": "dialogue", "title": "At the pharmacy", "scene": "You ate something spicy and your stomach hurts. You go to a pharmacy in Lima.", "who": "Pharmacist", "lines": [{"npc": "Buenas tardes, ¿qué necesita?", "en": "Good afternoon, what do you need?", "o": [["Una mesa para uno.", 0, "You’re at the pharmacy, not a restaurant."], ["Buenas tardes. Me duele el estómago.", 1], ["Me lo llevo.", 0, "You haven’t chosen anything yet."]]}, {"npc": "¿Tiene fiebre?", "en": "Do you have a fever?", "o": [["Sí, tengo una reserva.", 0, "She asked about fever."], ["A la derecha.", 0, "Those are directions."], ["No, no tengo fiebre.", 1]]}, {"npc": "Tome estas pastillas, una cada ocho horas.", "en": "Take these pills, one every eight hours.", "o": [["Una cada ocho horas. Muchas gracias.", 1], ["¿Ocho pastillas ahora?", 0, "One pill every eight hours, not eight now."], ["No funciona.", 0, "Try the medicine first!"]]}], "end": "¡Que se mejore! Feel better!"}, {"type": "build", "title": "Build the sentence", "items": [{"en": "I need a doctor, please.", "a": "Necesito un médico, por favor.", "x": ["duele", "farmacia"]}, {"en": "My throat hurts.", "a": "Me duele la garganta.", "x": ["Tengo", "el"]}]}, {"type": "speak", "title": "Say it out loud", "intro": "Practice these calmly, so they’re ready if you ever need them:", "lines": ["Disculpe, ¿dónde está la farmacia más cercana?", "Me duele ___. ¿Tiene algo para el dolor?", "Perdí mi ___. ¿Dónde está la policía?"]}, {"type": "journal", "title": "Trip planner", "prompt": "Write your safety card: the local emergency number, your embassy’s address, your hotel’s name, and any allergies or medicines, all in Spanish. Keep a copy in your bag."}]}, {"id": "amigos", "num": "10", "title": "¡Mucho gusto!", "sub": "Small talk & making friends", "big": "Some of your best travel memories will be conversations: with a taxi driver, a host, or another traveler. You don’t need long sentences. A few questions about where people are from and what they recommend can turn a quick chat into a real connection.", "margin": "¿De dónde eres? = Where are you from?", "cards": [["¿Cómo te llamas?", "What’s your name?", "friendly tú form"], ["Me llamo…", "My name is…", ""], ["Mucho gusto", "Nice to meet you", ""], ["¿De dónde eres?", "Where are you from?", ""], ["Soy de…", "I’m from…", ""], ["Estoy de vacaciones", "I’m on vacation", ""], ["Es mi primera vez aquí", "It’s my first time here", ""], ["Me encanta…", "I love…", "me encanta la comida"], ["¿Qué me recomiendas?", "What do you recommend?", "friendly tú form"], ["Hablo un poco de español", "I speak a little Spanish", ""], ["¿Tienes Instagram / WhatsApp?", "Do you have Instagram / WhatsApp?", ""], ["¡Qué padre! · ¡Qué guay!", "How cool!", "padre in Mexico, guay in Spain"], ["¡Buen viaje!", "Have a good trip!", ""], ["Hasta pronto", "See you soon", ""]], "tip": {"t": "Tú or usted?", "p": "Use usted with staff and older people, and tú with people your age in casual settings, like other travelers, hostel friends, or people at a party. If someone uses tú with you, you can use it back. In some countries, like Colombia and Argentina, you’ll also hear vos, another friendly “you.”"}, "blocks": [{"type": "mc", "title": "Chatting", "items": [{"q": "Someone says “Mucho gusto.” You answer:", "o": ["Igualmente.", "De nada.", "La cuenta."], "a": 0, "why": "Igualmente = likewise."}, {"q": "“¿De dónde eres?” asks:", "o": ["Where are you going?", "Where are you from?", "Where do you live?"], "a": 1, "why": "Ser de = to be from."}, {"q": "You want to tell someone you love the food. You say:", "o": ["Me duele la comida.", "Me encanta la comida.", "Me lo llevo la comida."], "a": 1, "why": "Me encanta = I love."}, {"q": "“Es mi primera vez aquí” means:", "o": ["It’s my last day here", "It’s my first time here", "I live here"], "a": 1, "why": "Primera vez = first time."}]}, {"type": "fill", "title": "Get to know people", "items": [{"p": "Me ___ Ana. (my name is)", "a": ["llamo"]}, {"p": "Soy ___ Canadá. (from)", "a": ["de"]}, {"p": "Estoy de ___. (vacation)", "a": ["vacaciones"]}, {"p": "Me ___ esta ciudad. (I love)", "a": ["encanta"]}, {"p": "Hablo un ___ de español. (a little)", "a": ["poco"]}]}, {"type": "match", "title": "Match the pairs", "pairs": [["Mucho gusto", "Nice to meet you"], ["Hasta pronto", "See you soon"], ["Igualmente", "Likewise"], ["la primera vez", "the first time"], ["¡Buen viaje!", "Have a good trip!"]]}, {"type": "dialogue", "title": "At the hostel", "scene": "You meet another traveler, Lucía, on the hostel terrace in Cartagena.", "who": "Lucía", "lines": [{"npc": "¡Hola! Me llamo Lucía. ¿Y tú?", "en": "Hi! I’m Lucía. And you?", "o": [["Me llamo Sam. Mucho gusto.", 1], ["Tengo una reserva.", 0, "That’s for the front desk."], ["Me duele la cabeza.", 0, "She asked your name."]]}, {"npc": "Igualmente. ¿De dónde eres?", "en": "Likewise. Where are you from?", "o": [["Voy al aeropuerto.", 0, "She asked where you’re from."], ["Soy de Texas. Es mi primera vez aquí.", 1], ["Quisiera el pollo.", 0, "You’re not ordering food."]]}, {"npc": "¡Qué bien! ¿Te gusta Cartagena?", "en": "Great! Do you like Cartagena?", "o": [["No funciona.", 0, "Cities don’t break!"], ["Solo ida.", 0, "That’s for tickets."], ["¡Sí, me encanta! ¿Qué me recomiendas?", 1]]}, {"npc": "Tienes que ir a las Islas del Rosario. ¡Son preciosas!", "en": "You have to go to the Rosario Islands. They’re gorgeous!", "o": [["¡Qué padre! ¿Tienes WhatsApp?", 1], ["La cuenta, por favor.", 0, "You’re chatting, not paying."], ["Gire a la izquierda.", 0, "She gave a recommendation, not directions."]]}], "end": "¡Hasta pronto, Sam!"}, {"type": "build", "title": "Build the sentence", "items": [{"en": "Nice to meet you, I’m from Chicago.", "a": "Mucho gusto, soy de Chicago.", "x": ["estoy", "llamo"]}, {"en": "I speak a little Spanish.", "a": "Hablo un poco de español.", "x": ["mucho", "Habla"]}]}, {"type": "speak", "title": "Say it out loud", "intro": "Introduce yourself to a new friend:", "lines": ["¡Hola! Me llamo ___. Soy de ___.", "Estoy de vacaciones. Es mi primera vez en ___.", "Me encanta ___. ¿Qué me recomiendas?"]}, {"type": "journal", "title": "Trip planner", "prompt": "Write how you’ll introduce yourself on your trip: your name, where you’re from, why you’re traveling, and two questions you’ll ask the people you meet."}]}];
+
+/* ================= STATE ================= */
+const KEY = 'vamonos-travel-v1';
+let S = {done:{}, journal:{}};
+function boot(data){
+  try{ const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); S = {done:{...(saved.done||{})}, journal:{...(saved.journal||{})}}; }catch(e){}
+  if(data && data.done){ S.done = {...S.done, ...data.done}; S.journal = {...S.journal, ...(data.journal||{})}; }
+  try{ window.claude?.hot?.snapshot?.(() => S); }catch(e){}
+  render();
+  window.addEventListener('hashchange', () => { render(); window.scrollTo(0,0); });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function mark(id){ if(!S.done[id]){ S.done[id] = true; save(); refreshProgress(); } }
+
+function itemIds(ch){
+  const ids = [];
+  ch.blocks.forEach((b,bi) => {
+    if(['mc','fill','build'].includes(b.type)) b.items.forEach((_,ii) => ids.push(`${ch.id}-${bi}-${ii}`));
+    else ids.push(`${ch.id}-${bi}`);
+  });
+  return ids;
+}
+function prog(ch){ const ids = itemIds(ch); const d = ids.filter(i => S.done[i]).length; return {d, t:ids.length, p: ids.length ? d/ids.length : 0}; }
+
+/* ================= HELPERS ================= */
+function h(tag, a, ...kids){
+  const e = document.createElement(tag);
+  if(a) for(const k in a){ const v = a[k]; if(v == null || v === false) continue;
+    if(k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if(k === 'class') e.className = v;
+    else if(k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v === true ? '' : v); }
+  for(const c of kids.flat()){ if(c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)); }
+  return e;
+}
+const shuffle = arr => { const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const strict = s => s.toLowerCase().replace(/[¿?¡!.,;:"“”]/g,'').replace(/\s+/g,' ').trim();
+const loose = s => strict(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+/* text-to-speech */
+const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+if(!TTS) document.documentElement.classList.add('no-tts');
+let esVoice = null;
+function pickVoice(){ try{ const v = speechSynthesis.getVoices(); esVoice = v.find(x => /^es[-_](MX|US|419)/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)) || null; }catch(e){} }
+if(TTS){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
+function speak(text){
+  if(!TTS) return;
+  try{
+    const clean = text.replace(/___/g,'').replace(/[·…]/g,',').replace(/\s+/g,' ');
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = esVoice ? esVoice.lang : 'es-MX'; if(esVoice) u.voice = esVoice; u.rate = .85;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+function sayBtn(text, cls='say-inline'){
+  return h('button', {type:'button', class:cls, 'aria-label':`Listen: ${text}`, title:'Listen', html:SPK, onclick:e => { e.stopPropagation(); speak(text); }});
+}
+
+/* ================= NAV & PROGRESS ================= */
+function current(){ const id = location.hash.slice(1); return CH.find(c => c.id === id) ? id : 'inicio'; }
+
+function renderNav(){
+  const nav = document.getElementById('nav'); nav.innerHTML = '';
+  const cur = current();
+  nav.append(h('a', {href:'#inicio', class:'home', 'aria-current': cur==='inicio' ? 'page' : null}, h('span',{class:'n'},'—'), h('span',{class:'t'},'Start here')));
+  CH.forEach(c => {
+    const p = prog(c);
+    nav.append(h('a', {href:'#'+c.id, 'aria-current': cur===c.id ? 'page' : null},
+      h('span',{class:'n'}, c.num), h('span',{class:'t'}, c.title),
+      h('span',{class:'bar'}, h('i',{style:`width:${Math.round(p.p*100)}%`, 'data-bar':c.id}))));
+  });
+}
+function refreshProgress(){
+  CH.forEach(c => { const el = document.querySelector(`[data-bar="${c.id}"]`); if(el) el.style.width = Math.round(prog(c).p*100)+'%'; });
+  const cur = current(); const ch = CH.find(c => c.id === cur);
+  if(ch){
+    const p = prog(ch); const st = document.getElementById('status');
+    if(st){ st.className = 'status' + (p.d===p.t ? ' complete' : ''); st.lastChild.textContent = p.d===p.t ? 'Chapter complete' : `${p.d} of ${p.t} activities done`; }
+    const cel = document.getElementById('celebrate'); if(cel) cel.hidden = p.d !== p.t;
+  }
+}
+
+/* ================= VIEWS ================= */
+function render(){
+  renderNav();
+  const main = document.getElementById('main'); main.innerHTML = '';
+  const cur = current();
+  main.append(cur === 'inicio' ? homeView() : chapterView(CH.find(c => c.id === cur)));
+}
+
+function homeView(){
+  let d=0,t=0; CH.forEach(c => { const p = prog(c); d+=p.d; t+=p.t; });
+  const next = CH.find(c => prog(c).p < 1) || CH[0];
+  const started = d > 0;
+  return h('div',{class:'wrap'},
+    h('header',{class:'hero'},
+      h('span',{class:'eyebrow'},'An interactive phrasebook-workbook · Beginner'),
+      h('h1',{html:"<mark>\u00a1V\u00e1monos!</mark><br>Spanish for Travel"}),
+      h('div',{class:'subrow'},
+        h('p',{class:'subtitle'},'The Phrasebook-Workbook for Your Next Trip'),
+        h('span',{class:'note', 'aria-hidden':'true'},'¡Tú puedes!', h('small',null,'(you’ve got this)'))),
+      h('div',{class:'overall'},
+        h('div',{class:'meter', role:'progressbar', 'aria-valuemin':0, 'aria-valuemax':t, 'aria-valuenow':d, 'aria-label':'Overall progress'}, h('i',{style:`width:${t?Math.round(d/t*100):0}%`})),
+        h('span',{class:'pct'}, `${d} of ${t} activities`),
+        h('a',{class:'btn', href:'#'+next.id}, started ? `Keep going: ${next.title}` : 'Start Chapter 1'))
+    ),
+    h('aside',{class:'buy','aria-label':'Printable PDF'}, h('div',null,h('b',null,'Prefer pen and paper?'),h('p',null,'Get the printable workbook: all 10 chapters, trip-planner pages, a cut-out pocket phrase card and an answer key. Print it at home.')), h('a',{class:'btn ghost', href:'https://payhip.com/b/46UE7', target:'_blank', rel:'noopener'}, 'Get the printable PDF ($7.99)')),
+    h('section',{class:'how', 'aria-label':'How it works'},
+      h('div',null,h('b',null,'Learn the words'),h('p',null,'Tap cards to flip them, and tap the speaker to hear a Spanish voice.')),
+      h('div',null,h('b',null,'Practice, no pressure'),h('p',null,'Every quiz gives you unlimited tries and explains the answer.')),
+      h('div',null,h('b',null,'Plan your trip'),h('p',null,'Say each phrase out loud, then make it yours with your own destinations.'))
+    ),
+    h('section',{class:'section'},
+      h('div',{class:'sec-head'}, h('h2',null,'Chapters')),
+      h('div',{class:'chapters'}, CH.map(c => { const p = prog(c);
+        return h('a',{class:'chap'+(p.d===p.t?' complete':''), href:'#'+c.id},
+          h('span',{class:'n'},c.num), h('h3',null,c.title), h('p',null,c.sub),
+          h('span',{class:'foot'}, h('span',{class:'meter'}, h('i',{style:`width:${Math.round(p.p*100)}%`})), p.d===p.t ? '¡Hecho! Done' : `${p.d}/${p.t}`));
+      }))
+    ),
+    h('p',{class:'fine'}, TTS ? 'Audio uses your device’s built-in Spanish voice, so it can sound a little robotic. Progress and journal entries are saved in this browser only.' : 'Your browser doesn’t offer a speech voice, so the listen buttons are hidden. Progress and journal entries are saved in this browser only.')
+  );
+}
+
+function chapterView(ch){
+  const idx = CH.indexOf(ch); const p = prog(ch);
+  let sec = 0; const k = () => `${parseInt(ch.num,10)}.${++sec}`;
+  const wrap = h('div',{class:'wrap'});
+
+  wrap.append(h('header',{class:'ch-head'},
+    h('span',{class:'num','aria-hidden':'true'}, ch.num),
+    h('h1',null, ch.title), h('p',{class:'sub'}, `Chapter ${parseInt(ch.num,10)} · ${ch.sub}`)));
+  wrap.append(h('div',{class:'bigidea'},
+    h('div',{style:'display:flex;flex-direction:column;gap:12px'}, h('p',null,ch.big),
+      h('span',{id:'status', class:'status'+(p.d===p.t?' complete':'')}, h('span',{class:'dot'}), p.d===p.t ? 'Chapter complete' : `${p.d} of ${p.t} activities done`)),
+    h('span',{class:'note','aria-hidden':'true'}, ch.margin)));
+
+  // vocab
+  wrap.append(h('section',{class:'section'},
+    h('div',{class:'sec-head'}, h('span',{class:'k'},k()), h('h2',null,'Vocabulario')),
+    h('p',{class:'instr'}, TTS ? 'Tap a card to flip it. Tap the speaker to hear it.' : 'Tap a card to flip it.'),
+    h('div',{class:'cards'}, ch.cards.map(([es,en,note,pic]) => {
+      const c = h('button',{type:'button', class:'card', 'aria-label':`${es}. Tap to see the meaning`},
+        h('span',{class:'front'}, pic ? h('span',{class:'pic','aria-hidden':'true'}, pic) : null, h('span',{class:'es'}, es)),
+        h('span',{class:'back'}, h('span',{class:'side-label'}, es), h('span',{class:'en'}, en), note ? h('span',{class:'cn'}, note) : null));
+      c.addEventListener('click', () => { c.classList.toggle('flipped'); c.classList.remove('anim'); void c.offsetWidth; c.classList.add('anim'); });
+      c.append(sayBtn(es.replace(/\s+·\s+/g,'. ').replace(/^[a-zñ]{1,2}\s{2}·\s{2}/,''), 'say'));
+      return c;
+    }))));
+
+  if(ch.table){
+    wrap.append(h('section',{class:'section'},
+      h('div',{class:'sec-head'}, h('span',{class:'k'},k()), h('h2',null, ch.table.title)),
+      h('div',{class:'tbl-wrap'}, h('table',null,
+        h('thead',null, h('tr',null, ch.table.head.map(x => h('th',{scope:'col'},x)))),
+        h('tbody',null, ch.table.rows.map(r => h('tr',null, r.map(x => h('td',{html:x})))))))));
+  }
+
+  wrap.append(h('aside',{class:'tip'}, h('b',null, ch.tip.t), h('p',null, ch.tip.p)));
+
+  ch.blocks.forEach((b,bi) => wrap.append(block(ch, b, bi, k())));
+
+  wrap.append(h('div',{id:'celebrate', class:'celebrate', hidden: p.d!==p.t ? true : null},
+    h('span',{class:'note'},'¡Excelente!'),
+    h('p',null, idx < CH.length-1 ? `You finished ${ch.title}. On to the next chapter whenever you’re ready.` : 'You finished the whole workbook. That’s a real foundation in Spanish. ¡Felicidades!')));
+
+  wrap.append(h('nav',{class:'pager','aria-label':'Chapter navigation'},
+    idx > 0 ? h('a',{class:'btn ghost', href:'#'+CH[idx-1].id}, `← ${CH[idx-1].title}`) : h('a',{class:'btn ghost', href:'#inicio'}, '← All chapters'),
+    idx < CH.length-1 ? h('a',{class:'btn', href:'#'+CH[idx+1].id}, `Next: ${CH[idx+1].title} →`) : h('a',{class:'btn', href:'#inicio'}, 'Back to all chapters')));
+  return wrap;
+}
+
+function secHead(num, title, id){
+  const tag = h('span',{class:'done-tag', hidden: id && S.done[id] ? null : true}, '✓ Done');
+  return {el: h('div',{class:'sec-head'}, h('span',{class:'k'},num), h('h2',null,title), tag), tag};
+}
+
+function block(ch, b, bi, num, replay){
+  const base = `${ch.id}-${bi}`;
+  const single = ['match','dialogue','speak','journal'].includes(b.type);
+  const {el:head, tag} = secHead(num, b.title, single ? base : null);
+  const sec = h('section',{class:'section'}, head);
+  if(b.intro) sec.append(h('p',{class:'instr'}, b.intro));
+  const finish = () => { mark(base); tag.hidden = false; };
+
+  /* ---- multiple choice ---- */
+  if(b.type === 'mc'){
+    const list = h('div',{class:'items'});
+    b.items.forEach((it,ii) => {
+      const id = `${base}-${ii}`; const done = S.done[id];
+      const fb = h('div',{class:'fb good', hidden: done ? null : true, html:`<b>¡Sí!</b> ${it.why}`});
+      const box = h('div',{class:'item'+(done?' ok':'')}, h('p',{class:'q'}, h('span',{class:'qn'}, `${ii+1}.`), it.q));
+      const opts = h('div',{class:'opts'});
+      it.o.forEach((o,oi) => {
+        const btn = h('button',{type:'button', class:'opt'+(done && oi===it.a ? ' right' : ''), disabled: done ? true : null}, o);
+        btn.addEventListener('click', () => {
+          if(oi === it.a){ btn.classList.add('right'); opts.querySelectorAll('.opt').forEach(x => x.disabled = true);
+            box.classList.add('ok'); fb.className='fb good'; fb.innerHTML = `<b>¡Sí!</b> ${it.why}`; fb.hidden = false; mark(id); }
+          else { btn.classList.add('wrong'); btn.disabled = true; fb.className='fb bad'; fb.innerHTML = '<b>Not quite.</b> Try another one.'; fb.hidden = false; }
+        });
+        opts.append(btn);
+      });
+      box.append(opts, fb); list.append(box);
+    });
+    sec.append(list);
+  }
+
+  /* ---- fill in ---- */
+  if(b.type === 'fill'){
+    let last = null;
+    const acc = h('div',{class:'accents'}, h('span',null,'Accent keys:'),
+      ['á','é','í','ó','ú','ñ','ü','¿','¡'].map(ch => h('button',{type:'button','aria-label':`Insert ${ch}`, onmousedown:e => e.preventDefault(), onclick:() => {
+        const inp = last; if(!inp || inp.disabled) return;
+        const s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? s;
+        inp.value = inp.value.slice(0,s) + ch + inp.value.slice(en); inp.focus(); inp.setSelectionRange(s+1,s+1);
+      }}, ch)));
+    const list = h('div',{class:'items'});
+    b.items.forEach((it,ii) => {
+      const id = `${base}-${ii}`; const done = S.done[id];
+      const inp = h('input',{type:'text', id:`in-${id}`, autocomplete:'off', autocapitalize:'off', spellcheck:'false', 'aria-label':it.p, value: done ? it.a[0] : null, disabled: done ? true : null});
+      inp.addEventListener('focus', () => last = inp);
+      const fb = h('div',{class:'fb', hidden:true});
+      let tries = 0;
+      const box = h('div',{class:'item'+(done?' ok':'')});
+      const check = () => {
+        const v = inp.value; if(!v.trim()) { inp.focus(); return; }
+        const exact = it.a.some(a => strict(a) === strict(v));
+        const near = it.a.some(a => loose(a) === loose(v));
+        if(exact || near){
+          fb.className = 'fb good';
+          fb.innerHTML = exact ? '<b>¡Perfecto!</b>' : `<b>Correct!</b> Watch the accent: <strong>${it.a[0]}</strong>`;
+          fb.hidden = false; inp.value = it.a[0]; inp.disabled = true; chk.disabled = true; show.hidden = true; box.classList.add('ok'); mark(id);
+        } else {
+          tries++; fb.className = 'fb bad';
+          fb.innerHTML = `<b>Not yet.</b> ${it.h ? 'Hint: '+it.h : 'Check your spelling and try again.'}`; fb.hidden = false;
+          if(tries >= 2) show.hidden = false;
+        }
+      };
+      inp.addEventListener('keydown', e => { if(e.key === 'Enter') check(); });
+      const chk = h('button',{type:'button', class:'btn small', onclick:check, disabled: done ? true : null}, 'Check');
+      const show = h('button',{type:'button', class:'btn small ghost', hidden:true, onclick:() => { fb.className='fb bad'; fb.innerHTML = `The answer is <strong>${it.a[0]}</strong>. Type it in to lock it in.`; fb.hidden=false; inp.value=''; inp.focus(); }}, 'Show me');
+      box.append(h('p',{class:'q'}, h('span',{class:'qn'}, `${ii+1}.`), it.p), h('div',{class:'fill-row'}, inp, chk, show), fb);
+      list.append(box);
+    });
+    sec.append(acc, list);
+  }
+
+  /* ---- matching ---- */
+  if(b.type === 'match'){
+    const done = S.done[base];
+    const left = h('div',{class:'col'}), right = h('div',{class:'col'});
+    let selL = null, selR = null, count = 0;
+    const tryPair = () => {
+      if(!selL || !selR) return;
+      if(selL.dataset.k === selR.dataset.k){
+        [selL, selR].forEach(x => { x.classList.remove('sel'); x.classList.add('paired'); x.disabled = true; });
+        count++; if(count === b.pairs.length) finish();
+      } else {
+        const a = selL, c = selR; [a,c].forEach(x => { x.classList.remove('sel'); x.classList.remove('miss'); void x.offsetWidth; x.classList.add('miss'); });
+      }
+      selL = selR = null;
+    };
+    const mk = (txt, k, side) => {
+      const t = h('button',{type:'button', class:'tile'+(side==='L'?' es':'')+(done?' paired':''), 'data-k':k, disabled: done ? true : null}, txt);
+      t.addEventListener('click', () => {
+        if(side==='L'){ if(selL) selL.classList.remove('sel'); selL = t; } else { if(selR) selR.classList.remove('sel'); selR = t; }
+        t.classList.add('sel'); if(side==='L' && /^[A-Za-zÁÉÍÓÚáéíóúñÑ¿¡]/.test(txt) && txt.length > 2) speak(txt); tryPair();
+      });
+      return t;
+    };
+    shuffle(b.pairs.map((p,i)=>[p[0],i])).forEach(([t,i]) => left.append(mk(t,i,'L')));
+    shuffle(b.pairs.map((p,i)=>[p[1],i])).forEach(([t,i]) => right.append(mk(t,i,'R')));
+    sec.append(h('p',{class:'instr'},'Tap a Spanish word, then its match.'), h('div',{class:'match'}, left, right));
+  }
+
+  /* ---- sentence builder ---- */
+  if(b.type === 'build'){
+    const list = h('div',{class:'items'});
+    b.items.forEach((it,ii) => {
+      const id = `${base}-${ii}`; const done = S.done[id];
+      const line = h('div',{class:'answer-line'}), bank = h('div',{class:'bank'});
+      const fb = h('div',{class:'fb', hidden:true});
+      const box = h('div',{class:'item'+(done?' ok':'')});
+      const J = it.j ?? ' '; const tokens = J === '' ? [...it.a] : it.a.split(' ');
+      const move = w => { if(box.classList.contains('ok')) return; (w.parentElement === bank ? line : bank).append(w); fb.hidden = true; };
+      if(done){ tokens.forEach(t => line.append(h('span',{class:'word'}, t))); }
+      else shuffle([...tokens, ...it.x]).forEach(t => { const w = h('button',{type:'button', class:'word'}, t); w.addEventListener('click', () => move(w)); bank.append(w); });
+      const check = () => {
+        const got = [...line.children].map(x => x.textContent).join(J);
+        if(!got){ fb.className='fb bad'; fb.innerHTML='Tap the words to place them first.'; fb.hidden=false; return; }
+        if(got === it.a){ fb.className='fb good'; fb.innerHTML='<b>¡Perfecto!</b>'; fb.hidden=false; box.classList.add('ok'); bank.innerHTML=''; btns.remove(); line.append(sayBtn(it.a)); mark(id); speak(it.a); }
+        else if(J !== '' && loose(got) === loose(it.a)){ fb.className='fb bad'; fb.innerHTML='<b>So close.</b> Check the capital letter and punctuation.'; fb.hidden=false; }
+        else { fb.className='fb bad'; fb.innerHTML = J === '' ? '<b>Not quite.</b> Look at the picture and try again.' : '<b>Not quite.</b> Some words are extras you won’t need.'; fb.hidden=false; }
+      };
+      const btns = h('div',{class:'row-btns'},
+        h('button',{type:'button', class:'btn small', onclick:check}, 'Check'),
+        h('button',{type:'button', class:'btn small ghost', onclick:() => { [...line.children].forEach(w => bank.append(w)); fb.hidden = true; }}, 'Clear'));
+      box.append(h('p',{class:'q'}, h('span',{class:'qn'}, `${ii+1}.`), it.en), line, bank);
+      if(done){ line.append(sayBtn(it.a)); } else box.append(btns);
+      box.append(fb); list.append(box);
+    });
+    sec.append(list);
+  }
+
+  /* ---- dialogue ---- */
+  if(b.type === 'dialogue'){
+    const chat = h('div',{class:'chat'}, h('p',{class:'scene'}, b.scene));
+    const npc = l => h('div',{class:'bubble npc'}, h('span',{class:'who'}, b.who), h('span',{class:'es'}, l.npc, sayBtn(l.npc)), h('span',{class:'en'}, l.en));
+    const me = t => h('div',{class:'bubble me'}, h('span',{class:'who'}, 'You'), h('span',{class:'es'}, t));
+    const step = i => {
+      if(i >= b.lines.length){ chat.append(h('p',{class:'end'}, b.end)); finish(); return; }
+      const l = b.lines[i]; chat.append(npc(l));
+      if(S.done[base] && !replay){ chat.append(me(l.o.find(o => o[1])[0])); step(i+1); return; }
+      const fb = h('div',{class:'fb bad', hidden:true});
+      const opts = h('div',{class:'opts'});
+      l.o.forEach(([t, ok, why]) => {
+        const btn = h('button',{type:'button', class:'opt'}, t);
+        btn.addEventListener('click', () => {
+          if(ok){ opts.remove(); fb.remove(); chat.append(me(t)); speak(t); setTimeout(() => step(i+1), 350); }
+          else { btn.classList.add('wrong'); btn.disabled = true; fb.innerHTML = `<b>Hmm.</b> ${why}`; fb.hidden = false; }
+        });
+        opts.append(btn);
+      });
+      chat.append(opts, fb);
+    };
+    step(0);
+    const restart = h('button',{type:'button', class:'linkbtn', onclick:() => sec.replaceWith(block(ch, b, bi, num, true))}, 'Practice this conversation again');
+    sec.append(chat, restart);
+  }
+
+  /* ---- speaking ---- */
+  if(b.type === 'speak'){
+    const box = h('div',{class:'item'+(S.done[base]?' ok':'')},
+      h('ol',{class:'prompt-list'}, b.lines.map(l => h('li',null, h('span',{style:'font-family:var(--display);font-weight:600;font-size:19px'}, l), sayBtn(l)))));
+    const cb = h('input',{type:'checkbox', id:`cb-${base}`, checked: S.done[base] ? true : null});
+    cb.addEventListener('change', () => { if(cb.checked){ box.classList.add('ok'); finish(); } else { S.done[base] = false; save(); refreshProgress(); box.classList.remove('ok'); tag.hidden = true; } });
+    box.append(h('label',{class:'check', for:`cb-${base}`}, cb, 'I said it out loud'));
+    sec.append(box);
+  }
+
+  /* ---- journal ---- */
+  if(b.type === 'journal'){
+    const ta = h('textarea',{id:`j-${base}`, 'aria-label':b.prompt, placeholder:'Escribe aquí… (write here)'});
+    ta.value = S.journal[base] || '';
+    const st = h('span',{class:'saved'}, ta.value ? 'Saved in this browser.' : 'Write at least a sentence to complete this chapter’s journal.');
+    let tmr;
+    ta.addEventListener('input', () => {
+      clearTimeout(tmr); st.textContent = 'Saving…';
+      tmr = setTimeout(() => {
+        S.journal[base] = ta.value;
+        if(ta.value.trim().length >= 10){ S.done[base] = true; tag.hidden = false; } else { S.done[base] = false; tag.hidden = true; }
+        save(); refreshProgress(); st.textContent = 'Saved in this browser.';
+      }, 400);
+    });
+    sec.append(h('p',{class:'q', style:'font-weight:700'}, b.prompt), ta, st);
+  }
+  return sec;
+}
+
+/* ================= RESET ================= */
+const resetBtn = document.getElementById('reset'); let armed = null;
+resetBtn.addEventListener('click', () => {
+  if(!armed){ resetBtn.classList.add('armed'); resetBtn.textContent = 'Click again to erase all progress and journal entries';
+    armed = setTimeout(() => { armed = null; resetBtn.classList.remove('armed'); resetBtn.textContent = 'Reset my progress'; }, 4000); return; }
+  clearTimeout(armed); armed = null; S = {done:{}, journal:{}}; save();
+  resetBtn.classList.remove('armed'); resetBtn.textContent = 'Reset my progress'; render();
+});
+
+/* ================= INSTALL & OFFLINE ================= */
+if('serviceWorker' in navigator && location.protocol !== 'file:'){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+let deferredPrompt = null; const installBtn = document.getElementById('install');
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installBtn.hidden = false; });
+installBtn.addEventListener('click', async () => { if(!deferredPrompt) return; deferredPrompt.prompt(); try{ await deferredPrompt.userChoice; }catch(e){} deferredPrompt = null; installBtn.hidden = true; });
+window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
+
+/* ================= BOOT ================= */
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

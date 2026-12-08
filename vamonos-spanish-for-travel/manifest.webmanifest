@@ -1,0 +1,35 @@
+{
+  "name": "¡Vámonos! Spanish for Travel",
+  "short_name": "¡Vámonos!",
+  "description": "¡Vámonos! Spanish for Travel: The Phrasebook-Workbook for Your Next Trip. An interactive Spanish workbook.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff4ea",
+  "theme_color": "#d9502f",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
