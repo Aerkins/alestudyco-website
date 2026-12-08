@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /social/
+Disallow: /listing/
 
 Sitemap: https://alestudyco.netlify.app/sitemap.xml
-Disallow: /listing/
