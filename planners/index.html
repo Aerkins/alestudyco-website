@@ -85,6 +85,32 @@ main{padding-top:28px}
 .app b{font-family:var(--display);font-size:21px;line-height:1.1}
 .app p{margin:0;color:var(--muted);font-size:15px;flex:1}
 .crumb{font-size:14px;color:var(--muted)} .crumb a{color:var(--muted)}
+.cover{all:unset;display:block;position:relative;cursor:pointer}
+div.cover{cursor:default}
+.cover:focus-visible{outline:3px solid var(--cobalt);outline-offset:-3px}
+.peekchip,.appchip{position:absolute;font-weight:700;font-size:13px;line-height:1;padding:7px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.peekchip{top:10px;right:10px;background:rgba(15,19,39,.86);color:#fff}
+.appchip{left:10px;bottom:12px;background:#f4b52e;color:#18203f}
+button.cover:hover .peekchip{background:var(--cobalt)}
+.promo{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--cobalt);color:#fff;border-radius:18px;padding:18px 22px;margin:4px 0 30px}
+.promo-ic{font-size:34px;display:flex;align-items:center;gap:4px}
+.promo-ic span{font-size:20px;font-weight:700;opacity:.8}
+.promo-tx{flex:1;min-width:220px}
+.promo-tx b{font-family:var(--display);font-size:22px;line-height:1.15;letter-spacing:-.01em;display:block}
+.promo-tx p{margin:4px 0 0;opacity:.9;font-size:15px}
+.promo .btn{background:#fff;color:var(--cobalt);margin:0}
+@media (prefers-color-scheme: dark){.promo{color:#0f1327}.promo .btn{background:#0f1327;color:#fff}}
+dialog.peek{border:0;border-radius:18px;padding:0;width:min(960px,94vw);max-height:92vh;background:var(--surface);color:var(--ink);overflow:auto}
+dialog.peek::backdrop{background:rgba(10,12,25,.72)}
+.peek-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
+.peek-head b{font-family:var(--display);font-size:20px}
+.peek-x{border:0;background:var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;flex:none}
+.peek-strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px}
+.peek-strip img{height:min(64vh,620px);width:auto;aspect-ratio:1020/1320;flex:none;scroll-snap-align:center;border-radius:8px;border:1px solid var(--line);background:#fff}
+.peek-note{margin:0 18px;color:var(--muted);font-size:14px}
+.peek-foot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 20px}
+.peek-foot .btn{margin:0}
+@media (max-width:640px){.peek-strip{padding:14px;gap:10px}.peek-strip img{height:auto;width:78vw}.peek-head b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -100,7 +126,7 @@ main{padding-top:28px}
   <div class="shelf-head"><h2 id="plan-h">The A+ Plan</h2><span>For students, homeschool families, and teachers</span></div>
   <div class="books">
     <article class="book">
-      <img src="/covers/study-smarter.jpg" alt="Cover of The A+ Plan: The Undated Student Planner">
+      <button class="cover" type="button" data-peek="aplus" data-title="The A+ Plan" aria-label="Peek inside The A+ Plan: 3 sample pages"><img src="/covers/study-smarter.jpg" alt="Cover of The A+ Plan: The Undated Student Planner"><span class="peekchip">👀 Peek inside</span></button>
       <div class="body">
         <span class="tag">Students · High school &amp; college</span>
         <h2>The A+ Plan</h2>
@@ -111,7 +137,7 @@ main{padding-top:28px}
       </div>
     </article>
     <article class="book">
-      <img src="/covers/homeschool-planner.jpg" alt="Cover of The A+ Plan: Homeschool Planner">
+      <button class="cover" type="button" data-peek="homeschool" data-title="The A+ Plan: Homeschool Planner" aria-label="Peek inside The A+ Plan: Homeschool Planner: 3 sample pages"><img src="/covers/homeschool-planner.jpg" alt="Cover of The A+ Plan: Homeschool Planner"><span class="peekchip">👀 Peek inside</span></button>
       <div class="body">
         <span class="tag">Homeschool · Up to 4 kids</span>
         <h2>The A+ Plan: Homeschool Planner</h2>
@@ -122,7 +148,7 @@ main{padding-top:28px}
       </div>
     </article>
     <article class="book">
-      <img src="/covers/teacher-planner.jpg" alt="Cover of The A+ Plan: Teacher Planner">
+      <button class="cover" type="button" data-peek="teacher" data-title="The A+ Plan: Teacher Planner" aria-label="Peek inside The A+ Plan: Teacher Planner: 3 sample pages"><img src="/covers/teacher-planner.jpg" alt="Cover of The A+ Plan: Teacher Planner"><span class="peekchip">👀 Peek inside</span></button>
       <div class="body">
         <span class="tag">Teachers · K–12</span>
         <h2>The A+ Plan: Teacher Planner</h2>
@@ -140,5 +166,28 @@ main{padding-top:28px}
     <p>© 2026 A.L.E Study Co.</p>
   </footer>
 </main>
+<dialog class="peek" id="peek" aria-labelledby="peek-t">
+  <div class="peek-head"><b id="peek-t"></b><button class="peek-x" type="button" aria-label="Close">✕</button></div>
+  <div class="peek-strip" id="peek-s"></div>
+  <p class="peek-note">Sample pages from inside the book. Swipe or scroll to see all 3 →</p>
+  <div class="peek-foot" id="peek-f"></div>
+</dialog>
+<script>
+(() => {
+  const d = document.getElementById('peek'); if (!d || !d.showModal) return;
+  const strip = document.getElementById('peek-s'), foot = document.getElementById('peek-f');
+  document.querySelectorAll('[data-peek]').forEach(b => b.addEventListener('click', () => {
+    const slug = b.dataset.peek, title = b.dataset.title;
+    document.getElementById('peek-t').textContent = 'Peek inside: ' + title;
+    strip.replaceChildren(...[1, 2, 3].map(i => { const im = new Image(); im.src = '/peek/' + slug + '-' + i + '.jpg'; im.alt = 'Sample page ' + i + ' from ' + title; return im; }));
+    const acts = b.closest('.book')?.querySelector('.actions');
+    foot.replaceChildren(...(acts ? [...acts.children].map(a => a.cloneNode(true)) : []));
+    strip.scrollLeft = 0; d.showModal();
+  }));
+  d.querySelector('.peek-x').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+})();
+</script>
+
 </body>
 </html>

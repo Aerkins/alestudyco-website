@@ -85,6 +85,32 @@ main{padding-top:28px}
 .app b{font-family:var(--display);font-size:21px;line-height:1.1}
 .app p{margin:0;color:var(--muted);font-size:15px;flex:1}
 .crumb{font-size:14px;color:var(--muted)} .crumb a{color:var(--muted)}
+.cover{all:unset;display:block;position:relative;cursor:pointer}
+div.cover{cursor:default}
+.cover:focus-visible{outline:3px solid var(--cobalt);outline-offset:-3px}
+.peekchip,.appchip{position:absolute;font-weight:700;font-size:13px;line-height:1;padding:7px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.peekchip{top:10px;right:10px;background:rgba(15,19,39,.86);color:#fff}
+.appchip{left:10px;bottom:12px;background:#f4b52e;color:#18203f}
+button.cover:hover .peekchip{background:var(--cobalt)}
+.promo{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--cobalt);color:#fff;border-radius:18px;padding:18px 22px;margin:4px 0 30px}
+.promo-ic{font-size:34px;display:flex;align-items:center;gap:4px}
+.promo-ic span{font-size:20px;font-weight:700;opacity:.8}
+.promo-tx{flex:1;min-width:220px}
+.promo-tx b{font-family:var(--display);font-size:22px;line-height:1.15;letter-spacing:-.01em;display:block}
+.promo-tx p{margin:4px 0 0;opacity:.9;font-size:15px}
+.promo .btn{background:#fff;color:var(--cobalt);margin:0}
+@media (prefers-color-scheme: dark){.promo{color:#0f1327}.promo .btn{background:#0f1327;color:#fff}}
+dialog.peek{border:0;border-radius:18px;padding:0;width:min(960px,94vw);max-height:92vh;background:var(--surface);color:var(--ink);overflow:auto}
+dialog.peek::backdrop{background:rgba(10,12,25,.72)}
+.peek-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
+.peek-head b{font-family:var(--display);font-size:20px}
+.peek-x{border:0;background:var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;flex:none}
+.peek-strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px}
+.peek-strip img{height:min(64vh,620px);width:auto;aspect-ratio:1020/1320;flex:none;scroll-snap-align:center;border-radius:8px;border:1px solid var(--line);background:#fff}
+.peek-note{margin:0 18px;color:var(--muted);font-size:14px}
+.peek-foot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 20px}
+.peek-foot .btn{margin:0}
+@media (max-width:640px){.peek-strip{padding:14px;gap:10px}.peek-strip img{height:auto;width:78vw}.peek-head b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -100,7 +126,7 @@ main{padding-top:28px}
   <div class="shelf-head"><h2 id="read-h">Reading &amp; writing</h2><span>Sight words, handwriting, and cursive</span></div>
   <div class="books">
     <article class="book">
-      <img src="/covers/read-away.jpg" alt="Cover of Read Away! My First Sight Words">
+      <button class="cover" type="button" data-peek="read-away" data-title="Read Away!" aria-label="Peek inside Read Away!: 3 sample pages"><img src="/covers/read-away.jpg" alt="Cover of Read Away! My First Sight Words"><span class="peekchip">👀 Peek inside</span></button>
       <div class="body">
         <span class="tag">Kids · Ages 4–6 · Sight words</span>
         <h2>Read Away!</h2>
@@ -111,7 +137,7 @@ main{padding-top:28px}
       </div>
     </article>
     <article class="book">
-      <img src="/covers/write-away.jpg" alt="Cover of Write Away! My First Handwriting Book">
+      <button class="cover" type="button" data-peek="write-away" data-title="Write Away!" aria-label="Peek inside Write Away!: 3 sample pages"><img src="/covers/write-away.jpg" alt="Cover of Write Away! My First Handwriting Book"><span class="peekchip">👀 Peek inside</span></button>
       <div class="body">
         <span class="tag">Kids · Ages 4–7 · Handwriting</span>
         <h2>Write Away!</h2>
@@ -122,7 +148,7 @@ main{padding-top:28px}
       </div>
     </article>
     <article class="book">
-      <img src="/covers/write-away-cursive.jpg" alt="Cover of Write Away! Cursive">
+      <button class="cover" type="button" data-peek="cursive" data-title="Write Away! Cursive" aria-label="Peek inside Write Away! Cursive: 3 sample pages"><img src="/covers/write-away-cursive.jpg" alt="Cover of Write Away! Cursive"><span class="peekchip">👀 Peek inside</span></button>
       <div class="body">
         <span class="tag">Kids · Ages 7–10 · Cursive</span>
         <h2>Write Away! Cursive</h2>
@@ -133,7 +159,7 @@ main{padding-top:28px}
       </div>
     </article>
     <article class="book">
-      <img src="/covers/bundle-write-away.jpg" alt="Write Away! Print + Cursive bundle">
+      <div class="cover"><img src="/covers/bundle-write-away.jpg" alt="Write Away! Print + Cursive bundle"></div>
       <div class="body">
         <span class="tag">Kids · Both books · Save $2.99</span>
         <h2>Write Away! Print + Cursive</h2>
@@ -149,7 +175,7 @@ main{padding-top:28px}
   <div class="shelf-head"><h2 id="kspan-h">Spanish for kids</h2><span>Picture words, games, and a free app</span></div>
   <div class="books">
     <article class="book">
-      <img src="/covers/kids.jpg" alt="Cover of Spanish Explorers">
+      <button class="cover" type="button" data-peek="explorers-1" data-title="Spanish Explorers" aria-label="Peek inside Spanish Explorers: 3 sample pages"><img src="/covers/kids.jpg" alt="Cover of Spanish Explorers"><span class="peekchip">👀 Peek inside</span><span class="appchip">+ Free app with audio</span></button>
       <div class="body">
         <span class="tag">Kids · Ages 7–11</span>
         <h2>Spanish Explorers</h2>
@@ -161,7 +187,7 @@ main{padding-top:28px}
       </div>
     </article>
     <article class="book">
-      <img src="/covers/kids2.jpg" alt="Cover of Spanish Explorers 2">
+      <button class="cover" type="button" data-peek="explorers-2" data-title="Spanish Explorers 2" aria-label="Peek inside Spanish Explorers 2: 3 sample pages"><img src="/covers/kids2.jpg" alt="Cover of Spanish Explorers 2"><span class="peekchip">👀 Peek inside</span><span class="appchip">+ Free app with audio</span></button>
       <div class="body">
         <span class="tag">Kids · Ages 7–11 · Book 2</span>
         <h2>Spanish Explorers 2</h2>
@@ -173,7 +199,7 @@ main{padding-top:28px}
       </div>
     </article>
     <article class="book">
-      <img src="/covers/flashcards.jpg" alt="Cover of Spanish Explorers Flashcards">
+      <button class="cover" type="button" data-peek="flashcards" data-title="Spanish Explorers Flashcards" aria-label="Peek inside Spanish Explorers Flashcards: 3 sample pages"><img src="/covers/flashcards.jpg" alt="Cover of Spanish Explorers Flashcards"><span class="peekchip">👀 Peek inside</span><span class="appchip">+ Free app with audio</span></button>
       <div class="body">
         <span class="tag">Kids · Ages 4–11 · Flashcards</span>
         <h2>Spanish Explorers Flashcards</h2>
@@ -185,7 +211,7 @@ main{padding-top:28px}
       </div>
     </article>
     <article class="book">
-      <img src="/covers/bundle-explorers.jpg" alt="Spanish Explorers 1 + 2 bundle">
+      <div class="cover"><img src="/covers/bundle-explorers.jpg" alt="Spanish Explorers 1 + 2 bundle"></div>
       <div class="body">
         <span class="tag">Kids · Both books · Save $2.99</span>
         <h2>Spanish Explorers 1 + 2</h2>
@@ -203,5 +229,28 @@ main{padding-top:28px}
     <p>© 2026 A.L.E Study Co.</p>
   </footer>
 </main>
+<dialog class="peek" id="peek" aria-labelledby="peek-t">
+  <div class="peek-head"><b id="peek-t"></b><button class="peek-x" type="button" aria-label="Close">✕</button></div>
+  <div class="peek-strip" id="peek-s"></div>
+  <p class="peek-note">Sample pages from inside the book. Swipe or scroll to see all 3 →</p>
+  <div class="peek-foot" id="peek-f"></div>
+</dialog>
+<script>
+(() => {
+  const d = document.getElementById('peek'); if (!d || !d.showModal) return;
+  const strip = document.getElementById('peek-s'), foot = document.getElementById('peek-f');
+  document.querySelectorAll('[data-peek]').forEach(b => b.addEventListener('click', () => {
+    const slug = b.dataset.peek, title = b.dataset.title;
+    document.getElementById('peek-t').textContent = 'Peek inside: ' + title;
+    strip.replaceChildren(...[1, 2, 3].map(i => { const im = new Image(); im.src = '/peek/' + slug + '-' + i + '.jpg'; im.alt = 'Sample page ' + i + ' from ' + title; return im; }));
+    const acts = b.closest('.book')?.querySelector('.actions');
+    foot.replaceChildren(...(acts ? [...acts.children].map(a => a.cloneNode(true)) : []));
+    strip.scrollLeft = 0; d.showModal();
+  }));
+  d.querySelector('.peek-x').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+})();
+</script>
+
 </body>
 </html>
